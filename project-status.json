@@ -8590,7 +8590,7 @@
     "branch": "feature/firebase-service-account",
     "pull_request": 190,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/190",
-    "source_commit": "6e5e2e8fa2f52f41ffe3257b631d192f8a38748e",
+    "source_commit": "6fc942b6856d87923367f6e55c53c3ac38cccca6",
     "last_updated": "2026-12-02",
     "implemented": [
       "ثبت Firebase به‌عنوان ارائه‌دهنده service_account.",
@@ -8599,17 +8599,19 @@
       "درخواست scope فقط‌خواندنی firebase.readonly.",
       "ذخیره رمزنگاری‌شده access token و cache expiry در تنظیمات اتصال.",
       "آزمون read-only دسترسی پروژه با Firebase Management API projects.get.",
-      "الزام تست موفق قبل از فعال‌سازی و باطل‌کردن cache و نتیجه تست هنگام تغییر credential یا project ID."
+      "الزام تست موفق قبل از فعال‌سازی و باطل‌کردن cache و نتیجه تست هنگام تغییر credential یا project ID.",
+      "مخفی‌کردن secret و settings از serialization مدل ServiceIntegration."
     ],
     "safeguards": [
       "هیچ تغییری در پروژه Firebase، ساخت اپ، ارسال پیام یا نوشتن دیتابیس Firebase انجام نمی‌شود.",
       "token_uri داخل JSON فقط در صورت تطابق دقیق با endpoint ثابت گوگل پذیرفته می‌شود.",
-      "هیچ credential واقعی در کد یا CI قرار نگرفته است."
+      "هیچ credential واقعی در کد یا CI قرار نگرفته است.",
+      "توکن service account در settings به‌صورت رمزنگاری‌شده cache می‌شود و از serialization مدل حذف شده است."
     ],
     "qa": {
-      "latest_ci_run": 46812760297,
+      "latest_ci_run": 46812881272,
       "status": "in_progress",
-      "note": "PR #190 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is pending."
+      "note": "Final CI run 46812881272 is running on the latest PR #190 head after adding model serialization safeguards."
     }
   }
 }
