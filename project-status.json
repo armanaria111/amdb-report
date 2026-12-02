@@ -7543,7 +7543,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
-    "status": "all_current_integration_and_dependency_prs_merged_full_ci_passed",
+    "status": "pr_187_188_189_190_191_merged; pr_192_google_ads_adsense_reporting_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7770,7 +7770,14 @@
         "tests": "353 passed / 1376 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
-    "open_pull_requests": [],
+    "open_pull_requests": [
+      {
+        "number": 192,
+        "title": "Add Google Ads and AdSense read-only reporting",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/192"
+      }
+    ],
     "changes": [
       "PR140 ادغام شد: تست‌های مستقل middleware کشور بیننده برای allowlist خالی، IPv4/IPv6، peer مجاز/غیرمجاز، کد کشور نامعتبر و نام هدر سفارشی؛ CI روی SQLite و MySQL 8.4 با 306 تست و 1193 assertion موفق.",
       "PR141 ادغام شد: سند governance برای provenance منبع، claimهای سطح فیلد، تاریخچه تغییرات ترجمه‌شده، پیشنهاد اصلاح، تشخیص تکراری، ادغام انسانی و واردسازی امن WordPress؛ README مخزن اصلی به سند پیوند دارد.",
@@ -7789,7 +7796,8 @@
       "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #190 ادغام شد: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده توکن و آزمون read-only پروژه Firebase اضافه شد.",
       "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
-      "PR #191 ادغام شد: Vite به 8.4.0 ارتقا یافت و override امن ws 8.23.1 حفظ شد. CI run 46813454721 موفق: SQLite و MySQL هر دو 353 تست و 1376 assertion؛ Vite build، npm audit، Composer audit و Blade checks موفق."
+      "PR #191 ادغام شد: Vite به 8.4.0 ارتقا یافت و override امن ws 8.23.1 حفظ شد. CI run 46813454721 موفق: SQLite و MySQL هر دو 353 تست و 1376 assertion؛ Vite build، npm audit، Composer audit و Blade checks موفق.",
+      "PR #192 در حال بررسی است: گزارش‌های فقط‌خواندنی Google Ads و AdSense، تست اتصال حساب‌ها، پشتیبانی developer token و manager customer ID و صفحات گزارش مدیریتی اضافه شده‌اند."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7808,12 +7816,10 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "اتصال عملیاتی Google Ads و AdSense و گزارش‌گیری آن‌ها.",
+      "تکمیل CI و رفع هر شکست در PR #192؛ سپس ادغام گزارش‌های Google Ads و AdSense.",
       "اتصال Google Sign-In به ورود کاربران و reCAPTCHA به فرم‌های عمومی.",
       "اتصال سایر workflowهای AI و کنترل بودجه/صف ترجمه.",
-      "تکمیل حقوق پخش و اتصال منبع PlaybackSource به CompanyTitleRight با کنترل قلمرو و بازه زمانی.",
-      "تکمیل سیستم مالی شرکت‌ها، قراردادها، دفترکل، تسویه و تبلیغات.",
-      "اجرای post-merge CI روی main و بررسی runtime، Migration و QA مرورگر/موبایل در Laragon پس از backup و اجازه کاربر."
+      "تکمیل حقوق پخش، سیستم مالی شرکت‌ها و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8514,7 +8520,7 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 0,
+  "open_pull_requests": 1,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8656,5 +8662,31 @@
       "note": "PR #191 merged after full CI passed. The patched ws 8.23.1 override was preserved."
     },
     "merge_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed"
+  },
+  "google_ads_adsense_reporting": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "feature/google-ads-adsense-reporting",
+    "pull_request": 192,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/192",
+    "source_commit": "16bbf2f31f96fa259591b9ded16f870972a51c32",
+    "last_updated": "2026-12-02",
+    "implemented": [
+      "Google Ads API v26 read-only campaign report for daily impressions, clicks, cost and conversions.",
+      "Google Ads OAuth adwords scope, encrypted developer token and optional manager customer ID.",
+      "AdSense Management API v2 read-only daily estimated earnings, clicks, impressions, page views and ad requests.",
+      "Account-specific connection tests and protected admin report pages.",
+      "Maximum 90-day report range and three-language labels."
+    ],
+    "safeguards": [
+      "No Google Ads campaign, budget, bid or account mutations.",
+      "No AdSense account or ad-unit mutations.",
+      "Only enabled connections with successful account-specific verification can open reports."
+    ],
+    "qa": {
+      "latest_ci_run": 46814494446,
+      "status": "in_progress",
+      "note": "PR #192 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is running."
+    }
   }
 }
