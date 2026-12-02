@@ -8635,12 +8635,12 @@
     "branch": "chore/vite-8-4-0-main",
     "pull_request": 191,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/191",
-    "source_commit": "5a2504420f2ac20cdee860f9b6572238bd6b87e6",
+    "source_commit": "53e106587b01ccabd09fa0bc86fda7e5b32d6cde",
     "last_updated": "2026-12-02",
     "qa": {
-      "latest_ci_run": 46813292486,
+      "latest_ci_run": 46813434314,
       "status": "in_progress",
-      "note": "PR #191 rebases the Dependabot Vite 8.4.0 update onto current main; the older PR #185 was closed as superseded."
+      "note": "First CI run revealed the stale Dependabot branch had reverted ws@8.23.1. The rebased branch now preserves the patched ws override while updating Vite to 8.4.0; fresh CI run 46813434314 is in progress."
     }
   }
 }
