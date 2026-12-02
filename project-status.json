@@ -4579,13 +4579,13 @@
     "notes": "گزارش ممیزی در docs/dependency-usage-audit.md مخزن اصلی قرار دارد. هیچ داده تجاری تغییر نکرده است."
   },
   "current_status": {
-    "snapshot_date": "2026-11-27",
+    "snapshot_date": "2026-12-02",
     "product_name": "Afghanistan Movie Database",
     "product_name_fa": "بانک اطلاعاتی فیلم افغانستان",
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "120d1027d91102e277840be916a9ac17577e22f7",
+    "source_commit": "71661592438d2911ba2072dc4c4159b23d262342",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4622,7 +4622,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "تمام PRهای باز مشاهده‌شده در دو موج (#166، #172 تا #175 و Dependabot #177 تا #182) در main ادغام شدند؛ پس از آخرین بررسی هیچ PR بازی وجود ندارد. Vite، PHPUnit SQLite و MySQL 8.4 در CI سرشاخه‌های شش PR وابستگی موفق بودند؛ Composer Audit همچنان به‌دلیل پنج advisory شکست می‌خورد. CI پس از آخرین ادغام روی main هنوز تأیید نشده است.",
+    "implementation_status": "main_head_verified_2026_12_02; integration foundation and activation hardening are proposed in PR #187; no unmerged work is reported as part of main",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -4651,14 +4651,16 @@
         "PR140: GitHub Actions run 45777105589 روی SQLite و MySQL 8.4 هر دو 306 passed / 1193 assertions؛ Vite production build، Blade view cache و compiled-view PHP lint موفق.",
         "PR139: GitHub Actions run 45776991013 روی SQLite و MySQL 8.4 هر دو 301 passed / 1182 assertions؛ Vite و Blade checks موفق. تست هم‌زمانی اختصاصی MySQL هنوز اضافه نشده است.",
         "PR141 و README link تغییرات مستنداتی هستند؛ این ادغام‌ها به‌تنهایی CI یا QA عملیاتی جدید محسوب نمی‌شوند.",
-        "QA مرورگر، موبایل، Laragon و Production در این مرحله انجام نشده‌اند."
+        "QA مرورگر، موبایل، Laragon و Production در این مرحله انجام نشده‌اند.",
+        "PR #187 CI run 46810254684: Vite production build and npm audit passed; SQLite and MySQL jobs are still running at the time of this snapshot.",
+        "An earlier run found five Composer advisories in Symfony 8.1.10/8.1.11 packages; PR #187 now carries the Laravel 13.44.1 / Symfony 8.2.0 lockfile update. Latest composer audit and full test results remain pending."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
-      "latest_ci_run": 45947749274,
-      "main_ci_conclusion": "not_verified_after_latest_merge",
-      "pull_request_ci_conclusion": "tests_and_vite_passed_composer_audit_failed",
+      "latest_ci_run": 46810254684,
+      "main_ci_conclusion": "not_verified_after_latest_main_commit",
+      "pull_request_ci_conclusion": "in_progress_on_pr_187_after_dependency_updates",
       "mysql_ci_verified": true,
       "local_http_smoke": {
         "checked_at": "2026-11-22",
@@ -4930,7 +4932,8 @@
           "قابلیت‌های پخش در تست‌ها عمدتاً با feature flag غیرفعال/فعال‌سازی کنترل‌شده بررسی شدند؛ این تست‌ها جایگزین آماده‌سازی زیرساخت production نیستند.",
           "تغییر محلی composer.lock با stash/pop حفظ شد و هنوز commit نشده است."
         ]
-      }
+      },
+      "latest_ci_status": "in_progress"
     },
     "release": {
       "latest_merged_pr": 182,
@@ -5424,7 +5427,7 @@
         }
       ]
     },
-    "latest_main_commit": "729e6baab766ffd1d7892721cd03fa0be6c82a6e",
+    "latest_main_commit": "71661592438d2911ba2072dc4c4159b23d262342",
     "source_commit_audited": "6de4a5d25c7c249db4df3bfdabb8e953edfa185e",
     "latest_main_commit_verified_on": "2026-11-26",
     "local_activitylog_validation": {
@@ -5621,8 +5624,8 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 0,
-    "open_pull_requests_checked_at": "2026-11-27",
+    "open_pull_requests": 2,
+    "open_pull_requests_checked_at": "2026-12-02",
     "latest_merged_pr": 182,
     "latest_merged_commit": "404a2a12ca663fc67f50d261f1bb8d9b327270f7"
   },
@@ -7526,7 +7529,7 @@
   },
   "latest_main_commit": "71661592438d2911ba2072dc4c4159b23d262342",
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
-  "latest_main_commit_verified_on": "2026-11-27",
+  "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
     "updated_at": "2026-12-02",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -8454,5 +8457,7 @@
       "latest_ci_status": "in_progress"
     },
     "note": "تغییرات PR #187 هنوز در main ادغام نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال باقی می‌ماند."
-  }
+  },
+  "open_pull_requests": 2,
+  "open_pull_requests_checked_at": "2026-12-02"
 }
