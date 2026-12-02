@@ -4585,7 +4585,7 @@
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
+    "source_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4622,7 +4622,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "PR #187 merged; integration foundation and activation safeguards are in main. Provider-specific Google reporting, Google sign-in, reCAPTCHA and AI workflow wiring remain follow-up work. One open Vite dependency PR remains.",
+    "implementation_status": "PRs #187, #188, #189, #190 and #191 are merged. Integration foundation, GA4/Search Console reporting, read-only GTM/Drive, Firebase service-account verification, automatic missing catalog translations and Vite 8.4.0 with patched ws are in main. Operational Google Ads/AdSense, Google Sign-In, reCAPTCHA, remaining finance/rights and runtime acceptance remain open.",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -4653,12 +4653,14 @@
         "PR141 و README link تغییرات مستنداتی هستند؛ این ادغام‌ها به‌تنهایی CI یا QA عملیاتی جدید محسوب نمی‌شوند.",
         "QA مرورگر، موبایل، Laragon و Production در این مرحله انجام نشده‌اند.",
         "PR #187 CI run 46810254684 passed before merge: SQLite 338 passed / 1308 assertions; MySQL 8.4 338 passed / 1308 assertions; Vite production build, npm audit, Composer audit, Blade compilation and compiled-view PHP lint passed.",
-        "Post-merge push CI on main has not yet been verified. Local Laragon, migration and browser/mobile acceptance were not run."
+        "Post-merge push CI on main has not yet been verified. Local Laragon, migration and browser/mobile acceptance were not run.",
+        "PR #191 CI run 46813454721 passed before merge: Vite 8.4.0 build, npm audit, Blade compilation/lint, SQLite 353 passed / 1376 assertions, MySQL 8.4 353 passed / 1376 assertions, Composer audit with no advisories.",
+        "All tracked PRs #187, #188, #189, #190 and #191 are merged. No open PRs were returned by the latest check. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
-      "latest_ci_run": 46810254684,
+      "latest_ci_run": 46813454721,
       "main_ci_conclusion": "post_merge_ci_not_yet_verified",
       "pull_request_ci_conclusion": "passed_before_merge",
       "mysql_ci_verified": true,
@@ -4934,7 +4936,7 @@
         ]
       },
       "latest_ci_status": "passed",
-      "tests_result": "338 passed / 1308 assertions on SQLite and MySQL 8.4",
+      "tests_result": "353 passed / 1376 assertions on SQLite and MySQL 8.4",
       "vite_build": "passed",
       "npm_audit": "passed",
       "composer_audit": "passed_no_advisories",
@@ -5433,7 +5435,7 @@
         }
       ]
     },
-    "latest_main_commit": "71661592438d2911ba2072dc4c4159b23d262342",
+    "latest_main_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
     "source_commit_audited": "6de4a5d25c7c249db4df3bfdabb8e953edfa185e",
     "latest_main_commit_verified_on": "2026-11-26",
     "local_activitylog_validation": {
@@ -5630,7 +5632,7 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 1,
+    "open_pull_requests": 0,
     "open_pull_requests_checked_at": "2026-12-02",
     "latest_merged_pr": 182,
     "latest_merged_commit": "404a2a12ca663fc67f50d261f1bb8d9b327270f7"
@@ -7533,15 +7535,15 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
+  "latest_main_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
   "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
     "updated_at": "2026-12-02",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
-    "status": "pr_187_188_189_190_merged; pr_191_vite_8_4_0_ci_running",
+    "head_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
+    "status": "all_current_integration_and_dependency_prs_merged_full_ci_passed",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7758,16 +7760,17 @@
         "ci_run": 46812905808,
         "title": "Add read-only Firebase service-account integration",
         "tests": "353 passed / 1376 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
-      }
-    ],
-    "open_pull_requests": [
+      },
       {
         "number": 191,
-        "title": "Update Vite to 8.4.0 on current main",
-        "status": "open_ci_running",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/191"
+        "status": "merged",
+        "merge_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
+        "ci_run": 46813454721,
+        "title": "Update Vite to 8.4.0 with patched ws dependency",
+        "tests": "353 passed / 1376 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
+    "open_pull_requests": [],
     "changes": [
       "PR140 ادغام شد: تست‌های مستقل middleware کشور بیننده برای allowlist خالی، IPv4/IPv6، peer مجاز/غیرمجاز، کد کشور نامعتبر و نام هدر سفارشی؛ CI روی SQLite و MySQL 8.4 با 306 تست و 1193 assertion موفق.",
       "PR141 ادغام شد: سند governance برای provenance منبع، claimهای سطح فیلد، تاریخچه تغییرات ترجمه‌شده، پیشنهاد اصلاح، تشخیص تکراری، ادغام انسانی و واردسازی امن WordPress؛ README مخزن اصلی به سند پیوند دارد.",
@@ -7786,7 +7789,7 @@
       "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #190 ادغام شد: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده توکن و آزمون read-only پروژه Firebase اضافه شد.",
       "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
-      "PR #191 جایگزین PR قدیمی #185 شد و به‌روزرسانی Vite 8.4.0 را روی main جدید و شامل ادغام‌های اخیر اعمال می‌کند؛ CI در حال اجرا است."
+      "PR #191 ادغام شد: Vite به 8.4.0 ارتقا یافت و override امن ws 8.23.1 حفظ شد. CI run 46813454721 موفق: SQLite و MySQL هر دو 353 تست و 1376 assertion؛ Vite build، npm audit، Composer audit و Blade checks موفق."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7805,10 +7808,12 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "تکمیل CI و ادغام به‌روزرسانی Vite 8.4.0 در PR #191.",
-      "تکمیل آداپتورهای Google Ads و AdSense و اتصال Google Sign-In و reCAPTCHA.",
-      "تکمیل گردش‌کارهای AI و کنترل بودجه، صف ترجمه و وضعیت ترجمه.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
+      "اتصال عملیاتی Google Ads و AdSense و گزارش‌گیری آن‌ها.",
+      "اتصال Google Sign-In به ورود کاربران و reCAPTCHA به فرم‌های عمومی.",
+      "اتصال سایر workflowهای AI و کنترل بودجه/صف ترجمه.",
+      "تکمیل حقوق پخش و اتصال منبع PlaybackSource به CompanyTitleRight با کنترل قلمرو و بازه زمانی.",
+      "تکمیل سیستم مالی شرکت‌ها، قراردادها، دفترکل، تسویه و تبلیغات.",
+      "اجرای post-merge CI روی main و بررسی runtime، Migration و QA مرورگر/موبایل در Laragon پس از backup و اجازه کاربر."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8509,7 +8514,7 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 1,
+  "open_pull_requests": 0,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8630,17 +8635,26 @@
     "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118"
   },
   "vite_8_4_0": {
-    "status": "in_progress_on_pull_request",
+    "status": "merged_in_main_ci_passed",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "branch": "chore/vite-8-4-0-main",
+    "branch": "main",
     "pull_request": 191,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/191",
-    "source_commit": "53e106587b01ccabd09fa0bc86fda7e5b32d6cde",
+    "source_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
     "last_updated": "2026-12-02",
     "qa": {
-      "latest_ci_run": 46813434314,
-      "status": "in_progress",
-      "note": "First CI run revealed the stale Dependabot branch had reverted ws@8.23.1. The rebased branch now preserves the patched ws override while updating Vite to 8.4.0; fresh CI run 46813434314 is in progress."
-    }
+      "ci_run": 46813454721,
+      "ci_conclusion": "success",
+      "vite_build": "passed",
+      "npm_audit": "passed",
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "sqlite_tests": "353 passed (1376 assertions)",
+      "mysql_migrations": "passed",
+      "mysql_tests": "353 passed (1376 assertions)",
+      "composer_audit": "passed_no_security_advisories",
+      "note": "PR #191 merged after full CI passed. The patched ws 8.23.1 override was preserved."
+    },
+    "merge_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed"
   }
 }
