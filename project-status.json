@@ -7541,7 +7541,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
-    "status": "pr_187_188_189_190_merged_full_ci_passed; one_open_vite_dependency_pr",
+    "status": "pr_187_188_189_190_merged; pr_191_vite_8_4_0_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7762,10 +7762,10 @@
     ],
     "open_pull_requests": [
       {
-        "number": 185,
-        "title": "Bump vite from 8.3.8 to 8.4.0",
-        "status": "open",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
+        "number": 191,
+        "title": "Update Vite to 8.4.0 on current main",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/191"
       }
     ],
     "changes": [
@@ -7785,7 +7785,8 @@
       "PR #189 ادغام شد: ترجمه خودکار فیلدهای خالی خبر، فیلم/سریال و شرکت به انگلیسی، دری افغانستان و پشتو با AI تأییدشده اضافه شد؛ ترجمه‌های دستی حفظ می‌شوند و تشخیص تکراری همچنان کاملاً deterministic است.",
       "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #190 ادغام شد: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده توکن و آزمون read-only پروژه Firebase اضافه شد.",
-      "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق."
+      "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
+      "PR #191 جایگزین PR قدیمی #185 شد و به‌روزرسانی Vite 8.4.0 را روی main جدید و شامل ادغام‌های اخیر اعمال می‌کند؛ CI در حال اجرا است."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7804,10 +7805,10 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "تکمیل آداپتورهای عملیاتی Google Ads و AdSense و اتصال Google Sign-In و reCAPTCHA.",
-      "اتصال AI به سایر گردش‌کارهای محتوا و افزودن کنترل بودجه، صف ترجمه و نمایش وضعیت ترجمه‌های تولیدشده.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
-      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
+      "تکمیل CI و ادغام به‌روزرسانی Vite 8.4.0 در PR #191.",
+      "تکمیل آداپتورهای Google Ads و AdSense و اتصال Google Sign-In و reCAPTCHA.",
+      "تکمیل گردش‌کارهای AI و کنترل بودجه، صف ترجمه و وضعیت ترجمه.",
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8627,5 +8628,19 @@
       "note": "PR #190 merged after full CI passed. Real Firebase service-account credentials and live project access have not been tested; no local Laragon migrations or browser/mobile acceptance were run."
     },
     "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118"
+  },
+  "vite_8_4_0": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "chore/vite-8-4-0-main",
+    "pull_request": 191,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/191",
+    "source_commit": "5a2504420f2ac20cdee860f9b6572238bd6b87e6",
+    "last_updated": "2026-12-02",
+    "qa": {
+      "latest_ci_run": 46813292486,
+      "status": "in_progress",
+      "note": "PR #191 rebases the Dependabot Vite 8.4.0 update onto current main; the older PR #185 was closed as superseded."
+    }
   }
 }
