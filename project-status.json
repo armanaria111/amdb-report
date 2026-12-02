@@ -8543,7 +8543,7 @@
     "branch": "feature/automatic-catalog-translations",
     "pull_request": 189,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/189",
-    "source_commit": "13e6361661c97b558b20d4f49a1550cd97c3d271",
+    "source_commit": "8aac0df0feb93c215b683771764669dcf2eb7076",
     "last_updated": "2026-12-02",
     "implemented": [
       "سرویس مشترک برای ترجمه فیلدهای خالی به en، fa-AF و ps با AI فعال‌شده.",
@@ -8559,9 +8559,9 @@
       "اگر هیچ provider فعال با purpose=translation یا general وجود نداشته باشد، هیچ درخواست خارجی ارسال نمی‌شود."
     ],
     "qa": {
-      "latest_ci_run": 46811622095,
+      "latest_ci_run": 46812139281,
       "status": "in_progress",
-      "note": "PR #189 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is pending."
+      "note": "A final guard was added so AI generation only uses connections with last_test_status=success. Fresh CI run 46812139281 is running on the latest head."
     }
   }
 }
