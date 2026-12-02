@@ -7541,7 +7541,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
-    "status": "pr_187_merged_full_ci_passed; one_open_vite_dependency_pr",
+    "status": "pr_187_merged; pr_188_google_reporting_adapters_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7742,6 +7742,12 @@
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
+      },
+      {
+        "number": 188,
+        "title": "Add Google reporting and read-only provider adapters",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/188"
       }
     ],
     "changes": [
@@ -7755,7 +7761,8 @@
       "PRهای #149 تا #164 پس از انتقال base به main و تأیید mergeability با merge commit ادغام شدند تا زنجیره stacked branches حفظ شود.",
       "PR #187 ادغام شد: مرکز اتصالات Google/AI به یک معماری واحد منتقل شد؛ ثبت اتصال جدید همیشه disabled است، آزمون AI در حالت غیرفعال انجام می‌شود، فعال‌سازی نیازمند آزمون موفق یا OAuth موفق است و تغییر اعتبارنامه/تنظیمات نتیجه آزمون را باطل می‌کند.",
       "CI run 46810254684 موفق: SQLite برابر 338 passed / 1308 assertions؛ MySQL 8.4 نیز 338 passed / 1308 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
-      "وابستگی‌های امنیتی به‌روزرسانی شدند: Laravel 13.44.1، Symfony 8.2.0 و ws 8.23.1. Commit ادغام main: 3f5cdc9440ebe9eef2f5e2e4f52a191880243d57."
+      "وابستگی‌های امنیتی به‌روزرسانی شدند: Laravel 13.44.1، Symfony 8.2.0 و ws 8.23.1. Commit ادغام main: 3f5cdc9440ebe9eef2f5e2e4f52a191880243d57.",
+      "PR #188 در حال بررسی است: گزارش‌های فقط‌خواندنی Google Analytics 4 و Search Console، تست اتصال Google Tag Manager و Drive، OAuth scopeهای فقط‌خواندنی، صفحات گزارش مدیریتی و ترجمه‌های سه‌زبانه اضافه شده‌اند."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7773,12 +7780,10 @@
       "PRهای #183 و #184 به‌عنوان طرح‌های هم‌پوشان superseded بسته شدند؛ PR #186 به‌دلیل ورود dependency update به PR #187 بسته شد."
     ],
     "next_steps": [
-      "اتصال گزارش‌های عملیاتی GA4، Search Console، AdSense و Google Ads به آداپتورهای واقعی.",
-      "اتصال Google OAuth به ورود کاربران و reCAPTCHA به فرم‌های عمومی؛ این موارد هنوز فقط زیرساخت یا ذخیره اعتبارنامه دارند.",
-      "اتصال AiTextGenerationService به گردش‌کارهای ترجمه، اخبار و کاتالوگ با محدودیت بودجه، تأیید مدیر و کنترل داده ارسالی.",
-      "تکمیل و بررسی provider coverage برای Google Tag Manager، Drive و Firebase؛ سپس تست مرورگر/موبایل و سه زبان.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
-      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
+      "تکمیل CI و اصلاح هر شکست در PR #188؛ سپس ادغام گزارش‌های GA4 و Search Console و آداپتورهای Tag Manager/Drive.",
+      "اتصال گزارش‌های Google Ads و AdSense، Google Sign-In و reCAPTCHA به عملیات واقعی.",
+      "پیاده‌سازی Firebase service-account auth و اتصال AI به گردش‌کارهای ترجمه، اخبار و کاتالوگ.",
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8479,6 +8484,36 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 1,
-  "open_pull_requests_checked_at": "2026-12-02"
+  "open_pull_requests": 2,
+  "open_pull_requests_checked_at": "2026-12-02",
+  "google_reporting_adapters": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "feature/google-reporting-adapters",
+    "pull_request": 188,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/188",
+    "source_commit": "4ab3a5fada7e99ba4db63883d5337b074cd11899",
+    "last_updated": "2026-12-02",
+    "implemented": [
+      "گزارش فقط‌خواندنی GA4 با active users، sessions و page views بر اساس تاریخ و کشور.",
+      "گزارش فقط‌خواندنی Search Console با clicks، impressions، CTR و average position بر اساس تاریخ و عبارت جست‌وجو.",
+      "تست دسترسی GA4 property و Search Console site property قبل از فعال‌سازی.",
+      "OAuth scope فقط‌خواندنی برای Google Tag Manager و Google Drive و تست اتصال اولیه.",
+      "محدودیت بازه گزارش در پنل به 90 روز و محدودسازی دسترسی گزارش به اتصال فعال و تأییدشده.",
+      "ترجمه انگلیسی، دری و پشتو برای صفحات گزارش."
+    ],
+    "not_yet_implemented": [
+      "Firebase service-account authentication",
+      "Google Ads campaign and reporting adapter",
+      "AdSense reporting adapter",
+      "Google Sign-In for actual user login",
+      "reCAPTCHA verification in public forms",
+      "AI workflow integration for translations, news and catalog"
+    ],
+    "qa": {
+      "latest_ci_run": 46811052184,
+      "status": "in_progress",
+      "note": "PR #188 has not been merged. Wait for full SQLite/MySQL/Vite/Blade/dependency CI before merging."
+    }
+  }
 }
