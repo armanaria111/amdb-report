@@ -4585,7 +4585,7 @@
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "71661592438d2911ba2072dc4c4159b23d262342",
+    "source_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4622,7 +4622,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "main_head_verified_2026_12_02; integration foundation and activation hardening are proposed in PR #187; no unmerged work is reported as part of main",
+    "implementation_status": "PR #187 merged; integration foundation and activation safeguards are in main. Provider-specific Google reporting, Google sign-in, reCAPTCHA and AI workflow wiring remain follow-up work. One open Vite dependency PR remains.",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -4652,15 +4652,15 @@
         "PR139: GitHub Actions run 45776991013 روی SQLite و MySQL 8.4 هر دو 301 passed / 1182 assertions؛ Vite و Blade checks موفق. تست هم‌زمانی اختصاصی MySQL هنوز اضافه نشده است.",
         "PR141 و README link تغییرات مستنداتی هستند؛ این ادغام‌ها به‌تنهایی CI یا QA عملیاتی جدید محسوب نمی‌شوند.",
         "QA مرورگر، موبایل، Laragon و Production در این مرحله انجام نشده‌اند.",
-        "PR #187 CI run 46810254684: Vite production build and npm audit passed; SQLite and MySQL jobs are still running at the time of this snapshot.",
-        "An earlier run found five Composer advisories in Symfony 8.1.10/8.1.11 packages; PR #187 now carries the Laravel 13.44.1 / Symfony 8.2.0 lockfile update. Latest composer audit and full test results remain pending."
+        "PR #187 CI run 46810254684 passed before merge: SQLite 338 passed / 1308 assertions; MySQL 8.4 338 passed / 1308 assertions; Vite production build, npm audit, Composer audit, Blade compilation and compiled-view PHP lint passed.",
+        "Post-merge push CI on main has not yet been verified. Local Laragon, migration and browser/mobile acceptance were not run."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
       "latest_ci_run": 46810254684,
-      "main_ci_conclusion": "not_verified_after_latest_main_commit",
-      "pull_request_ci_conclusion": "in_progress_on_pr_187_after_dependency_updates",
+      "main_ci_conclusion": "post_merge_ci_not_yet_verified",
+      "pull_request_ci_conclusion": "passed_before_merge",
       "mysql_ci_verified": true,
       "local_http_smoke": {
         "checked_at": "2026-11-22",
@@ -4933,7 +4933,13 @@
           "تغییر محلی composer.lock با stash/pop حفظ شد و هنوز commit نشده است."
         ]
       },
-      "latest_ci_status": "in_progress"
+      "latest_ci_status": "passed",
+      "tests_result": "338 passed / 1308 assertions on SQLite and MySQL 8.4",
+      "vite_build": "passed",
+      "npm_audit": "passed",
+      "composer_audit": "passed_no_advisories",
+      "blade_compile": "passed",
+      "blade_lint": "passed"
     },
     "release": {
       "latest_merged_pr": 182,
@@ -5624,7 +5630,7 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 2,
+    "open_pull_requests": 1,
     "open_pull_requests_checked_at": "2026-12-02",
     "latest_merged_pr": 182,
     "latest_merged_commit": "404a2a12ca663fc67f50d261f1bb8d9b327270f7"
@@ -7527,15 +7533,15 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "71661592438d2911ba2072dc4c4159b23d262342",
+  "latest_main_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
   "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
     "updated_at": "2026-12-02",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "71661592438d2911ba2072dc4c4159b23d262342",
-    "status": "integration_pr_187_open_ci_running",
+    "head_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
+    "status": "pr_187_merged_full_ci_passed; one_open_vite_dependency_pr",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7720,6 +7726,14 @@
         "merge_commit": "729e6baab766ffd1d7892721cd03fa0be6c82a6e",
         "title": "Phase 19: consolidate independent locale font stacks",
         "tests": "deferred by user instruction; post-merge CI not verified"
+      },
+      {
+        "number": 187,
+        "status": "merged",
+        "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
+        "ci_run": 46810254684,
+        "title": "Harden integrations and update vulnerable dependencies",
+        "tests": "338 passed / 1308 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
     "open_pull_requests": [
@@ -7728,12 +7742,6 @@
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
-      },
-      {
-        "number": 187,
-        "title": "Harden integration verification and activation flow",
-        "status": "open_ci_running",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/187"
       }
     ],
     "changes": [
@@ -7745,9 +7753,9 @@
       "پس از ادغام PR144، ممیزی تکمیلی انجام شد: ثبت reviewer و reviewed_at برای تمام تصمیم‌های claim (accepted/rejected/disputed) با migration افزایشی؛ نمایش بازبین و زمان بررسی در پنل؛ فیلتر وضعیت از ورودی اعتبارسنجی‌شده خوانده می‌شود.",
       "PR #148 تا #164 در 2026-11-26 به main ادغام شدند؛ PR #148 ابتدا سه تست را به‌علت برخورد attribute ترجمه title با relation title شکست داد. دسترسی relation در AppServiceProvider به فراخوانی relation method تغییر کرد و در commit ادغام PR #148 ثبت شد.",
       "PRهای #149 تا #164 پس از انتقال base به main و تأیید mergeability با merge commit ادغام شدند تا زنجیره stacked branches حفظ شود.",
-      "در 2026-12-02، PR #187 ایجاد شد تا پیاده‌سازی Google/AI integration را با یک معماری واحد و کنترل فعال‌سازی امن ادامه دهد؛ اتصال جدید همیشه غیرفعال ذخیره می‌شود، ابتدا آزمون می‌شود و تغییر اعتبارنامه/تنظیمات نتیجه آزمون را باطل می‌کند.",
-      "CI اولیه PR #187: Vite production build و npm audit موفق؛ تست‌های SQLite اجرا شدند، اما composer audit پنج advisory مربوط به Symfony را گزارش کرد و job مربوط به MySQL به‌دلیل fail-fast لغو شد.",
-      "در شاخه PR #187، ws به 8.23.1 ارتقا یافت و composer.lock با Laravel 13.44.1 و Symfony 8.2.0 به‌روزرسانی شد. اجرای CI تازه در حال انجام است؛ هیچ‌کدام از این تغییرات هنوز در main ادغام نشده‌اند."
+      "PR #187 ادغام شد: مرکز اتصالات Google/AI به یک معماری واحد منتقل شد؛ ثبت اتصال جدید همیشه disabled است، آزمون AI در حالت غیرفعال انجام می‌شود، فعال‌سازی نیازمند آزمون موفق یا OAuth موفق است و تغییر اعتبارنامه/تنظیمات نتیجه آزمون را باطل می‌کند.",
+      "CI run 46810254684 موفق: SQLite برابر 338 passed / 1308 assertions؛ MySQL 8.4 نیز 338 passed / 1308 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
+      "وابستگی‌های امنیتی به‌روزرسانی شدند: Laravel 13.44.1، Symfony 8.2.0 و ws 8.23.1. Commit ادغام main: 3f5cdc9440ebe9eef2f5e2e4f52a191880243d57."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7761,14 +7769,16 @@
       "هیچ migration اجرا نشد؛ Migration ثبت ممیزی ادعا فقط به سورس اضافه شد و نیازمند backup و اجرای کنترل‌شده محلی است.",
       "هیچ Migration، Seeder، دیتابیس Laragon، فایل .env عملیاتی یا داده کاربر در این عملیات تغییر نکرد.",
       "تست محلی و QA مرورگر/موبایل طبق درخواست کاربر اجرا نشد؛ CI پس از ادغام 17 PR نیز در این مرحله تأیید نشده است.",
-      "PR #187 هنوز در main ادغام نشده است؛ ادغام فقط پس از موفقیت کامل CI روی آخرین commit انجام شود.",
-      "PRهای #183 و #184 از نظر معماری هم‌پوشانی دارند؛ PR #187 به‌عنوان مسیر یکپارچه پیشنهادی ساخته شده است، اما PRهای قدیمی هنوز در GitHub باز هستند."
+      "PR #187 پس از موفقیت کامل CI در main ادغام شد؛ هیچ Migration یا دیتابیس Laragon در این عملیات اجرا یا تغییر داده نشد.",
+      "PRهای #183 و #184 به‌عنوان طرح‌های هم‌پوشان superseded بسته شدند؛ PR #186 به‌دلیل ورود dependency update به PR #187 بسته شد."
     ],
     "next_steps": [
-      "تکمیل CI تازه PR #187 روی SQLite و MySQL 8.4 و تأیید composer audit، npm audit، Vite و Blade.",
-      "پس از موفقیت CI، بستن PRهای هم‌پوشان #183 و #184 و ادغام نسخه واحد مرکز اتصالات.",
-      "تکمیل اتصال عملیاتی GA4، Search Console، AdSense، Google Ads، Google OAuth، reCAPTCHA و اتصال AI به گردش‌کارهای محتوا.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و QA نهایی مرورگر/موبایل/سه زبان."
+      "اتصال گزارش‌های عملیاتی GA4، Search Console، AdSense و Google Ads به آداپتورهای واقعی.",
+      "اتصال Google OAuth به ورود کاربران و reCAPTCHA به فرم‌های عمومی؛ این موارد هنوز فقط زیرساخت یا ذخیره اعتبارنامه دارند.",
+      "اتصال AiTextGenerationService به گردش‌کارهای ترجمه، اخبار و کاتالوگ با محدودیت بودجه، تأیید مدیر و کنترل داده ارسالی.",
+      "تکمیل و بررسی provider coverage برای Google Tag Manager، Drive و Firebase؛ سپس تست مرورگر/موبایل و سه زبان.",
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
+      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8416,12 +8426,12 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "consolidated_hardening_in_pr_187_ci_running",
+    "status": "merged_in_main_ci_passed_runtime_workflows_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "branch": "fix/integration-activation-safety",
+    "branch": "main",
     "pull_request": 187,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/187",
-    "source_commit": "81d7b756159a70159eda11423dc017077deabb74",
+    "source_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
     "last_updated": "2026-12-02",
     "implemented": [
       "مرکز مدیریت اتصالات Google و هوش مصنوعی با رابط انگلیسی، دری و پشتو",
@@ -8438,26 +8448,37 @@
       "امکان آزمون اتصال AI در حالت غیرفعال؛ آزمون موفق به‌تنهایی اتصال را فعال نمی‌کند.",
       "تغییر secret، model، purpose، client ID، account ID یا endpoint نتیجه آزمون قبلی را باطل می‌کند.",
       "پیام‌های گردش‌کار تأیید اتصال در انگلیسی، دری و پشتو اضافه شد.",
-      "ارتقای ws به 8.23.1 برای رفع GHSA-37g9-w4hg-h9qr و به‌روزرسانی composer.lock به Laravel 13.44.1 و Symfony 8.2.0."
+      "ارتقای ws به 8.23.1 برای رفع GHSA-37g9-w4hg-h9qr و به‌روزرسانی composer.lock به Laravel 13.44.1 و Symfony 8.2.0.",
+      "اتصال جدید همیشه غیرفعال ذخیره می‌شود؛ فعال‌سازی نیازمند آزمون موفق همان ارائه‌دهنده یا OAuth موفق است.",
+      "امکان آزمون اتصال AI در حالت غیرفعال؛ آزمون موفق به‌تنهایی اتصال را فعال نمی‌کند.",
+      "تغییر secret، model، purpose، client ID، account ID یا endpoint نتیجه آزمون قبلی را باطل می‌کند.",
+      "پیام‌های گردش‌کار تأیید اتصال در انگلیسی، دری و پشتو اضافه شد.",
+      "ارتقای Laravel به 13.44.1، Symfony به 8.2.0 و ws به 8.23.1 برای رفع advisories وابستگی‌ها."
     ],
     "not_yet_wired": [
       "گزارش‌گیری عملیاتی GA4، Search Console، AdSense و Google Ads",
       "استفاده از Google OAuth برای ورود واقعی کاربران",
       "اتصال reCAPTCHA به فرم‌های عمومی",
-      "اتصال قابلیت‌های AI به گردش‌کارهای ترجمه، اخبار، کاتالوگ و مدیریت"
+      "اتصال قابلیت‌های AI به گردش‌کارهای ترجمه، اخبار، کاتالوگ و مدیریت",
+      "ارائه‌دهندگان Google Tag Manager، Drive و Firebase هنوز نیازمند آداپتورهای اختصاصی هستند."
     ],
     "qa": {
-      "frontend_build": "passed_on_latest_ci",
-      "npm_audit": "passed_on_latest_ci",
-      "sqlite_tests": "pending_latest_ci",
-      "mysql_tests": "pending_latest_ci",
-      "composer_audit": "pending_latest_ci",
-      "latest_ci_run": 46810254684,
-      "note": "PR #187 is not merged. Latest CI run 46810254684 is in progress after incorporating patched Composer and npm dependency versions.",
-      "latest_ci_status": "in_progress"
+      "frontend_build": "passed",
+      "npm_audit": "passed",
+      "blade_compile": "passed",
+      "blade_php_lint": "passed",
+      "sqlite_tests": "338 passed (1308 assertions)",
+      "mysql_migrations": "passed",
+      "mysql_tests": "338 passed (1308 assertions)",
+      "composer_audit": "passed_no_security_advisories",
+      "ci_run": 46810254684,
+      "ci_conclusion": "success",
+      "post_merge_main_ci": "not_yet_verified",
+      "note": "PR #187 was merged after its complete CI run passed. Local Laragon runtime, migrations, production credentials and browser/mobile acceptance remain unverified."
     },
-    "note": "تغییرات PR #187 هنوز در main ادغام نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال باقی می‌ماند."
+    "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
+    "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 2,
+  "open_pull_requests": 1,
   "open_pull_requests_checked_at": "2026-12-02"
 }
