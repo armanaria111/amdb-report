@@ -7541,7 +7541,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "b3b1ff7193000d0182e6e3805d75e3d16ed4e00d",
-    "status": "pr_187_and_pr_188_merged_full_ci_passed; one_open_vite_dependency_pr",
+    "status": "pr_187_and_pr_188_merged; pr_189_catalog_translations_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7750,6 +7750,12 @@
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
+      },
+      {
+        "number": 189,
+        "title": "Generate missing catalog translations with configured AI providers",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/189"
       }
     ],
     "changes": [
@@ -7765,7 +7771,8 @@
       "CI run 46810254684 موفق: SQLite برابر 338 passed / 1308 assertions؛ MySQL 8.4 نیز 338 passed / 1308 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "وابستگی‌های امنیتی به‌روزرسانی شدند: Laravel 13.44.1، Symfony 8.2.0 و ws 8.23.1. Commit ادغام main: 3f5cdc9440ebe9eef2f5e2e4f52a191880243d57.",
       "PR #188 ادغام شد: گزارش‌های فقط‌خواندنی Google Analytics 4 و Search Console، تست اتصال GA4 و Search Console، OAuth فقط‌خواندنی Google Tag Manager و Drive و صفحات گزارش مدیریتی اضافه شدند.",
-      "CI run 46811052184 موفق: SQLite برابر 346 passed / 1333 assertions؛ MySQL 8.4 نیز 346 passed / 1333 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق."
+      "CI run 46811052184 موفق: SQLite برابر 346 passed / 1333 assertions؛ MySQL 8.4 نیز 346 passed / 1333 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
+      "PR #189 در حال بررسی است: ترجمه خودکار فیلدهای خالی خبر، اثر و شرکت با ارائه‌دهنده AI فعال و purpose=translation اضافه شده است؛ ترجمه‌های دستی حفظ می‌شوند و تشخیص تکراری همچنان کاملاً با CatalogDuplicateDetector انجام می‌شود."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7784,12 +7791,10 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "اتصال گزارش‌های Google Ads و AdSense به آداپتورهای واقعی و افزودن گزارش‌های موردنیاز پنل مدیریت.",
-      "پیاده‌سازی Firebase service-account authentication.",
-      "اتصال Google Sign-In به ورود کاربران و reCAPTCHA به فرم‌های عمومی.",
-      "اتصال AiTextGenerationService به گردش‌کارهای ترجمه خودکار، اخبار و کاتالوگ با محدودیت بودجه و تأیید مدیر.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
-      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
+      "تکمیل CI و رفع هر شکست در PR #189؛ سپس ادغام ترجمه خودکار کاتالوگ.",
+      "اتصال Firebase service-account authentication، Google Ads/AdSense، Google Sign-In و reCAPTCHA.",
+      "اتصال AI به سایر گردش‌کارهای محتوا و اضافه‌کردن کنترل بودجه/محدودیت درخواست‌ها.",
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8490,7 +8495,7 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 1,
+  "open_pull_requests": 2,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8530,6 +8535,33 @@
       "composer_audit": "passed_no_security_advisories",
       "post_merge_main_ci": "not_yet_verified",
       "note": "PR #188 merged after full CI passed. Real Google credentials and live account-level access have not been tested; no local Laragon migrations or browser/mobile acceptance were run."
+    }
+  },
+  "automatic_catalog_translations": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "feature/automatic-catalog-translations",
+    "pull_request": 189,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/189",
+    "source_commit": "13e6361661c97b558b20d4f49a1550cd97c3d271",
+    "last_updated": "2026-12-02",
+    "implemented": [
+      "سرویس مشترک برای ترجمه فیلدهای خالی به en، fa-AF و ps با AI فعال‌شده.",
+      "اتصال به گردش‌کار ایجاد و ویرایش خبر، فیلم/سریال و شرکت.",
+      "حفظ ترجمه‌های دستی و فیلد original_title؛ هیچ فیلد پرشده‌ای بازنویسی نمی‌شود.",
+      "انتخاب زبان مبدأ بر اساس زبان پنل و کامل‌ترین زبان ارسالی.",
+      "درخواست خروجی JSON، حفظ URL/شناسه/HTML و عدم ساخت اطلاعات factual جدید.",
+      "در صورت نبود provider یا شکست API، ذخیره محتوا بدون ترجمه ادامه می‌یابد.",
+      "فیلدهای بیش از 12000 نویسه برای جلوگیری از ارسال prompt بیش از حد بزرگ رد می‌شوند."
+    ],
+    "safeguards": [
+      "AI برای تشخیص تکراری استفاده نمی‌شود؛ CatalogDuplicateDetector همچنان تنها منطق تشخیص تکراری است.",
+      "اگر هیچ provider فعال با purpose=translation یا general وجود نداشته باشد، هیچ درخواست خارجی ارسال نمی‌شود."
+    ],
+    "qa": {
+      "latest_ci_run": 46811622095,
+      "status": "in_progress",
+      "note": "PR #189 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is pending."
     }
   }
 }
