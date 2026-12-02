@@ -7533,15 +7533,15 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "fe93891c8e8894b2d2a876407a79618a1face0e0",
+  "latest_main_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
   "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
     "updated_at": "2026-12-02",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "fe93891c8e8894b2d2a876407a79618a1face0e0",
-    "status": "pr_187_188_189_merged; pr_190_firebase_service_account_ci_running",
+    "head_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
+    "status": "pr_187_188_189_190_merged_full_ci_passed; one_open_vite_dependency_pr",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7750,6 +7750,14 @@
         "ci_run": 46812139281,
         "title": "Generate missing catalog translations with verified AI providers",
         "tests": "349 passed / 1348 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
+      },
+      {
+        "number": 190,
+        "status": "merged",
+        "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
+        "ci_run": 46812905808,
+        "title": "Add read-only Firebase service-account integration",
+        "tests": "353 passed / 1376 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
     "open_pull_requests": [
@@ -7758,12 +7766,6 @@
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
-      },
-      {
-        "number": 190,
-        "title": "Add read-only Firebase service-account integration",
-        "status": "open_ci_running",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/190"
       }
     ],
     "changes": [
@@ -7782,7 +7784,8 @@
       "CI run 46811052184 موفق: SQLite برابر 346 passed / 1333 assertions؛ MySQL 8.4 نیز 346 passed / 1333 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #189 ادغام شد: ترجمه خودکار فیلدهای خالی خبر، فیلم/سریال و شرکت به انگلیسی، دری افغانستان و پشتو با AI تأییدشده اضافه شد؛ ترجمه‌های دستی حفظ می‌شوند و تشخیص تکراری همچنان کاملاً deterministic است.",
       "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
-      "PR #190 در حال بررسی است: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده access token و آزمون دسترسی به پروژه Firebase اضافه شده است."
+      "PR #190 ادغام شد: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده توکن و آزمون read-only پروژه Firebase اضافه شد.",
+      "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7801,9 +7804,10 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "تکمیل CI و رفع هر شکست در PR #190؛ سپس ادغام اتصال read-only Firebase.",
       "تکمیل آداپتورهای عملیاتی Google Ads و AdSense و اتصال Google Sign-In و reCAPTCHA.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
+      "اتصال AI به سایر گردش‌کارهای محتوا و افزودن کنترل بودجه، صف ترجمه و نمایش وضعیت ترجمه‌های تولیدشده.",
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
+      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8504,7 +8508,7 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 2,
+  "open_pull_requests": 1,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8585,12 +8589,12 @@
     }
   },
   "firebase_service_account": {
-    "status": "in_progress_on_pull_request",
+    "status": "merged_in_main_ci_passed_runtime_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "branch": "feature/firebase-service-account",
+    "branch": "main",
     "pull_request": 190,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/190",
-    "source_commit": "6fc942b6856d87923367f6e55c53c3ac38cccca6",
+    "source_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
     "last_updated": "2026-12-02",
     "implemented": [
       "ثبت Firebase به‌عنوان ارائه‌دهنده service_account.",
@@ -8609,9 +8613,19 @@
       "توکن service account در settings به‌صورت رمزنگاری‌شده cache می‌شود و از serialization مدل حذف شده است."
     ],
     "qa": {
-      "latest_ci_run": 46812881272,
-      "status": "in_progress",
-      "note": "Final CI run 46812881272 is running on the latest PR #190 head after adding model serialization safeguards."
-    }
+      "ci_run": 46812905808,
+      "ci_conclusion": "success",
+      "frontend_build": "passed",
+      "npm_audit": "passed",
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "sqlite_tests": "353 passed (1376 assertions)",
+      "mysql_migrations": "passed",
+      "mysql_tests": "353 passed (1376 assertions)",
+      "composer_audit": "passed_no_security_advisories",
+      "post_merge_main_ci": "not_yet_verified",
+      "note": "PR #190 merged after full CI passed. Real Firebase service-account credentials and live project access have not been tested; no local Laragon migrations or browser/mobile acceptance were run."
+    },
+    "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118"
   }
 }
