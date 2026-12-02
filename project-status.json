@@ -7532,7 +7532,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "71661592438d2911ba2072dc4c4159b23d262342",
-    "status": "integration_work_consolidated_in_pr_187_ci_rerun_in_progress",
+    "status": "integration_pr_187_open_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7721,28 +7721,10 @@
     ],
     "open_pull_requests": [
       {
-        "number": 183,
-        "title": "Add Google and AI integration center",
-        "status": "open_draft_superseded_by_187",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/183"
-      },
-      {
-        "number": 184,
-        "title": "Build AMDB Integration Hub foundation",
-        "status": "open_draft_overlapping_architecture_superseded_by_187",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/184"
-      },
-      {
         "number": 185,
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
-      },
-      {
-        "number": 186,
-        "title": "Bump laravel/framework from 13.43.0 to 13.44.1",
-        "status": "open_dependency_update_included_in_187",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/186"
       },
       {
         "number": 187,
@@ -7791,6 +7773,24 @@
         "status": "closed_superseded",
         "replacement": 142,
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/139"
+      },
+      {
+        "number": 183,
+        "status": "closed_superseded",
+        "replacement": 187,
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/183"
+      },
+      {
+        "number": 184,
+        "status": "closed_superseded",
+        "replacement": 187,
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/184"
+      },
+      {
+        "number": 186,
+        "status": "closed_dependency_update_included_in_187",
+        "replacement": 187,
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/186"
       }
     ]
   },
@@ -8413,7 +8413,7 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "consolidated_hardening_in_pr_187_ci_pending",
+    "status": "consolidated_hardening_in_pr_187_ci_running",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "fix/integration-activation-safety",
     "pull_request": 187,
@@ -8444,13 +8444,14 @@
       "اتصال قابلیت‌های AI به گردش‌کارهای ترجمه، اخبار، کاتالوگ و مدیریت"
     ],
     "qa": {
-      "frontend_build": "passed_on_ci_run_46810198256",
-      "npm_audit": "passed_on_ci_run_46810198256",
-      "sqlite_tests": "earlier_run_completed_before_composer_audit_failure; rerun_pending",
-      "mysql_tests": "earlier_run_cancelled_by_matrix_fail_fast; rerun_pending",
-      "composer_audit": "patched_lockfile_added; latest_ci_pending",
-      "latest_ci_run": 46810198256,
-      "note": "PR #187 is not merged. The latest workflow is running against the updated Composer lockfile; do not treat this branch as production-ready until all jobs pass."
+      "frontend_build": "passed_on_latest_ci",
+      "npm_audit": "passed_on_latest_ci",
+      "sqlite_tests": "pending_latest_ci",
+      "mysql_tests": "pending_latest_ci",
+      "composer_audit": "pending_latest_ci",
+      "latest_ci_run": 46810254684,
+      "note": "PR #187 is not merged. Latest CI run 46810254684 is in progress after incorporating patched Composer and npm dependency versions.",
+      "latest_ci_status": "in_progress"
     },
     "note": "تغییرات PR #187 هنوز در main ادغام نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال باقی می‌ماند."
   }
