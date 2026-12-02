@@ -8710,7 +8710,7 @@
     "branch": "feature/google-sign-in",
     "pull_request": 193,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/193",
-    "source_commit": "cd466730c61110c68a6427f01016272d0a242204",
+    "source_commit": "115060ac87348e42bfd7667d7285a08c5711f969",
     "last_updated": "2026-12-02",
     "implemented": [
       "افزودن google_id یکتا و nullable به جدول users.",
@@ -8726,9 +8726,9 @@
       "هویت Google متصل‌شده به حساب دیگر قابل جایگزینی نیست."
     ],
     "qa": {
-      "latest_ci_run": 46815423724,
+      "latest_ci_run": 46815882452,
       "status": "in_progress",
-      "note": "PR #193 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is running."
+      "note": "Initial CI exposed a test expectation mismatch for RFC3986 query encoding; the assertion now parses decoded redirect parameters. Fresh CI run 46815882452 is in progress."
     }
   }
 }
