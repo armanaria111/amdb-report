@@ -7545,7 +7545,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "e17759e36d2a864451df1497976fed301990cf0f",
-    "status": "all_reviewed_integration_and_dependency_prs_closed; prs_187_188_189_190_191_192_merged; no_open_prs",
+    "status": "pr_187_188_189_190_191_192_merged; pr_193_google_sign_in_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7780,7 +7780,14 @@
         "tests": "357 passed / 1392 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
-    "open_pull_requests": [],
+    "open_pull_requests": [
+      {
+        "number": 193,
+        "title": "Add Google Sign-In for AMDB user accounts",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/193"
+      }
+    ],
     "changes": [
       "PR140 ادغام شد: تست‌های مستقل middleware کشور بیننده برای allowlist خالی، IPv4/IPv6، peer مجاز/غیرمجاز، کد کشور نامعتبر و نام هدر سفارشی؛ CI روی SQLite و MySQL 8.4 با 306 تست و 1193 assertion موفق.",
       "PR141 ادغام شد: سند governance برای provenance منبع، claimهای سطح فیلد، تاریخچه تغییرات ترجمه‌شده، پیشنهاد اصلاح، تشخیص تکراری، ادغام انسانی و واردسازی امن WordPress؛ README مخزن اصلی به سند پیوند دارد.",
@@ -7802,7 +7809,8 @@
       "PR #191 ادغام شد: Vite به 8.4.0 ارتقا یافت و override امن ws 8.23.1 حفظ شد. CI run 46813454721 موفق: SQLite و MySQL هر دو 353 تست و 1376 assertion؛ Vite build، npm audit، Composer audit و Blade checks موفق.",
       "PR #192 ادغام شد: گزارش‌های فقط‌خواندنی Google Ads v26 و AdSense v2، تست اتصال حساب‌ها، developer token رمزنگاری‌شده و پشتیبانی manager customer ID اضافه شد.",
       "CI run 46814512369 موفق: SQLite برابر 357 passed / 1392 assertions؛ MySQL 8.4 نیز 357 passed / 1392 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
-      "PRهای قدیمی #183، #184 و #185 بسته شدند؛ #183 و #184 ادغام نشدند و کارهای موردنیاز مرکز اتصالات در main از طریق PRهای ادغام‌شده بعدی موجود است. PR #185 با PR #191 جایگزین و بسته شد."
+      "PRهای قدیمی #183، #184 و #185 بسته شدند؛ #183 و #184 ادغام نشدند و کارهای موردنیاز مرکز اتصالات در main از طریق PRهای ادغام‌شده بعدی موجود است. PR #185 با PR #191 جایگزین و بسته شد.",
+      "PR #193 در حال بررسی است: ورود با Google برای کاربران عادی، پیوند امن ایمیل تأییدشده با حساب موجود، ایجاد حساب جدید با نقش user و دکمه ورود در صفحات ورود/ثبت‌نام اضافه شده است."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7821,12 +7829,10 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "اتصال Google Sign-In به ورود کاربران و reCAPTCHA به فرم‌های عمومی.",
-      "اتصال Google Ads و AdSense به گزارش‌های درآمدی AMDB و تسویه مالی، با تفکیک USD/EUR و حفظ واحدهای درآمدی پروژه.",
-      "تکمیل صف ترجمه خودکار، نمایش وضعیت ترجمه، کنترل بودجه و محدودیت نرخ AI.",
-      "تکمیل حقوق پخش و اتصال منبع PlaybackSource به CompanyTitleRight با کنترل قلمرو و بازه زمانی.",
-      "تکمیل سیستم مالی شرکت‌ها، قراردادها، دفترکل، تسویه و تبلیغات.",
-      "اجرای post-merge CI روی main و بررسی runtime، Migration و QA مرورگر/موبایل در Laragon پس از backup و اجازه کاربر."
+      "تکمیل CI و رفع هر شکست در PR #193؛ سپس ادغام Google Sign-In.",
+      "پیاده‌سازی reCAPTCHA v3 برای ورود، ثبت‌نام و فرم‌های عمومی.",
+      "اتصال Google Ads و AdSense به گزارش‌های درآمدی AMDB و تسویه مالی.",
+      "تکمیل حقوق پخش، سیستم مالی شرکت‌ها و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8519,7 +8525,7 @@
       "اتصال AI به صف‌های ترجمه/خبر/کاتالوگ با کنترل بودجه و نمایش وضعیت."
     ]
   },
-  "open_pull_requests": 0,
+  "open_pull_requests": 1,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8697,5 +8703,32 @@
       "note": "PR #192 merged after full CI passed. Real Google Ads developer token approval and AdSense live account credentials have not been tested."
     },
     "merge_commit": "e17759e36d2a864451df1497976fed301990cf0f"
+  },
+  "google_sign_in": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "feature/google-sign-in",
+    "pull_request": 193,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/193",
+    "source_commit": "cd466730c61110c68a6427f01016272d0a242204",
+    "last_updated": "2026-12-02",
+    "implemented": [
+      "افزودن google_id یکتا و nullable به جدول users.",
+      "OAuth authorization-code و OpenID Connect userinfo برای ورود کاربران.",
+      "کنترل state یک‌بارمصرف و تبادل code در سمت سرور.",
+      "پذیرش فقط email تأییدشده گوگل.",
+      "پیوند ایمیل تأییدشده به حساب موجود یا ساخت حساب جدید با نقش عادی user.",
+      "نمایش دکمه Google Sign-In فقط در صورت فعال بودن provider تأییدشده."
+    ],
+    "safeguards": [
+      "هیچ حساب جدیدی نقش admin یا artist دریافت نمی‌کند.",
+      "secret و access token به مرورگر ارسال نمی‌شوند.",
+      "هویت Google متصل‌شده به حساب دیگر قابل جایگزینی نیست."
+    ],
+    "qa": {
+      "latest_ci_run": 46815423724,
+      "status": "in_progress",
+      "note": "PR #193 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is running."
+    }
   }
 }
