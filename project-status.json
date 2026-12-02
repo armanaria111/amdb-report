@@ -4585,7 +4585,7 @@
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
+    "source_commit": "e17759e36d2a864451df1497976fed301990cf0f",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4622,7 +4622,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "PRs #187, #188, #189, #190 and #191 are merged. Integration foundation, GA4/Search Console reporting, read-only GTM/Drive, Firebase service-account verification, automatic missing catalog translations and Vite 8.4.0 with patched ws are in main. Operational Google Ads/AdSense, Google Sign-In, reCAPTCHA, remaining finance/rights and runtime acceptance remain open.",
+    "implementation_status": "PRs #187, #188, #189, #190, #191 and #192 are merged. Integration hub, verified provider activation, GA4/Search Console, read-only GTM/Drive, Firebase service-account, automatic catalog translations, Google Ads/AdSense reports, and Vite 8.4.0 with patched ws are in main. Google Sign-In, reCAPTCHA, remaining finance/rights and runtime acceptance remain open.",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -4655,12 +4655,14 @@
         "PR #187 CI run 46810254684 passed before merge: SQLite 338 passed / 1308 assertions; MySQL 8.4 338 passed / 1308 assertions; Vite production build, npm audit, Composer audit, Blade compilation and compiled-view PHP lint passed.",
         "Post-merge push CI on main has not yet been verified. Local Laragon, migration and browser/mobile acceptance were not run.",
         "PR #191 CI run 46813454721 passed before merge: Vite 8.4.0 build, npm audit, Blade compilation/lint, SQLite 353 passed / 1376 assertions, MySQL 8.4 353 passed / 1376 assertions, Composer audit with no advisories.",
-        "All tracked PRs #187, #188, #189, #190 and #191 are merged. No open PRs were returned by the latest check. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified."
+        "All tracked PRs #187, #188, #189, #190 and #191 are merged. No open PRs were returned by the latest check. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified.",
+        "PR #192 CI run 46814512369 passed before merge: Vite build, npm audit, Blade compilation/lint, SQLite 357 passed / 1392 assertions, MySQL 8.4 357 passed / 1392 assertions, Composer audit with no advisories.",
+        "PRs #187, #188, #189, #190, #191 and #192 are merged. PRs #183, #184 and #185 are closed; #183/#184 were not merged, while #185 was superseded by #191. No open PRs remain according to individual PR state checks. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
-      "latest_ci_run": 46813454721,
+      "latest_ci_run": 46814512369,
       "main_ci_conclusion": "post_merge_ci_not_yet_verified",
       "pull_request_ci_conclusion": "passed_before_merge",
       "mysql_ci_verified": true,
@@ -4936,7 +4938,7 @@
         ]
       },
       "latest_ci_status": "passed",
-      "tests_result": "353 passed / 1376 assertions on SQLite and MySQL 8.4",
+      "tests_result": "357 passed / 1392 assertions on SQLite and MySQL 8.4",
       "vite_build": "passed",
       "npm_audit": "passed",
       "composer_audit": "passed_no_advisories",
@@ -5435,7 +5437,7 @@
         }
       ]
     },
-    "latest_main_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
+    "latest_main_commit": "e17759e36d2a864451df1497976fed301990cf0f",
     "source_commit_audited": "6de4a5d25c7c249db4df3bfdabb8e953edfa185e",
     "latest_main_commit_verified_on": "2026-11-26",
     "local_activitylog_validation": {
@@ -7535,15 +7537,15 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
+  "latest_main_commit": "e17759e36d2a864451df1497976fed301990cf0f",
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
   "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
     "updated_at": "2026-12-02",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed",
-    "status": "pr_187_188_189_190_191_merged; pr_192_google_ads_adsense_reporting_ci_running",
+    "head_commit": "e17759e36d2a864451df1497976fed301990cf0f",
+    "status": "all_reviewed_integration_and_dependency_prs_closed; prs_187_188_189_190_191_192_merged; no_open_prs",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7768,16 +7770,17 @@
         "ci_run": 46813454721,
         "title": "Update Vite to 8.4.0 with patched ws dependency",
         "tests": "353 passed / 1376 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
-      }
-    ],
-    "open_pull_requests": [
+      },
       {
         "number": 192,
+        "status": "merged",
+        "merge_commit": "e17759e36d2a864451df1497976fed301990cf0f",
+        "ci_run": 46814512369,
         "title": "Add Google Ads and AdSense read-only reporting",
-        "status": "open_ci_running",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/192"
+        "tests": "357 passed / 1392 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
       }
     ],
+    "open_pull_requests": [],
     "changes": [
       "PR140 ادغام شد: تست‌های مستقل middleware کشور بیننده برای allowlist خالی، IPv4/IPv6، peer مجاز/غیرمجاز، کد کشور نامعتبر و نام هدر سفارشی؛ CI روی SQLite و MySQL 8.4 با 306 تست و 1193 assertion موفق.",
       "PR141 ادغام شد: سند governance برای provenance منبع، claimهای سطح فیلد، تاریخچه تغییرات ترجمه‌شده، پیشنهاد اصلاح، تشخیص تکراری، ادغام انسانی و واردسازی امن WordPress؛ README مخزن اصلی به سند پیوند دارد.",
@@ -7797,7 +7800,9 @@
       "PR #190 ادغام شد: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده توکن و آزمون read-only پروژه Firebase اضافه شد.",
       "CI run 46812905808 موفق: SQLite برابر 353 passed / 1376 assertions؛ MySQL 8.4 نیز 353 passed / 1376 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #191 ادغام شد: Vite به 8.4.0 ارتقا یافت و override امن ws 8.23.1 حفظ شد. CI run 46813454721 موفق: SQLite و MySQL هر دو 353 تست و 1376 assertion؛ Vite build، npm audit، Composer audit و Blade checks موفق.",
-      "PR #192 در حال بررسی است: گزارش‌های فقط‌خواندنی Google Ads و AdSense، تست اتصال حساب‌ها، پشتیبانی developer token و manager customer ID و صفحات گزارش مدیریتی اضافه شده‌اند."
+      "PR #192 ادغام شد: گزارش‌های فقط‌خواندنی Google Ads v26 و AdSense v2، تست اتصال حساب‌ها، developer token رمزنگاری‌شده و پشتیبانی manager customer ID اضافه شد.",
+      "CI run 46814512369 موفق: SQLite برابر 357 passed / 1392 assertions؛ MySQL 8.4 نیز 357 passed / 1392 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
+      "PRهای قدیمی #183، #184 و #185 بسته شدند؛ #183 و #184 ادغام نشدند و کارهای موردنیاز مرکز اتصالات در main از طریق PRهای ادغام‌شده بعدی موجود است. PR #185 با PR #191 جایگزین و بسته شد."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7816,10 +7821,12 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "تکمیل CI و رفع هر شکست در PR #192؛ سپس ادغام گزارش‌های Google Ads و AdSense.",
       "اتصال Google Sign-In به ورود کاربران و reCAPTCHA به فرم‌های عمومی.",
-      "اتصال سایر workflowهای AI و کنترل بودجه/صف ترجمه.",
-      "تکمیل حقوق پخش، سیستم مالی شرکت‌ها و پذیرش نهایی پروژه."
+      "اتصال Google Ads و AdSense به گزارش‌های درآمدی AMDB و تسویه مالی، با تفکیک USD/EUR و حفظ واحدهای درآمدی پروژه.",
+      "تکمیل صف ترجمه خودکار، نمایش وضعیت ترجمه، کنترل بودجه و محدودیت نرخ AI.",
+      "تکمیل حقوق پخش و اتصال منبع PlaybackSource به CompanyTitleRight با کنترل قلمرو و بازه زمانی.",
+      "تکمیل سیستم مالی شرکت‌ها، قراردادها، دفترکل، تسویه و تبلیغات.",
+      "اجرای post-merge CI روی main و بررسی runtime، Migration و QA مرورگر/موبایل در Laragon پس از backup و اجازه کاربر."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8467,7 +8474,7 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "merged_in_main_ci_passed_runtime_workflows_pending",
+    "status": "integration_foundation_and_provider_verification_merged_in_main",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "pull_request": 187,
@@ -8475,26 +8482,12 @@
     "source_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
     "last_updated": "2026-12-02",
     "implemented": [
-      "مرکز مدیریت اتصالات Google و هوش مصنوعی با رابط انگلیسی، دری و پشتو",
-      "ثبت چند credential برای هر ارائه‌دهنده، اولویت‌بندی و فعال/غیرفعال‌سازی",
-      "رمزنگاری کلیدها و توکن‌های OAuth با Laravel Crypt",
-      "OAuth authorization برای Google Analytics، Search Console، AdSense، Google Ads و Google OAuth client",
-      "اتصال تولید متن از طریق OpenAI-compatible، Gemini و Cloudflare Workers AI با fallback بر اساس اولویت",
-      "ثبت آمار درخواست و توکن بدون ذخیره متن prompt",
-      "تست اتصال عمومی برای OpenAI، NVIDIA، Gemini، Cloudflare و endpoint سازگار سفارشی",
-      "تخصیص کاربرد برای هر اتصال هوش مصنوعی و انتخاب خودکار ارائه‌دهنده بر اساس کاربرد و اولویت",
-      "اعتبارسنجی سخت‌گیرانه‌تر نشانی HTTPS ارائه‌دهنده سفارشی برای کاهش خطر SSRF",
-      "مدیریت چرخه عمر OAuth گوگل با استفاده مجدد از access token معتبر و نوسازی رمزنگاری‌شده با refresh token",
-      "اتصال جدید همیشه غیرفعال ذخیره می‌شود و فعال‌سازی نیازمند آزمون موفق همان ارائه‌دهنده است.",
-      "امکان آزمون اتصال AI در حالت غیرفعال؛ آزمون موفق به‌تنهایی اتصال را فعال نمی‌کند.",
-      "تغییر secret، model، purpose، client ID، account ID یا endpoint نتیجه آزمون قبلی را باطل می‌کند.",
-      "پیام‌های گردش‌کار تأیید اتصال در انگلیسی، دری و پشتو اضافه شد.",
-      "ارتقای ws به 8.23.1 برای رفع GHSA-37g9-w4hg-h9qr و به‌روزرسانی composer.lock به Laravel 13.44.1 و Symfony 8.2.0.",
-      "اتصال جدید همیشه غیرفعال ذخیره می‌شود؛ فعال‌سازی نیازمند آزمون موفق همان ارائه‌دهنده یا OAuth موفق است.",
-      "امکان آزمون اتصال AI در حالت غیرفعال؛ آزمون موفق به‌تنهایی اتصال را فعال نمی‌کند.",
-      "تغییر secret، model، purpose، client ID، account ID یا endpoint نتیجه آزمون قبلی را باطل می‌کند.",
-      "پیام‌های گردش‌کار تأیید اتصال در انگلیسی، دری و پشتو اضافه شد.",
-      "ارتقای Laravel به 13.44.1، Symfony به 8.2.0 و ws به 8.23.1 برای رفع advisories وابستگی‌ها."
+      "مرکز مدیریت اتصالات سرویس‌ها در پنل مدیریت و کنترل فعال/غیرفعال‌سازی.",
+      "پشتیبانی providerهای OpenAI-compatible، Gemini و Cloudflare Workers AI و انتخاب کاربرد AI.",
+      "ذخیره رمزنگاری‌شده credentialها و توکن‌های OAuth گوگل.",
+      "جریان OAuth و refresh token گوگل.",
+      "آزمون provider-specific و الزام موفقیت تست قبل از فعال‌سازی.",
+      "ثبت وضعیت، زمان پاسخ و میزان استفاده بدون نگهداری متن prompt."
     ],
     "not_yet_wired": [
       "گزارش‌گیری عملیاتی GA4، Search Console، AdSense و Google Ads",
@@ -8517,10 +8510,16 @@
       "post_merge_main_ci": "not_yet_verified",
       "note": "PR #187 was merged after its complete CI run passed. Local Laragon runtime, migrations, production credentials and browser/mobile acceptance remain unverified."
     },
-    "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
-    "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
+    "note": "PR #183 and #184 were closed without merge; the current main integration foundation and provider activation hardening are present through merged follow-up work including PR #187.",
+    "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
+    "not_yet_implemented": [
+      "Google Sign-In برای ورود واقعی کاربران.",
+      "reCAPTCHA verification در فرم‌های عمومی.",
+      "Firebase workflows فراتر از اتصال read-only پروژه.",
+      "اتصال AI به صف‌های ترجمه/خبر/کاتالوگ با کنترل بودجه و نمایش وضعیت."
+    ]
   },
-  "open_pull_requests": 1,
+  "open_pull_requests": 0,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8664,12 +8663,12 @@
     "merge_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed"
   },
   "google_ads_adsense_reporting": {
-    "status": "in_progress_on_pull_request",
+    "status": "merged_in_main_ci_passed",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "branch": "feature/google-ads-adsense-reporting",
+    "branch": "main",
     "pull_request": 192,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/192",
-    "source_commit": "16bbf2f31f96fa259591b9ded16f870972a51c32",
+    "source_commit": "e17759e36d2a864451df1497976fed301990cf0f",
     "last_updated": "2026-12-02",
     "implemented": [
       "Google Ads API v26 read-only campaign report for daily impressions, clicks, cost and conversions.",
@@ -8684,9 +8683,19 @@
       "Only enabled connections with successful account-specific verification can open reports."
     ],
     "qa": {
-      "latest_ci_run": 46814494446,
-      "status": "in_progress",
-      "note": "PR #192 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is running."
-    }
+      "ci_run": 46814512369,
+      "ci_conclusion": "success",
+      "frontend_build": "passed",
+      "npm_audit": "passed",
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "sqlite_tests": "357 passed (1392 assertions)",
+      "mysql_migrations": "passed",
+      "mysql_tests": "357 passed (1392 assertions)",
+      "composer_audit": "passed_no_security_advisories",
+      "post_merge_main_ci": "not_yet_verified",
+      "note": "PR #192 merged after full CI passed. Real Google Ads developer token approval and AdSense live account credentials have not been tested."
+    },
+    "merge_commit": "e17759e36d2a864451df1497976fed301990cf0f"
   }
 }
