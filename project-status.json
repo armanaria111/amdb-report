@@ -7541,7 +7541,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "fe93891c8e8894b2d2a876407a79618a1face0e0",
-    "status": "pr_187_pr_188_pr_189_merged_full_ci_passed; one_open_vite_dependency_pr",
+    "status": "pr_187_188_189_merged; pr_190_firebase_service_account_ci_running",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7758,6 +7758,12 @@
         "title": "Bump vite from 8.3.8 to 8.4.0",
         "status": "open",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/185"
+      },
+      {
+        "number": 190,
+        "title": "Add read-only Firebase service-account integration",
+        "status": "open_ci_running",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/190"
       }
     ],
     "changes": [
@@ -7775,7 +7781,8 @@
       "PR #188 ادغام شد: گزارش‌های فقط‌خواندنی Google Analytics 4 و Search Console، تست اتصال GA4 و Search Console، OAuth فقط‌خواندنی Google Tag Manager و Drive و صفحات گزارش مدیریتی اضافه شدند.",
       "CI run 46811052184 موفق: SQLite برابر 346 passed / 1333 assertions؛ MySQL 8.4 نیز 346 passed / 1333 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PR #189 ادغام شد: ترجمه خودکار فیلدهای خالی خبر، فیلم/سریال و شرکت به انگلیسی، دری افغانستان و پشتو با AI تأییدشده اضافه شد؛ ترجمه‌های دستی حفظ می‌شوند و تشخیص تکراری همچنان کاملاً deterministic است.",
-      "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق."
+      "CI run 46812139281 موفق: SQLite برابر 349 passed / 1348 assertions؛ MySQL 8.4 نیز 349 passed / 1348 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
+      "PR #190 در حال بررسی است: اتصال Firebase با Service Account، امضای JWT، scope فقط‌خواندنی firebase.readonly، ذخیره رمزنگاری‌شده access token و آزمون دسترسی به پروژه Firebase اضافه شده است."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7794,11 +7801,9 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
     ],
     "next_steps": [
-      "اتصال Firebase service-account authentication.",
+      "تکمیل CI و رفع هر شکست در PR #190؛ سپس ادغام اتصال read-only Firebase.",
       "تکمیل آداپتورهای عملیاتی Google Ads و AdSense و اتصال Google Sign-In و reCAPTCHA.",
-      "تکمیل گردش‌کارهای AI برای سایر نیازهای محتوا، افزودن کنترل بودجه و نمایش وضعیت ترجمه‌های تولیدشده.",
-      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه.",
-      "اجرای post-merge CI روی main و بررسی runtime/migration در Laragon پس از backup و اجازه کاربر."
+      "ادامه تکمیل بخش‌های مالی، حقوق پخش، تبلیغات و پذیرش نهایی پروژه."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8499,7 +8504,7 @@
     "note": "کد پایه و ایمنی چرخه فعال‌سازی در main ادغام شده‌اند؛ قابلیت‌های عملیاتی فهرست‌شده در not_yet_wired هنوز تکمیل نشده‌اند. OMDb همچنان عمداً خارج از allowlist و غیرفعال است.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57"
   },
-  "open_pull_requests": 1,
+  "open_pull_requests": 2,
   "open_pull_requests_checked_at": "2026-12-02",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
@@ -8577,6 +8582,34 @@
       "composer_audit": "passed_no_security_advisories",
       "post_merge_main_ci": "not_yet_verified",
       "note": "PR #189 merged after full CI passed. AI translation requires a verified provider configured for translation/general purpose. No live third-party translation provider credentials were tested."
+    }
+  },
+  "firebase_service_account": {
+    "status": "in_progress_on_pull_request",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "branch": "feature/firebase-service-account",
+    "pull_request": 190,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/190",
+    "source_commit": "6e5e2e8fa2f52f41ffe3257b631d192f8a38748e",
+    "last_updated": "2026-12-02",
+    "implemented": [
+      "ثبت Firebase به‌عنوان ارائه‌دهنده service_account.",
+      "پذیرش JSON حساب خدماتی در فیلد secret رمزنگاری‌شده و project ID در account/project ID.",
+      "ساخت JWT با RS256 و تبادل توکن فقط در endpoint ثابت oauth2.googleapis.com/token.",
+      "درخواست scope فقط‌خواندنی firebase.readonly.",
+      "ذخیره رمزنگاری‌شده access token و cache expiry در تنظیمات اتصال.",
+      "آزمون read-only دسترسی پروژه با Firebase Management API projects.get.",
+      "الزام تست موفق قبل از فعال‌سازی و باطل‌کردن cache و نتیجه تست هنگام تغییر credential یا project ID."
+    ],
+    "safeguards": [
+      "هیچ تغییری در پروژه Firebase، ساخت اپ، ارسال پیام یا نوشتن دیتابیس Firebase انجام نمی‌شود.",
+      "token_uri داخل JSON فقط در صورت تطابق دقیق با endpoint ثابت گوگل پذیرفته می‌شود.",
+      "هیچ credential واقعی در کد یا CI قرار نگرفته است."
+    ],
+    "qa": {
+      "latest_ci_run": 46812760297,
+      "status": "in_progress",
+      "note": "PR #190 has not been merged. Full SQLite/MySQL/Vite/Blade/dependency CI is pending."
     }
   }
 }
