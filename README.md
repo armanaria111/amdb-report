@@ -1,6 +1,20 @@
 # گزارش به‌روزشده AMDB — ۳ دسامبر ۲۰۲۶
 
-- آخرین commit شاخه `main`: `7679d999757811ab88599df57c5c93aee9e80fb2`.
+- آخرین commit شاخه `main`: `51a3b7b765e2ed4458918204cac4aeac7d3e8d03`.
+- PR [#168 — Google and AI integrations](https://github.com/armanaria111/amdb-laravel2/pull/168) ادغام شد.
+- CI پس از ادغام [run 47155581387](https://github.com/armanaria111/amdb-laravel2/actions/runs/47155581387) موفق است: SQLite و MySQL 8.4 هر دو **390 passed / 1509 assertions**؛ Vite production build، Blade compile/lint و Composer audit موفق‌اند.
+- تکمیل‌شده: AI drafting/rewriting/summary/SEO و ترجمه پیش‌نویس در فرم‌های خبر، اثر، جشنواره، هنرمند و شرکت؛ سقف ماهانه هر provider؛ reCAPTCHA v3 برای ورود/ثبت‌نام/تماس؛ خروجی کاتالوگ عمومی به Google Drive با scope محدود؛ GTM Consent Mode v2؛ Firebase Analytics فقط پس از رضایت کاربر؛ ماندگاری زبان و ترجمه زندگی‌نامه هنرمندان.
+- پیگیری خارج از CI در [Issue #197](https://github.com/armanaria111/amdb-laravel2/issues/197): اعتبارنامه‌های واقعی Google/AI، آزمون مرورگر و موبایل، بررسی consent و خروجی Drive در حساب واقعی، و تمرین backup/restore. خروجی Drive نسخه پشتیبان کامل دیتابیس نیست.
+- موارد باز دیگر: تشخیص تکراری #169، roadmap #170، مرکز واردسازی داده #171 و همگام‌سازی metadata در Composer #176.
+- مخزن گزارش فقط وضعیت و مستندات را نگهداری می‌کند؛ کد برنامه در مخزن اصلی باقی می‌ماند. OMDb طبق تصمیم مالک پروژه غیرفعال و unavailable باقی می‌ماند.
+
+[داشبورد زنده](https://armanaria111.github.io/amdb-report/) · [وضعیت ساختاریافته](project-status.json) · [مخزن برنامه](https://github.com/armanaria111/amdb-laravel2)
+
+---
+
+# گزارش به‌روزشده AMDB — ۳ دسامبر ۲۰۲۶
+
+- آخرین commit شاخه `main`: `51a3b7b765e2ed4458918204cac4aeac7d3e8d03`.
 - PR #193 (Google Sign-In) ادغام شد؛ اکنون PR بازی در مخزن برنامه وجود ندارد.
 - CI پس از ادغام main موفق است: SQLite و MySQL 8.4 هر دو **364 passed / 1423 assertions**؛ Vite، Blade، Migrationهای MySQL، npm audit و Composer audit موفق‌اند.
 - `composer audit --locked` بدون advisory است؛ بااین‌حال `composer validate` هنوز هشدار عدم تطابق metadata در `composer.lock` می‌دهد و `composer validate --strict` باید نهایی شود.
@@ -29,9 +43,9 @@
 
 آخرین commit تأییدشده مخزن برنامه روی شاخه `main`:
 
-`7679d999757811ab88599df57c5c93aee9e80fb2`
+`51a3b7b765e2ed4458918204cac4aeac7d3e8d03`
 
-PRهای #166، #172 تا #175 و سپس PRهای Dependabot #177 تا #182 نیز در ۲۷ نوامبر ۲۰۲۶ ادغام شدند. اکنون هیچ PR بازی در مخزن اصلی وجود ندارد. آخرین commit شاخه main برابر `7679d999757811ab88599df57c5c93aee9e80fb2` است. جزئیات ادغام‌ها در CHANGELOG و project-status.json ثبت شده‌اند.
+PRهای #166، #172 تا #175 و سپس PRهای Dependabot #177 تا #182 نیز در ۲۷ نوامبر ۲۰۲۶ ادغام شدند. اکنون هیچ PR بازی در مخزن اصلی وجود ندارد. آخرین commit شاخه main برابر `51a3b7b765e2ed4458918204cac4aeac7d3e8d03` است. جزئیات ادغام‌ها در CHANGELOG و project-status.json ثبت شده‌اند.
 
 ## آخرین کارهای غیرعملیاتی انجام‌شده
 
