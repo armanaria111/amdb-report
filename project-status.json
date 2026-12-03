@@ -8508,7 +8508,7 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "integration_foundation_and_provider_verification_merged_in_main",
+    "status": "integration_foundation_and_reporting_adapters_merged_main_ci_passed_runtime_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "pull_request": 187,
@@ -8524,33 +8524,37 @@
       "ثبت وضعیت، زمان پاسخ و میزان استفاده بدون نگهداری متن prompt."
     ],
     "not_yet_wired": [
-      "گزارش‌گیری عملیاتی GA4، Search Console، AdSense و Google Ads",
-      "استفاده از Google OAuth برای ورود واقعی کاربران",
-      "اتصال reCAPTCHA به فرم‌های عمومی",
-      "اتصال قابلیت‌های AI به گردش‌کارهای ترجمه، اخبار، کاتالوگ و مدیریت",
-      "ارائه‌دهندگان Google Tag Manager، Drive و Firebase هنوز نیازمند آداپتورهای اختصاصی هستند."
+      "Google reCAPTCHA verification in public forms.",
+      "AI drafting, rewriting, summaries, SEO metadata and moderation workflows in their content forms; automatic translation for blank news/title/company fields is already connected.",
+      "Google Drive write/export/backup workflows; current Drive connection is read-only.",
+      "Google Tag Manager event/consent deployment and Firebase client-side workflows beyond the read-only project connection.",
+      "Real provider credentials, quota configuration and live account-level verification."
     ],
     "qa": {
       "frontend_build": "passed",
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_php_lint": "passed",
-      "sqlite_tests": "338 passed (1308 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "338 passed (1308 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
       "ci_run": 46810254684,
       "ci_conclusion": "success",
-      "post_merge_main_ci": "not_yet_verified",
-      "note": "PR #187 was merged after its complete CI run passed. Local Laragon runtime, migrations, production credentials and browser/mobile acceptance remain unverified."
+      "post_merge_main_ci": "passed",
+      "note": "PR #187–#193 are merged. Post-merge main CI run 47142813448 passed with 364 tests / 1423 assertions on SQLite and MySQL 8.4, Vite/Blade checks, migrations and Composer audit. Real provider credentials, Laragon runtime and browser/mobile acceptance remain pending.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "vite_build": "passed",
+      "blade_lint": "passed"
     },
     "note": "PR #183 and #184 were closed without merge; the current main integration foundation and provider activation hardening are present through merged follow-up work including PR #187.",
     "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
     "not_yet_implemented": [
-      "Google Sign-In برای ورود واقعی کاربران.",
-      "reCAPTCHA verification در فرم‌های عمومی.",
-      "Firebase workflows فراتر از اتصال read-only پروژه.",
-      "اتصال AI به صف‌های ترجمه/خبر/کاتالوگ با کنترل بودجه و نمایش وضعیت."
+      "Google reCAPTCHA verification in public forms.",
+      "AI generation/improvement workflows beyond automatic catalog translation.",
+      "Google Drive export/backup write workflows.",
+      "Firebase client-side authentication, messaging and analytics workflows beyond read-only service-account verification."
     ]
   },
   "open_pull_requests": 0,
@@ -8587,12 +8591,15 @@
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_lint": "passed",
-      "sqlite_tests": "346 passed (1333 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "346 passed (1333 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
-      "post_merge_main_ci": "not_yet_verified",
-      "note": "PR #188 merged after full CI passed. Real Google credentials and live account-level access have not been tested; no local Laragon migrations or browser/mobile acceptance were run."
+      "post_merge_main_ci": "passed",
+      "note": "PR #188 merged after full CI passed. Real Google credentials and live account-level access have not been tested; no local Laragon migrations or browser/mobile acceptance were run. Post-merge main CI run 47142813448 passed on 2026-12-03.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "vite_build": "passed"
     }
   },
   "automatic_catalog_translations": {
@@ -8625,12 +8632,15 @@
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_lint": "passed",
-      "sqlite_tests": "349 passed (1348 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "349 passed (1348 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
-      "post_merge_main_ci": "not_yet_verified",
-      "note": "PR #189 merged after full CI passed. AI translation requires a verified provider configured for translation/general purpose. No live third-party translation provider credentials were tested."
+      "post_merge_main_ci": "passed",
+      "note": "PR #189 merged after full CI passed. AI translation requires a verified provider configured for translation/general purpose. No live third-party translation provider credentials were tested. Post-merge main CI run 47142813448 passed on 2026-12-03.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "vite_build": "passed"
     }
   },
   "firebase_service_account": {
@@ -8664,12 +8674,15 @@
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_lint": "passed",
-      "sqlite_tests": "353 passed (1376 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "353 passed (1376 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
-      "post_merge_main_ci": "not_yet_verified",
-      "note": "PR #190 merged after full CI passed. Real Firebase service-account credentials and live project access have not been tested; no local Laragon migrations or browser/mobile acceptance were run."
+      "post_merge_main_ci": "passed",
+      "note": "PR #190 merged after full CI passed. Real Firebase service-account credentials and live project access have not been tested; no local Laragon migrations or browser/mobile acceptance were run. Post-merge main CI run 47142813448 passed on 2026-12-03.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "vite_build": "passed"
     },
     "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118"
   },
@@ -8688,11 +8701,14 @@
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_lint": "passed",
-      "sqlite_tests": "353 passed (1376 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "353 passed (1376 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
-      "note": "PR #191 merged after full CI passed. The patched ws 8.23.1 override was preserved."
+      "note": "PR #191 merged after full CI passed. The patched ws 8.23.1 override was preserved. Post-merge main CI run 47142813448 passed on 2026-12-03.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "post_merge_main_ci": "passed"
     },
     "merge_commit": "301524813c954c6d4eb4bb1dec76ebe3757bb3ed"
   },
@@ -8723,12 +8739,15 @@
       "npm_audit": "passed",
       "blade_compile": "passed",
       "blade_lint": "passed",
-      "sqlite_tests": "357 passed (1392 assertions)",
+      "sqlite_tests": "364 passed / 1423 assertions",
       "mysql_migrations": "passed",
-      "mysql_tests": "357 passed (1392 assertions)",
+      "mysql_tests": "364 passed / 1423 assertions",
       "composer_audit": "passed_no_security_advisories",
-      "post_merge_main_ci": "not_yet_verified",
-      "note": "PR #192 merged after full CI passed. Real Google Ads developer token approval and AdSense live account credentials have not been tested."
+      "post_merge_main_ci": "passed",
+      "note": "PR #192 merged after full CI passed. Real Google Ads developer token approval and AdSense live account credentials have not been tested. Post-merge main CI run 47142813448 passed on 2026-12-03.",
+      "run": 47142813448,
+      "conclusion": "success",
+      "vite_build": "passed"
     },
     "merge_commit": "e17759e36d2a864451df1497976fed301990cf0f"
   },
