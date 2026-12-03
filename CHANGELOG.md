@@ -1,3 +1,17 @@
+## 2026-12-03 — ادغام Google Sign-In و تأیید CI شاخه main
+
+- PR [#193 — Add Google Sign-In for AMDB user accounts](https://github.com/armanaria111/amdb-laravel2/pull/193) با روش squash در شاخه `main` ادغام شد؛ merge commit: `7679d999757811ab88599df57c5c93aee9e80fb2`.
+- ورود با Google از OpenID Connect استفاده می‌کند؛ ایمیل باید verified باشد، state یک‌بارمصرف است و حساب جدید فقط نقش عادی `user` می‌گیرد. دکمه ورود فقط پس از پیکربندی، تست موفق و فعال‌سازی اتصال ظاهر می‌شود.
+- CI پس از ادغام روی main در [run 47142813448](https://github.com/armanaria111/amdb-laravel2/actions/runs/47142813448) موفق شد: SQLite **364 passed / 1423 assertions**، MySQL 8.4 **364 passed / 1423 assertions**، Migrationهای MySQL، Vite production build، Blade compile/lint، npm audit و Composer audit موفق.
+- `composer audit --locked` اعلام کرد هیچ advisory امنیتی وجود ندارد؛ Symfony `http-kernel`، `mailer` و `routing` در lockfile روی `v8.2.0` هستند.
+- مورد باز امنیت وابستگی‌ها به همگام‌سازی metadata در `composer.lock` محدود شده است: workflow فعلاً mismatch را به warning تبدیل می‌کند و `composer validate --strict` هنوز باید بدون هشدار اجرا شود.
+- Issueهای #167، #168، #169، #170، #171 و #176 با شواهد جدید بازبینی و در هرکدام یادداشت وضعیت ثبت شد؛ هیچ‌کدام صرفاً برای تمیزشدن فهرست، بسته نشدند.
+- فایل `project-status.json`، README و این CHANGELOG به‌روزرسانی شدند. مخزن گزارش همچنان فقط مستندات/وضعیت است.
+- موارد خارج از دسترسی ابری: همگام‌سازی Laragon، backup دیتابیس محلی، مرورگر/موبایل و Production. هیچ migration یا reset روی دیتابیس محلی کاربر انجام نشد.
+- OMDb همچنان غیرفعال و unavailable باقی می‌ماند.
+
+---
+
 ## 2026-11-27 — توسعه مرکز اتصالات Google و هوش مصنوعی (در انتظار ادغام)
 
 - یک PR در مخزن اصلی با شماره [#183](https://github.com/armanaria111/amdb-laravel2/pull/183) و شاخه `feature/google-ai-integration-center` ایجاد شد؛ تغییرات هنوز در `main` ادغام نشده‌اند.
