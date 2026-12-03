@@ -1,3 +1,17 @@
+# گزارش به‌روزشده AMDB — ۳ دسامبر ۲۰۲۶
+
+- آخرین commit شاخه `main`: `7679d999757811ab88599df57c5c93aee9e80fb2`.
+- PR #193 (Google Sign-In) ادغام شد؛ اکنون PR بازی در مخزن برنامه وجود ندارد.
+- CI پس از ادغام main موفق است: SQLite و MySQL 8.4 هر دو **364 passed / 1423 assertions**؛ Vite، Blade، Migrationهای MySQL، npm audit و Composer audit موفق‌اند.
+- `composer audit --locked` بدون advisory است؛ بااین‌حال `composer validate` هنوز هشدار عدم تطابق metadata در `composer.lock` می‌دهد و `composer validate --strict` باید نهایی شود.
+- موارد باز اصلی: همگام‌سازی و QA محلی Laragon، مرورگر/موبایل و Production، reCAPTCHA و workflowهای AI/Google باقیمانده، تست‌های پذیرش کامل duplicate detection، و مرکز واردسازی TMDB/Wikidata.
+- مخزن گزارش فقط وضعیت و مستندات را نگهداری می‌کند؛ کد برنامه در مخزن اصلی باقی می‌ماند.
+- OMDb طبق تصمیم مالک پروژه غیرفعال و unavailable باقی می‌ماند.
+
+[داشبورد زنده](https://armanaria111.github.io/amdb-report/) · [وضعیت ساختاریافته](project-status.json) · [مخزن برنامه](https://github.com/armanaria111/amdb-laravel2)
+
+---
+
 # مرکز گزارش پروژه بانک اطلاعاتی فیلم افغانستان (AMDB)
 
 **نام انگلیسی:** Afghanistan Movie Database  
@@ -5,7 +19,7 @@
 **مخزن اصلی کد:** https://github.com/armanaria111/amdb-laravel2  
 **مخزن گزارش:** https://github.com/armanaria111/amdb-report
 
-## وضعیت جاری — ۲۷ نوامبر ۲۰۲۶
+## وضعیت جاری — ۳ دسامبر ۲۰۲۶
 
 - [داشبورد زنده پروژه](https://armanaria111.github.io/amdb-report/)
 - [مرجع وضعیت ساختاریافته](project-status.json)
@@ -15,9 +29,9 @@
 
 آخرین commit تأییدشده مخزن برنامه روی شاخه `main`:
 
-`404a2a12ca663fc67f50d261f1bb8d9b327270f7`
+`7679d999757811ab88599df57c5c93aee9e80fb2`
 
-PRهای #166، #172 تا #175 و سپس PRهای Dependabot #177 تا #182 نیز در ۲۷ نوامبر ۲۰۲۶ ادغام شدند. اکنون هیچ PR بازی در مخزن اصلی وجود ندارد. آخرین commit شاخه main برابر `404a2a12ca663fc67f50d261f1bb8d9b327270f7` است. جزئیات ادغام‌ها در CHANGELOG و project-status.json ثبت شده‌اند.
+PRهای #166، #172 تا #175 و سپس PRهای Dependabot #177 تا #182 نیز در ۲۷ نوامبر ۲۰۲۶ ادغام شدند. اکنون هیچ PR بازی در مخزن اصلی وجود ندارد. آخرین commit شاخه main برابر `7679d999757811ab88599df57c5c93aee9e80fb2` است. جزئیات ادغام‌ها در CHANGELOG و project-status.json ثبت شده‌اند.
 
 ## آخرین کارهای غیرعملیاتی انجام‌شده
 
@@ -33,10 +47,10 @@ PRهای #166، #172 تا #175 و سپس PRهای Dependabot #177 تا #182 نی
 - PR #175: SQLite **308 passed / 1208 assertions** و MySQL 8.4 **308 passed / 1208 assertions**؛ Vite production build موفق.
 - PR #173: MySQL 8.4 **312 passed / 1213 assertions**؛ Vite موفق.
 - PR #174: MySQL 8.4 **311 passed / 1219 assertions**؛ Migrationها، Blade و Vite موفق.
-- Composer Audit همچنان به‌دلیل پنج advisory در `symfony/http-kernel`، `symfony/mailer` و `symfony/routing` شکست می‌خورد. PR #175 اجرای تست SQLite را قبل از Audit قرار داد؛ هشدارهای امنیتی را رفع نکرد.
+- پس از ارتقای Symfony به `v8.2.0`، اجرای `composer audit --locked` در CI روی main موفق است و advisory شناخته‌شده‌ای گزارش نمی‌شود. بااین‌حال Composer validation هنوز هشدار می‌دهد metadata فایل `composer.lock` با `composer.json` همگام نیست؛ رفع این هشدار و بازگرداندن `composer validate --strict` باقی است.
 - Dependabot در PR #166 فعال شده تا به‌روزرسانی‌های وابستگی را پیشنهاد کند؛ این تنظیم به‌تنهایی lockfile را اصلاح نمی‌کند.
 
-CI پس از آخرین ادغام روی commit نهایی `main` هنوز در این snapshot تأیید نشده است. نتایج CI سرشاخه PRها جایگزین QA مرورگر، QA موبایل، پذیرش محلی Laragon یا smoke test محیط عملیاتی نیستند.
+CI پس از ادغام PR #193 روی commit نهایی `main` در run [47142813448](https://github.com/armanaria111/amdb-laravel2/actions/runs/47142813448) تأیید شد: SQLite و MySQL 8.4 هر دو 364 تست / 1423 assertion؛ Migrationهای MySQL، Vite build، Blade compile/lint، npm audit و Composer audit موفق. نتایج CI سرشاخه PRها جایگزین QA مرورگر، QA موبایل، پذیرش محلی Laragon یا smoke test محیط عملیاتی نیستند.
 
 ## موارد باقی‌مانده برای پذیرش نهایی
 
