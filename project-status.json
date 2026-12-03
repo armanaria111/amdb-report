@@ -17,10 +17,10 @@
     "database_name": "amdbl",
     "report_scope": "این مخزن فقط برای گزارش و پیگیری AMDB است و کد اصلی پروژه را تغییر نمی‌دهد.",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "source_commit_audited": "71661592438d2911ba2072dc4c4159b23d262342",
+    "source_commit_audited": "7679d999757811ab88599df57c5c93aee9e80fb2",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "71661592438d2911ba2072dc4c4159b23d262342",
-    "latest_main_commit_verified_on": "2026-11-27",
+    "latest_main_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
+    "latest_main_commit_verified_on": "2026-12-03",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
   },
@@ -3297,15 +3297,10 @@
     ]
   },
   "current_open_items": [
-    "رفع پنج advisory Composer در symfony/http-kernel، symfony/mailer و symfony/routing؛ Dependabot و به‌روزرسانی PHPUnit/Actions ادغام شده‌اند اما lockfile همچنان نیازمند اصلاح امن و composer audit --locked موفق است.",
-    "بررسی CI پس از آخرین ادغام روی main؛ CI سرشاخه PRها موفقیت تست و Build را نشان می‌دهد اما Composer Audit هنوز شکست دارد و نتیجه push CI روی آخرین main تأیید نشده است.",
-    "همگام‌سازی امن checkout محلی Laragon با main commit 404a2a12ca663fc67f50d261f1bb8d9b327270f7؛ پیش از pull وضعیت git و تغییرات محلی حفظ شوند.",
     "اجرای Migrationهای افزایشی فقط پس از backup و بررسی migrate:status؛ هیچ Migration محلی یا دیتابیس کاربر در این ادغام‌ها اجرا نشده است.",
     "اجرای QA مرورگر برای حفظ زبان پس از refresh/login/logout و بررسی سه زبان؛ PR174 تست CI دارد اما QA مرورگر انجام نشده است.",
     "OMDb همچنان باید خاموش بماند؛ فعال‌سازی فقط پس از تأیید حقوق تجاری، caching، attribution، retention و نمایش مجاز.",
-    "رفع پنج advisory Composer در symfony/http-kernel، symfony/mailer و symfony/routing؛ Dependabot فعال شده اما lockfile هنوز نیازمند به‌روزرسانی امن و composer audit --locked موفق است.",
     "بررسی CI پس از ادغام نهایی روی main؛ CI سرشاخه PRها اجرا شده اما نتیجه main پس از آخرین merge هنوز تأیید نشده است.",
-    "همگام‌سازی امن checkout محلی Laragon با main commit 4fba5205420931dcdbba8ceaad1ffca19298af75؛ پیش از pull وضعیت git و تغییرات محلی حفظ شوند.",
     "اجرای Migrationهای افزایشی فقط پس از backup و بررسی migrate:status؛ هیچ Migration محلی یا دیتابیس کاربر در این ادغام‌ها اجرا نشده است.",
     "تأیید OMDb همچنان خاموش بماند؛ فعال‌سازی فقط پس از تأیید حقوق تجاری، caching، attribution، retention و نمایش مجاز.",
     "نگاشت شناسه WordPress برای آثار و واردسازی عوامل اکنون در main موجود است؛ commit 209d99d9c0756653ab11ba563e0bc714061d56c9 و فایل‌های فعلی main آن را تأیید می‌کنند. شاخه قدیمی feature/wordpress-title-credit-mapping به‌علت ۸۳ commit عقب‌ماندگی نباید جداگانه ادغام شود.",
@@ -3322,7 +3317,16 @@
     "اجرای Migrationهای جدید فقط پس از backup، بررسی migrate:status و آزمون MySQL staging؛ هیچ Migration روی دیتابیس محلی یا عملیاتی کاربر اجرا نشده است.",
     "برای فعال‌سازی پرداخت مصرف‌کننده باید provider، کشورها و ارزها جداگانه انتخاب شوند؛ adapter واقعی، sandbox، refund و reconciliation هنوز باقی‌اند.",
     "اجرای Migrationهای viewer commerce/payment و history retention فقط پس از backup، بررسی migrate:status و آزمون MySQL staging؛ هیچ Migration روی دیتابیس کاربر اجرا نشده است.",
-    "گردش‌کار هزینه/صورتحساب کمپین‌های تبلیغاتی شرکت‌ها هنوز جدا از دفتر درآمد پلتفرم است و باید با مدل قرارداد و پرداخت دستی/آنلاین هماهنگ طراحی شود؛ هیچ تسویه‌ای خودکار فعال نشود."
+    "گردش‌کار هزینه/صورتحساب کمپین‌های تبلیغاتی شرکت‌ها هنوز جدا از دفتر درآمد پلتفرم است و باید با مدل قرارداد و پرداخت دستی/آنلاین هماهنگ طراحی شود؛ هیچ تسویه‌ای خودکار فعال نشود.",
+    "همگام‌سازی امن Laragon با main commit 7679d999757811ab88599df57c5c93aee9e80fb2؛ ابتدا git status و backup، حفظ composer.lock محلی و عدم reset.",
+    "بازگرداندن composer validate --strict با همگام‌سازی صحیح metadata در composer.lock؛ composer audit --locked اکنون بدون advisory است.",
+    "QA مرورگر و موبایل روی checkout جاری: ورود/ثبت‌نام از جمله Google پس از تنظیم OAuth واقعی، پنل‌ها، سه زبان و RTL/LTR.",
+    "تکمیل Issue #168: اتصال reCAPTCHA، ابزارهای AI تولید/بهبود محتوا، workflowهای Google Drive و تست credentialهای واقعی.",
+    "تکمیل معیارهای Issue #169: پوشش تستی company/title/news، alias و شناسه‌ها، concurrency، مسیرهای import/API و merge/rollback روی MySQL.",
+    "تکمیل Issue #171: آداپتورهای TMDB و Wikidata، مقایسه و ورود انتخابی فیلدها، provenance، مجوز تجاری و rollback؛ IMDb scraping و OMDb همچنان ممنوع/غیرفعال.",
+    "ادامه نقشه‌راه مادر #170 در milestoneهای مستقل؛ حقوق/درآمد شرکت‌ها، پخش، پرداخت مصرف‌کننده، رسانه، آمار و خدمات حرفه‌ای همچنان پذیرش مستقل می‌خواهند.",
+    "تست OAuth گوگل با Client ID/Secret و callback واقعی در دامنه HTTPS؛ هیچ credential واقعی در مخزن یا گزارش ثبت نشود.",
+    "تأیید نهایی Migrationها، لاگ‌ها و تمام گردش‌کارها روی Laragon/staging/Production؛ CI موفق جایگزین این پذیرش نیست."
   ],
   "post_pr21_localization": {
     "date": "2026-11-18",
@@ -4579,13 +4583,13 @@
     "notes": "گزارش ممیزی در docs/dependency-usage-audit.md مخزن اصلی قرار دارد. هیچ داده تجاری تغییر نکرده است."
   },
   "current_status": {
-    "snapshot_date": "2026-12-02",
+    "snapshot_date": "2026-12-03",
     "product_name": "Afghanistan Movie Database",
     "product_name_fa": "بانک اطلاعاتی فیلم افغانستان",
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "e17759e36d2a864451df1497976fed301990cf0f",
+    "source_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4622,7 +4626,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "PRs #187, #188, #189, #190, #191 and #192 are merged. Integration hub, verified provider activation, GA4/Search Console, read-only GTM/Drive, Firebase service-account, automatic catalog translations, Google Ads/AdSense reports, and Vite 8.4.0 with patched ws are in main. Google Sign-In, reCAPTCHA, remaining finance/rights and runtime acceptance remain open.",
+    "implementation_status": "PRs #187–#193 are merged. Google/AI integration foundation, Google read-only reports, Firebase read-only access, automatic catalog translation, Google Sign-In, and dependency security updates are in main. Main post-merge CI passed on 2026-12-03 (364 tests / 1423 assertions on SQLite and MySQL 8.4; Vite, Blade, migrations and Composer audit passed). Local Laragon/browser/production acceptance, Composer lock metadata reconciliation, reCAPTCHA, remaining AI workflows, duplicate-engine acceptance coverage and external metadata import remain open.",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -4657,14 +4661,15 @@
         "PR #191 CI run 46813454721 passed before merge: Vite 8.4.0 build, npm audit, Blade compilation/lint, SQLite 353 passed / 1376 assertions, MySQL 8.4 353 passed / 1376 assertions, Composer audit with no advisories.",
         "All tracked PRs #187, #188, #189, #190 and #191 are merged. No open PRs were returned by the latest check. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified.",
         "PR #192 CI run 46814512369 passed before merge: Vite build, npm audit, Blade compilation/lint, SQLite 357 passed / 1392 assertions, MySQL 8.4 357 passed / 1392 assertions, Composer audit with no advisories.",
-        "PRs #187, #188, #189, #190, #191 and #192 are merged. PRs #183, #184 and #185 are closed; #183/#184 were not merged, while #185 was superseded by #191. No open PRs remain according to individual PR state checks. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified."
+        "PRs #187, #188, #189, #190, #191 and #192 are merged. PRs #183, #184 and #185 are closed; #183/#184 were not merged, while #185 was superseded by #191. No open PRs remain according to individual PR state checks. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified.",
+        "PR #193 merged as 7679d999757811ab88599df57c5c93aee9e80fb2. Post-merge main CI run 47142813448 passed: SQLite 364 passed / 1423 assertions; MySQL 8.4 364 passed / 1423 assertions; MySQL migrations, Vite production build, Blade compile/lint, npm audit and composer audit passed. composer audit --locked found no advisories. Composer full validation still warns that composer.lock metadata is out of sync with composer.json."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
-      "latest_ci_run": 46814512369,
-      "main_ci_conclusion": "post_merge_ci_not_yet_verified",
-      "pull_request_ci_conclusion": "passed_before_merge",
+      "latest_ci_run": 47142813448,
+      "main_ci_conclusion": "success",
+      "pull_request_ci_conclusion": "passed",
       "mysql_ci_verified": true,
       "local_http_smoke": {
         "checked_at": "2026-11-22",
@@ -4938,12 +4943,31 @@
         ]
       },
       "latest_ci_status": "passed",
-      "tests_result": "357 passed / 1392 assertions on SQLite and MySQL 8.4",
+      "tests_result": "364 passed / 1423 assertions on SQLite and MySQL 8.4 (main push CI run 47142813448)",
       "vite_build": "passed",
       "npm_audit": "passed",
-      "composer_audit": "passed_no_advisories",
+      "composer_audit": "passed_no_security_advisories",
       "blade_compile": "passed",
-      "blade_lint": "passed"
+      "blade_lint": "passed",
+      "composer_validation": "warning_lock_metadata_out_of_sync; composer validate --no-check-lock passes and full validation is temporarily allowed to warn; composer validate --strict still pending",
+      "post_merge_main_ci": {
+        "run_id": 47142813448,
+        "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47142813448",
+        "conclusion": "success",
+        "checked_at": "2026-12-03",
+        "sqlite_tests": "364 passed / 1423 assertions",
+        "mysql_tests": "364 passed / 1423 assertions",
+        "mysql_migrations": "success",
+        "vite_build": "success",
+        "blade_compile": "success",
+        "blade_lint": "success",
+        "npm_audit": "success",
+        "composer_audit": "success_no_advisories",
+        "notes": [
+          "این CI روی GitHub و commit merge شده اجرا شده است؛ جایگزین تست Laragon، مرورگر یا Production نیست.",
+          "composer validate در workflow هنوز mismatch metadata فایل lock را به warning تبدیل می‌کند؛ validation سخت‌گیرانه باقی است."
+        ]
+      }
     },
     "release": {
       "latest_merged_pr": 182,
@@ -7294,7 +7318,7 @@
     ],
     "next_step": "بررسی چند صفحه نمونه هنرمند، سریال و اثر؛ سپس طراحی adapter واردسازی بر اساس فایل export واقعی و ساختار واقعی متادیتا."
   },
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "architecture_standards": {
     "catalog_domain": {
       "status": "implementation_in_review",
@@ -7541,11 +7565,11 @@
   "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
   "latest_main_commit_verified_on": "2026-12-02",
   "current_development": {
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-03",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "e17759e36d2a864451df1497976fed301990cf0f",
-    "status": "pr_187_188_189_190_191_192_merged; pr_193_google_sign_in_ci_running",
+    "head_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
+    "status": "pr_187_188_189_190_191_192_193_merged; post_merge_main_ci_passed; runtime_acceptance_pending",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7778,16 +7802,17 @@
         "ci_run": 46814512369,
         "title": "Add Google Ads and AdSense read-only reporting",
         "tests": "357 passed / 1392 assertions on SQLite and MySQL 8.4; Vite build, npm audit, Composer audit, Blade compile and lint passed"
-      }
-    ],
-    "open_pull_requests": [
+      },
       {
         "number": 193,
+        "status": "merged",
+        "merge_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
+        "ci_run": 47142813448,
         "title": "Add Google Sign-In for AMDB user accounts",
-        "status": "open_ci_running",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/193"
+        "tests": "364 passed / 1423 assertions on SQLite and MySQL 8.4; Vite, Blade, MySQL migrations, npm audit and Composer audit passed"
       }
     ],
+    "open_pull_requests": [],
     "changes": [
       "PR140 ادغام شد: تست‌های مستقل middleware کشور بیننده برای allowlist خالی، IPv4/IPv6، peer مجاز/غیرمجاز، کد کشور نامعتبر و نام هدر سفارشی؛ CI روی SQLite و MySQL 8.4 با 306 تست و 1193 assertion موفق.",
       "PR141 ادغام شد: سند governance برای provenance منبع، claimهای سطح فیلد، تاریخچه تغییرات ترجمه‌شده، پیشنهاد اصلاح، تشخیص تکراری، ادغام انسانی و واردسازی امن WordPress؛ README مخزن اصلی به سند پیوند دارد.",
@@ -7810,7 +7835,10 @@
       "PR #192 ادغام شد: گزارش‌های فقط‌خواندنی Google Ads v26 و AdSense v2، تست اتصال حساب‌ها، developer token رمزنگاری‌شده و پشتیبانی manager customer ID اضافه شد.",
       "CI run 46814512369 موفق: SQLite برابر 357 passed / 1392 assertions؛ MySQL 8.4 نیز 357 passed / 1392 assertions؛ Vite production build، npm audit، Composer audit، Blade compile و lint موفق.",
       "PRهای قدیمی #183، #184 و #185 بسته شدند؛ #183 و #184 ادغام نشدند و کارهای موردنیاز مرکز اتصالات در main از طریق PRهای ادغام‌شده بعدی موجود است. PR #185 با PR #191 جایگزین و بسته شد.",
-      "PR #193 در حال بررسی است: ورود با Google برای کاربران عادی، پیوند امن ایمیل تأییدشده با حساب موجود، ایجاد حساب جدید با نقش user و دکمه ورود در صفحات ورود/ثبت‌نام اضافه شده است."
+      "PR #193 در حال بررسی است: ورود با Google برای کاربران عادی، پیوند امن ایمیل تأییدشده با حساب موجود، ایجاد حساب جدید با نقش user و دکمه ورود در صفحات ورود/ثبت‌نام اضافه شده است.",
+      "PR #193 ادغام شد: Google Sign-In با OpenID Connect، ایمیل تأییدشده، پیوند امن حساب موجود یا ایجاد حساب عادی user و ترجمه سه‌زبانه.",
+      "CI پس از ادغام روی main در run 47142813448 موفق شد: SQLite و MySQL 8.4 هر دو 364 تست / 1423 assertion؛ Migrationهای MySQL، Vite build، Blade compile/lint، npm audit و Composer audit موفق.",
+      "composer audit --locked اکنون بدون advisory است؛ Symfony http-kernel، mailer و routing روی v8.2.0 هستند. بااین‌حال composer validate هنوز mismatch metadata فایل lock را warning می‌کند و composer validate --strict باقی است."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8525,8 +8553,8 @@
       "اتصال AI به صف‌های ترجمه/خبر/کاتالوگ با کنترل بودجه و نمایش وضعیت."
     ]
   },
-  "open_pull_requests": 1,
-  "open_pull_requests_checked_at": "2026-12-02",
+  "open_pull_requests": 0,
+  "open_pull_requests_checked_at": "2026-12-03",
   "google_reporting_adapters": {
     "status": "merged_in_main_ci_passed_runtime_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -8705,30 +8733,43 @@
     "merge_commit": "e17759e36d2a864451df1497976fed301990cf0f"
   },
   "google_sign_in": {
-    "status": "in_progress_on_pull_request",
+    "status": "merged_in_main_ci_passed_runtime_oauth_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "branch": "feature/google-sign-in",
+    "branch": "main",
     "pull_request": 193,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/193",
     "source_commit": "115060ac87348e42bfd7667d7285a08c5711f969",
-    "last_updated": "2026-12-02",
+    "merge_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
+    "last_updated": "2026-12-03",
     "implemented": [
       "افزودن google_id یکتا و nullable به جدول users.",
       "OAuth authorization-code و OpenID Connect userinfo برای ورود کاربران.",
       "کنترل state یک‌بارمصرف و تبادل code در سمت سرور.",
       "پذیرش فقط email تأییدشده گوگل.",
       "پیوند ایمیل تأییدشده به حساب موجود یا ساخت حساب جدید با نقش عادی user.",
-      "نمایش دکمه Google Sign-In فقط در صورت فعال بودن provider تأییدشده."
+      "نمایش دکمه Google Sign-In فقط در صورت فعال بودن provider تأییدشده.",
+      "ترجمه دکمه و پیام‌های خطا در انگلیسی، دری و پشتو."
     ],
     "safeguards": [
       "هیچ حساب جدیدی نقش admin یا artist دریافت نمی‌کند.",
       "secret و access token به مرورگر ارسال نمی‌شوند.",
-      "هویت Google متصل‌شده به حساب دیگر قابل جایگزینی نیست."
+      "هویت Google متصل‌شده به حساب دیگر قابل جایگزینی نیست.",
+      "OAuth state یک‌بارمصرف و endpointها rate-limited هستند."
     ],
     "qa": {
-      "latest_ci_run": 46815882452,
-      "status": "in_progress",
-      "note": "Initial CI exposed a test expectation mismatch for RFC3986 query encoding; the assertion now parses decoded redirect parameters. Fresh CI run 46815882452 is in progress."
+      "ci_run": 47142813448,
+      "ci_conclusion": "success",
+      "sqlite_tests": "364 passed / 1423 assertions",
+      "mysql_tests": "364 passed / 1423 assertions",
+      "mysql_migrations": "passed",
+      "vite_build": "passed",
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "npm_audit": "passed",
+      "composer_audit": "passed_no_security_advisories",
+      "runtime_google_credentials": "pending",
+      "browser_mobile_qa": "pending",
+      "note": "PR #193 merged. Post-merge main CI passed; real Google OAuth client credentials, redirect URI setup and browser login remain to be configured and tested by the site owner."
     }
   }
 }
