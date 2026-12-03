@@ -1,3 +1,17 @@
+## 2026-12-03 — تکمیل و ادغام #168: Google، AI و زبان‌ها
+
+- PR [#168](https://github.com/armanaria111/amdb-laravel2/pull/168) با squash ادغام شد؛ merge commit: `51a3b7b765e2ed4458918204cac4aeac7d3e8d03`.
+- CI پس از ادغام [run 47155581387](https://github.com/armanaria111/amdb-laravel2/actions/runs/47155581387) موفق شد: SQLite **390 passed / 1509 assertions** و MySQL 8.4 **390 passed / 1509 assertions**؛ Vite production build، Blade compile/lint و Composer audit موفق.
+- فرم‌های مدیریت خبر، اثر، جشنواره، هنرمند و شرکت به دستیار AI مجهز شدند: بهبود متن، خلاصه و SEO، ترجمه پیش‌نویس از دری به انگلیسی/پشتو؛ خروجی بدون ذخیره/انتشار خودکار و با تأیید ویراستار.
+- سقف ماهانه درخواست برای هر اتصال AI قابل تنظیم و پیش از درخواست خارجی اعمال می‌شود؛ usage log متن prompt را نگهداری نمی‌کند و هشدار هزینه/سهمیه نمایش داده می‌شود.
+- Google reCAPTCHA v3 با اتصال آزمایشی، token verification سمت سرور و enforcement روی ورود، ثبت‌نام و فرم تماس اضافه شد؛ secret فقط سمت سرور می‌ماند.
+- Google Drive به scopeهای `drive.file` و `drive.metadata.readonly` محدود شد و خروجی صریح JSON از حداکثر ۵۰۰۰ اثر منتشرشده اضافه شد؛ این قابلیت backup کامل دیتابیس نیست.
+- GTM Consent Mode v2 با پیش‌فرض denied و بارگذاری فقط پس از رضایت صریح؛ Firebase Web Analytics نیز فقط پس از رضایت فعال می‌شود. داده رویداد فرم محدود به شناسه فرم و مسیر صفحه است و مقادیر ورودی ارسال نمی‌شوند.
+- ترجمه‌های چندزبانه زندگی‌نامه هنرمندان و آزمون‌های ماندگاری زبان در صفحات عمومی، ورود/ثبت‌نام و مدیریت اضافه شدند.
+- اعتبارنامه‌های واقعی و QA مرورگر/موبایل در [Issue #197](https://github.com/armanaria111/amdb-laravel2/issues/197) پیگیری می‌شود؛ هیچ secret وارد مخزن نشده است.
+
+---
+
 ## 2026-12-03 — ادغام Google Sign-In و تأیید CI شاخه main
 
 - PR [#193 — Add Google Sign-In for AMDB user accounts](https://github.com/armanaria111/amdb-laravel2/pull/193) با روش squash در شاخه `main` ادغام شد؛ merge commit: `7679d999757811ab88599df57c5c93aee9e80fb2`.
