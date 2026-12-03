@@ -10,16 +10,16 @@
     "php": "8.5.12",
     "database": "MySQL",
     "development_environment": "Windows 10 + Laragon 8",
-    "local_path": "C:\\laragon\\www\\amdb",
+    "local_path": "C:\\laragon\\www\\amdb\\amdb-laravel2",
     "last_verified": "2026-12-03",
     "overall_progress": null,
     "progress_note": "درصد پیشرفت کلی نمایش داده نمی‌شود؛ وضعیت هر قابلیت، پنل، دیتابیس و QA مستقل است.",
     "database_name": "amdbl",
     "report_scope": "این مخزن فقط برای گزارش و پیگیری AMDB است و کد اصلی پروژه را تغییر نمی‌دهد.",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "source_commit_audited": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+    "source_commit_audited": "4190d9dc295e24e6e26ec9d0b816a6a9f0685618",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+    "latest_main_commit": "4190d9dc295e24e6e26ec9d0b816a6a9f0685618",
     "latest_main_commit_verified_on": "2026-12-03",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -8511,7 +8511,7 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "merged_main_ci_passed_live_credentials_and_browser_qa_pending",
+    "status": "merged_main_ci_passed_live_acceptance_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "pull_request": 168,
@@ -8527,13 +8527,7 @@
       "Per-provider monthly request limits enforced before outbound calls; usage logs exclude prompt text.",
       "Provider quota and billing disclosures."
     ],
-    "not_yet_wired": [
-      "Google reCAPTCHA verification in public forms.",
-      "AI drafting, rewriting, summaries, SEO metadata and moderation workflows in their content forms; automatic translation for blank news/title/company fields is already connected.",
-      "Google Drive write/export/backup workflows; current Drive connection is read-only.",
-      "Google Tag Manager event/consent deployment and Firebase client-side workflows beyond the read-only project connection.",
-      "Real provider credentials, quota configuration and live account-level verification."
-    ],
+    "not_yet_wired": [],
     "qa": {
       "ci_run": 47155581387,
       "ci_conclusion": "success",
@@ -8547,11 +8541,11 @@
     "note": "PR #183 and #184 were closed without merge; the current main integration foundation and provider activation hardening are present through merged follow-up work including PR #187.",
     "merge_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
     "not_yet_implemented": [
-      "Full database backup scheduling and restore verification.",
-      "Live browser/mobile acceptance with real provider credentials and production account settings."
+      "Live browser/mobile acceptance using real Google OAuth, reCAPTCHA, Drive, GTM, Firebase and AI provider credentials.",
+      "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 0,
+  "open_pull_requests": 1,
   "open_pull_requests_checked_at": "2026-12-03",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -8570,14 +8564,7 @@
       "محدودیت بازه گزارش در پنل به 90 روز و محدودسازی دسترسی گزارش به اتصال فعال و تأییدشده.",
       "ترجمه انگلیسی، دری و پشتو برای صفحات گزارش."
     ],
-    "not_yet_implemented": [
-      "Firebase service-account authentication",
-      "Google Ads campaign and reporting adapter",
-      "AdSense reporting adapter",
-      "Google Sign-In for actual user login",
-      "reCAPTCHA verification in public forms",
-      "AI workflow integration for translations, news and catalog"
-    ],
+    "not_yet_implemented": [],
     "qa": {
       "ci_run": 46811052184,
       "ci_conclusion": "success",
@@ -8609,7 +8596,11 @@
       ],
       "export_limit": 5000,
       "note": "Exports public published-title metadata only; not a full database backup."
-    }
+    },
+    "live_validation_pending": [
+      "Google OAuth and reporting credentials must be configured and verified on the secured staging/production environment.",
+      "Browser/mobile account-level acceptance remains tracked in issue #197."
+    ]
   },
   "automatic_catalog_translations": {
     "status": "merged_in_main_ci_passed",
@@ -8834,5 +8825,63 @@
     ],
     "follow_up_issue": 197,
     "follow_up_url": "https://github.com/armanaria111/amdb-laravel2/issues/197"
+  },
+  "ai_translation_source_locale_fix": {
+    "status": "merged_main_ci_passed",
+    "pull_request": 198,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/198",
+    "merge_commit": "ddffa7e722e4c76972e71f4b4bb63ce66fdc3f4f",
+    "implemented": [
+      "AI translation prompt explicitly receives source locale en, fa-AF or ps.",
+      "fa-AF is identified as Afghan Dari; target language remains explicit.",
+      "Feature test asserts source and target language instructions."
+    ],
+    "ci_run": 47156226096,
+    "ci_conclusion": "success",
+    "checks": [
+      "SQLite passed",
+      "MySQL 8.4 passed",
+      "Vite production build passed"
+    ]
+  },
+  "strict_composer_validation": {
+    "status": "merged_main_ci_passed",
+    "issue": 176,
+    "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/176",
+    "pull_request": 199,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/199",
+    "merge_commit": "4190d9dc295e24e6e26ec9d0b816a6a9f0685618",
+    "ci_run": 47156911797,
+    "ci_conclusion": "success",
+    "validation": "composer validate --strict is required in both SQLite and MySQL jobs; composer audit --locked remains enabled."
+  },
+  "catalog_duplicate_detection_followup": {
+    "status": "in_progress_ci_pending",
+    "issue": 169,
+    "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/169",
+    "pull_request": 200,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/200",
+    "branch": "fix/catalog-merge-cross-database-foreign-keys",
+    "head_commit": "d2df9536e6be833da6db03f8285bbf4e4c601afe",
+    "scope": [
+      "Replace MySQL-only information_schema foreign-key discovery with Laravel driver-aware schema introspection.",
+      "Add an end-to-end company merge regression test for SQLite and MySQL."
+    ],
+    "pending": [
+      "Latest SQLite/MySQL/Vite CI must pass before merge.",
+      "Public user submissions, imports and API entry points still need consistent duplicate checks.",
+      "Richer alias/transliteration matching, concurrency coverage and browser QA remain open."
+    ]
+  },
+  "composer_security_advisories": {
+    "status": "resolved_and_closed",
+    "issue": 176,
+    "patched_symfony_versions": {
+      "symfony/http-kernel": "v8.2.0",
+      "symfony/mailer": "v8.2.0",
+      "symfony/routing": "v8.2.0"
+    },
+    "strict_validation_pull_request": 199,
+    "issue_closed_on": "2026-12-03"
   }
 }
