@@ -11,15 +11,15 @@
     "database": "MySQL",
     "development_environment": "Windows 10 + Laragon 8",
     "local_path": "C:\\laragon\\www\\amdb",
-    "last_verified": "2026-11-27",
+    "last_verified": "2026-12-03",
     "overall_progress": null,
     "progress_note": "درصد پیشرفت کلی نمایش داده نمی‌شود؛ وضعیت هر قابلیت، پنل، دیتابیس و QA مستقل است.",
     "database_name": "amdbl",
     "report_scope": "این مخزن فقط برای گزارش و پیگیری AMDB است و کد اصلی پروژه را تغییر نمی‌دهد.",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "source_commit_audited": "7679d999757811ab88599df57c5c93aee9e80fb2",
+    "source_commit_audited": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "7679d999757811ab88599df57c5c93aee9e80fb2",
+    "latest_main_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
     "latest_main_commit_verified_on": "2026-12-03",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -258,7 +258,7 @@
     "detail": "شناسه‌های ar هنرمند و co شرکت در URLهای عمومی استفاده می‌شوند؛ شناسه am برای اثر در ساختار موجود است اما مسیر عمومی اثر همچنان بر slug استوار است. تست runtime انجام نشده است."
   },
   "latest_development": {
-    "date": "2026-11-27",
+    "date": "2026-12-03",
     "verified": [
       "مرحله اول ممیزی read-only سورس اصلی در commit a56e92080a227b9e4c531c9edf2e55a02e6946ab انجام شد.",
       "ساختار مخزن: ۴۶۰ ورودی در درخت، ۲۲ migration، ۳۴ فایل مدل PHP، ۳۷ فایل Blade، ۷۳ خط Route در web.php و ۷۱ فراخوانی name ثبت شد.",
@@ -718,7 +718,10 @@
       "تست اختصاصی تنظیمات سایت و درگاه زرین‌پال ۷ مورد با ۴۲ assertion موفق شد؛ تست Callback اشتراک زرین‌پال نیز ۴ مورد با ۶ assertion موفق شد.",
       "جمع QA تأییدشده این نوبت: ۹۷ تست موفق و ۳۷۶ assertion؛ Vite production build و git diff --check هر دو موفق شدند. هشدار اختیاری نبود پکیج fontaine باقی است.",
       "تغییرات اصلی با fast-forward از commit e567ccaf به 120d1027 دریافت شد؛ تغییر محلی composer.lock با stash/pop حفظ شد و همچنان modified و commit‌نشده است.",
-      "QA بصری مرورگر، viewport موبایل/دسکتاپ، اتصال واقعی زرین‌پال و آزمون عملیاتی محیط production هنوز انجام نشده‌اند."
+      "QA بصری مرورگر، viewport موبایل/دسکتاپ، اتصال واقعی زرین‌پال و آزمون عملیاتی محیط production هنوز انجام نشده‌اند.",
+      "PR #168 merged as 51a3b7b765e2ed4458918204cac4aeac7d3e8d03; post-merge CI run 47155581387 passed.",
+      "SQLite and MySQL 8.4 each passed 390 tests / 1509 assertions; Vite, Blade compilation/lint and Composer audit passed.",
+      "Issue #197 tracks real credential-based browser/mobile acceptance and a separate database backup/restore drill."
     ],
     "pending_at_that_point": [
       "افزودن و اجرای تست‌های Feature برای تمام سناریوهای امنیتی P0",
@@ -744,7 +747,7 @@
       "هیچ‌یک از hosted playback، upload، malware scan یا media probe در محیط production فعال نشده‌اند؛ feature flagها خاموش باقی مانده‌اند.",
       "PR96 برای تبدیل خصوصی HLS باز است؛ CI هنوز در حال اجرا/انتظار است. نتیجه ادغام و اجرای Migration روی MySQL هنوز تأیید نشده."
     ],
-    "summary": "PR132 خروجی PDF چندزبانه گزارش تبلیغات با Chromium با موفقیت در main ادغام شد؛ PR133 برای حفاظت از سابقه کمپین هنوز در جریان است.",
+    "summary": "PR #168 merged: AI editorial assistance and translation drafts, per-provider monthly caps, reCAPTCHA v3 public form enforcement, least-privilege Drive catalog export, GTM consent mode, Firebase Analytics consent gating, multilingual artist biographies and locale persistence. Main CI passed with 390 tests / 1509 assertions on SQLite and MySQL 8.4.",
     "company_advertising_panel": {
       "date": "2026-11-23",
       "branch": "feature/company-advertising-performance-details",
@@ -773,11 +776,11 @@
       ],
       "note": "شاخه قدیمی PR123 در مقایسه با main فعلی ۸۳ commit عقب است؛ تغییرات مربوطه در main موجودند. تست جدیدی اجرا نشد."
     },
-    "head_commit": "c793b06f290f77da225996e68f25a865abcd9e94",
+    "head_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
     "next_steps": [
-      "طراحی و پیاده‌سازی اتصال PlaybackSource به CompanyTitleRight با اعتبارسنجی وضعیت، بازه و قلمرو در ثبت/فعال‌سازی منبع و تحویل رسانه؛ حفظ امکان منابع بیرونی با سند مجوز قابل ردیابی.",
-      "بازبینی گردش‌کار ایجاد/واگذاری مالک اولیه شرکت و تکمیل کنترل حداقل یک owner فعال.",
-      "اجرای تست‌ها، Build، Migration و نصب وابستگی‌ها فقط در مرحله نهایی و با اجازه کاربر."
+      "Complete live credential and browser/mobile acceptance tracked in issue #197.",
+      "Continue duplicate-detection acceptance criteria in issue #169.",
+      "Resolve Composer lock metadata mismatch and strict validation in issue #176."
     ]
   },
   "known_issues": [
@@ -7561,9 +7564,9 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "e17759e36d2a864451df1497976fed301990cf0f",
-  "source_commit_audited": "120d1027d91102e277840be916a9ac17577e22f7",
-  "latest_main_commit_verified_on": "2026-12-02",
+  "latest_main_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+  "source_commit_audited": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+  "latest_main_commit_verified_on": "2026-12-03",
   "current_development": {
     "updated_at": "2026-12-03",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -8508,20 +8511,21 @@
     "qa": "feature test added but not executed in this session"
   },
   "google_ai_integration_center": {
-    "status": "integration_foundation_and_reporting_adapters_merged_main_ci_passed_runtime_credentials_pending",
+    "status": "merged_main_ci_passed_live_credentials_and_browser_qa_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "pull_request": 187,
-    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/187",
+    "pull_request": 168,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/168",
     "source_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-03",
     "implemented": [
-      "مرکز مدیریت اتصالات سرویس‌ها در پنل مدیریت و کنترل فعال/غیرفعال‌سازی.",
-      "پشتیبانی providerهای OpenAI-compatible، Gemini و Cloudflare Workers AI و انتخاب کاربرد AI.",
-      "ذخیره رمزنگاری‌شده credentialها و توکن‌های OAuth گوگل.",
-      "جریان OAuth و refresh token گوگل.",
-      "آزمون provider-specific و الزام موفقیت تست قبل از فعال‌سازی.",
-      "ثبت وضعیت، زمان پاسخ و میزان استفاده بدون نگهداری متن prompt."
+      "Integration Center with encrypted credentials, provider-specific connection tests and activation gates.",
+      "OpenAI-compatible, Gemini and Cloudflare Workers AI providers with purpose selection and multiple credentials.",
+      "Explicit AI improvement, summary, SEO title/description and translation drafts in admin content forms.",
+      "Dari-to-English/Pashto draft translation support across news, titles, festivals, artist biographies and company descriptions.",
+      "Editor confirmation before replacing content; generated drafts are not automatically saved or published.",
+      "Per-provider monthly request limits enforced before outbound calls; usage logs exclude prompt text.",
+      "Provider quota and billing disclosures."
     ],
     "not_yet_wired": [
       "Google reCAPTCHA verification in public forms.",
@@ -8531,36 +8535,26 @@
       "Real provider credentials, quota configuration and live account-level verification."
     ],
     "qa": {
-      "frontend_build": "passed",
-      "npm_audit": "passed",
-      "blade_compile": "passed",
-      "blade_php_lint": "passed",
-      "sqlite_tests": "364 passed / 1423 assertions",
-      "mysql_migrations": "passed",
-      "mysql_tests": "364 passed / 1423 assertions",
-      "composer_audit": "passed_no_security_advisories",
-      "ci_run": 46810254684,
+      "ci_run": 47155581387,
       "ci_conclusion": "success",
-      "post_merge_main_ci": "passed",
-      "note": "PR #187–#193 are merged. Post-merge main CI run 47142813448 passed with 364 tests / 1423 assertions on SQLite and MySQL 8.4, Vite/Blade checks, migrations and Composer audit. Real provider credentials, Laragon runtime and browser/mobile acceptance remain pending.",
-      "run": 47142813448,
-      "conclusion": "success",
+      "sqlite_tests": "390 passed / 1509 assertions",
+      "mysql_tests": "390 passed / 1509 assertions",
       "vite_build": "passed",
-      "blade_lint": "passed"
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "composer_audit": "passed"
     },
     "note": "PR #183 and #184 were closed without merge; the current main integration foundation and provider activation hardening are present through merged follow-up work including PR #187.",
-    "merge_commit": "3f5cdc9440ebe9eef2f5e2e4f52a191880243d57",
+    "merge_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
     "not_yet_implemented": [
-      "Google reCAPTCHA verification in public forms.",
-      "AI generation/improvement workflows beyond automatic catalog translation.",
-      "Google Drive export/backup write workflows.",
-      "Firebase client-side authentication, messaging and analytics workflows beyond read-only service-account verification."
+      "Full database backup scheduling and restore verification.",
+      "Live browser/mobile acceptance with real provider credentials and production account settings."
     ]
   },
   "open_pull_requests": 0,
   "open_pull_requests_checked_at": "2026-12-03",
   "google_reporting_adapters": {
-    "status": "merged_in_main_ci_passed_runtime_credentials_pending",
+    "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "pull_request": 188,
@@ -8600,6 +8594,21 @@
       "run": 47142813448,
       "conclusion": "success",
       "vite_build": "passed"
+    },
+    "google_tag_manager": {
+      "status": "consent_gated_client_deployment_implemented",
+      "consent_mode": "v2_default_denied",
+      "events": "minimal_form_submit_without_form_values",
+      "last_updated": "2026-12-03"
+    },
+    "google_drive": {
+      "status": "least_privilege_explicit_published_catalog_export_implemented",
+      "scopes": [
+        "drive.file",
+        "drive.metadata.readonly"
+      ],
+      "export_limit": 5000,
+      "note": "Exports public published-title metadata only; not a full database backup."
     }
   },
   "automatic_catalog_translations": {
@@ -8644,13 +8653,13 @@
     }
   },
   "firebase_service_account": {
-    "status": "merged_in_main_ci_passed_runtime_credentials_pending",
+    "status": "server_read_only_and_consent_gated_web_analytics_implemented",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "pull_request": 190,
     "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/190",
     "source_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-03",
     "implemented": [
       "ثبت Firebase به‌عنوان ارائه‌دهنده service_account.",
       "پذیرش JSON حساب خدماتی در فیلد secret رمزنگاری‌شده و project ID در account/project ID.",
@@ -8684,7 +8693,8 @@
       "conclusion": "success",
       "vite_build": "passed"
     },
-    "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118"
+    "merge_commit": "f6979b7ec39b6ccbdbbad511708c2b162a9ea118",
+    "client_analytics": "Firebase Web App config is public-only and Firebase Analytics initializes only after explicit consent."
   },
   "vite_8_4_0": {
     "status": "merged_in_main_ci_passed",
@@ -8790,5 +8800,39 @@
       "browser_mobile_qa": "pending",
       "note": "PR #193 merged. Post-merge main CI passed; real Google OAuth client credentials, redirect URI setup and browser login remain to be configured and tested by the site owner."
     }
+  },
+  "issue_168_completion": {
+    "date": "2026-12-03",
+    "status": "merged_main_ci_passed_live_acceptance_pending",
+    "source_repository": "https://github.com/armanaria111/amdb-laravel2",
+    "pull_request": 168,
+    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/168",
+    "merge_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+    "ci_run": 47155581387,
+    "ci_url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47155581387",
+    "tests": {
+      "sqlite": "390 passed / 1509 assertions",
+      "mysql_8_4": "390 passed / 1509 assertions",
+      "vite": "passed",
+      "blade_compile": "passed",
+      "blade_lint": "passed",
+      "composer_audit": "passed"
+    },
+    "implemented": [
+      "Protected AI editorial drafting, rewriting, summaries and SEO title/description actions for news, title, festival, artist and company forms.",
+      "Explicit Dari-to-English/Pashto translation drafts for news, titles, festivals, artist biographies and company descriptions; generated output is unsaved and requires editor approval.",
+      "Per-provider monthly AI request caps, provider usage logging without prompt text, and billing/quota disclosures.",
+      "Google reCAPTCHA v3 verification and enforcement on login, registration and contact form submissions; public site key only, secret server-side.",
+      "Google Drive least-privilege drive.file and drive.metadata.readonly scopes plus explicit export of up to 5000 published title metadata records.",
+      "Google Tag Manager Consent Mode v2 with default-denied optional analytics/ads, accept/reject controls and minimal form-submit events.",
+      "Optional Firebase Web App config and Firebase Analytics initialized only after explicit analytics consent; service-account secrets remain server-side.",
+      "Artist multilingual name, biography and birthplace management; locale persistence regression coverage across public, auth and admin pages."
+    ],
+    "not_in_scope_or_pending": [
+      "Live browser/mobile acceptance using real Google OAuth, reCAPTCHA, Drive, GTM, Firebase and AI provider credentials.",
+      "A full database backup/restore workflow; the Drive export contains published catalog metadata only."
+    ],
+    "follow_up_issue": 197,
+    "follow_up_url": "https://github.com/armanaria111/amdb-laravel2/issues/197"
   }
 }
