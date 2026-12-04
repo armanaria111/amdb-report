@@ -4969,11 +4969,16 @@
       "blade_lint": "passed",
       "composer_validation": "warning_lock_metadata_out_of_sync; composer validate --no-check-lock passes and full validation is temporarily allowed to warn; composer validate --strict still pending",
       "post_merge_main_ci": {
-        "run_id": null,
-        "url": null,
-        "conclusion": "pending",
+        "run_id": 47301882809,
+        "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47301882809",
+        "conclusion": "in_progress",
         "checked_at": "2026-12-04",
-        "note": "منتظر اجرای CI روی main پس از ادغام PR #233."
+        "jobs": {
+          "vite_production_build": "passed",
+          "sqlite_tests": "passed",
+          "mysql_8_4_tests": "running"
+        },
+        "note": "Post-merge CI for main after PR #233 is running."
       },
       "pr_ci_runs": {
         "224": {
@@ -5075,7 +5080,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "PRهای #224، #225، #226 و #230 با CI موفق ادغام شدند. PR #233 نیز سخت‌سازی تشخیص تکراری را با CI موفق ادغام کرد. در حال حاضر PR بازی وجود ندارد. تست‌های محلی Laragon و QA مرورگر/موبایل هنوز pending است؛ موارد وابسته به دسترسی محلی/اعتبارنامه واقعی نیز جداگانه باز می‌مانند.",
+    "note": "PRهای #224، #225، #226، #230 و #233 با موفقیت و CI سبز ادغام شدند؛ PR باز وجود ندارد. CI پس از ادغام #233 روی main در حال اجراست. QA محلی Laragon، مرورگر/موبایل و کارهای وابسته به اعتبارنامه واقعی همچنان باقی است.",
     "panels": [
       {
         "id": "admin",
@@ -9129,7 +9134,7 @@
     "checked_at": "2026-12-04"
   },
   "issue_169_followup_pr233": {
-    "status": "merged_main_ci_pending_browser_qa_pending",
+    "status": "merged_main_ci_running_browser_qa_pending",
     "pull_request": 233,
     "merge_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "ci_run": 47301426487,
