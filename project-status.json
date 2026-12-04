@@ -4680,7 +4680,10 @@
         "All tracked PRs #187, #188, #189, #190 and #191 are merged. No open PRs were returned by the latest check. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified.",
         "PR #192 CI run 46814512369 passed before merge: Vite build, npm audit, Blade compilation/lint, SQLite 357 passed / 1392 assertions, MySQL 8.4 357 passed / 1392 assertions, Composer audit with no advisories.",
         "PRs #187, #188, #189, #190, #191 and #192 are merged. PRs #183, #184 and #185 are closed; #183/#184 were not merged, while #185 was superseded by #191. No open PRs remain according to individual PR state checks. Post-merge main CI, Laragon runtime, migrations and browser/mobile acceptance are not yet verified.",
-        "PR #193 merged as 7679d999757811ab88599df57c5c93aee9e80fb2. Post-merge main CI run 47142813448 passed: SQLite 364 passed / 1423 assertions; MySQL 8.4 364 passed / 1423 assertions; MySQL migrations, Vite production build, Blade compile/lint, npm audit and composer audit passed. composer audit --locked found no advisories. Composer full validation still warns that composer.lock metadata is out of sync with composer.json."
+        "PR #193 merged as 7679d999757811ab88599df57c5c93aee9e80fb2. Post-merge main CI run 47142813448 passed: SQLite 364 passed / 1423 assertions; MySQL 8.4 364 passed / 1423 assertions; MySQL migrations, Vite production build, Blade compile/lint, npm audit and composer audit passed. composer audit --locked found no advisories. Composer full validation still warns that composer.lock metadata is out of sync with composer.json.",
+        "PR #234 documentation-only legal external-data reuse policy opened; no provider activated.",
+        "PR #235 company registration normalization regression fix and documentation update opened; tests deferred.",
+        "PR #236 watchlist reorder and membership regression tests opened; tests deferred."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
@@ -5084,7 +5087,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است.",
+    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است. در 2026-12-04 سه PR جدید #234 تا #236 در مخزن اصلی باز شدند؛ هیچ‌کدام هنوز ادغام نشده‌اند و اجرای تست‌ها طبق درخواست کاربر به مرحله نهایی موکول است.",
     "panels": [
       {
         "id": "admin",
@@ -5721,11 +5724,36 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 0,
+    "open_pull_requests": 3,
     "open_pull_requests_checked_at": "2026-12-04",
     "latest_merged_pr": 233,
     "latest_merged_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
-    "pending_feature_prs": []
+    "pending_feature_prs": [
+      {
+        "number": 234,
+        "title": "Document legal external data sourcing and reuse policy",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/234",
+        "state": "open",
+        "branch": "docs/legal-source-reuse-policy",
+        "scope": "Documentation: provider licensing, CC0/ODbL, commercial-use gates, field-level permissions and provenance."
+      },
+      {
+        "number": 235,
+        "title": "Normalize company registration identifiers in duplicate detection",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
+        "state": "open",
+        "branch": "fix/company-duplicate-identifier-normalization",
+        "scope": "Normalize registration identifiers consistently; add regression test and update duplicate-detection documentation."
+      },
+      {
+        "number": 236,
+        "title": "Add watchlist ordering and membership regression coverage",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
+        "state": "open",
+        "branch": "test/watchlist-reorder-ownership",
+        "scope": "Add tests for watchlist reorder persistence and rejection of titles outside the list."
+      }
+    ]
   },
   "report_methodology": {
     "version": 3,
@@ -8692,7 +8720,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 0,
+  "open_pull_requests": 3,
   "open_pull_requests_checked_at": "2026-12-04",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9183,5 +9211,35 @@
       "desktop/mobile language and form acceptance",
       "separate database backup/restore drill"
     ]
+  },
+  "issue_169_followup_pr235": {
+    "status": "open_pr_review_and_ci_pending",
+    "pull_request": 235,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
+    "changes": [
+      "مقایسه شماره ثبت شرکت‌ها در compareRecords با normalizeIdentifier یکسان شد.",
+      "آزمون regression برای دو شرکت با نام متفاوت و شماره ثبت هم‌ارز با قالب‌بندی متفاوت افزوده شد.",
+      "سند docs/catalog-duplicate-detection.md با پوشش title/artist/company/news/season/episode و محدودیت‌های merge همگام شد."
+    ],
+    "tests_executed": false,
+    "remaining": [
+      "بازبینی diff و CI",
+      "بررسی همه مسیرهای ورود title/company/news در import/API",
+      "QA مرورگر"
+    ]
+  },
+  "external_data_licensing_policy_pr234": {
+    "status": "open_documentation_pr",
+    "pull_request": 234,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/234",
+    "summary": "سیاست منبع و استفاده مجدد از داده خارجی؛ تفکیک مجوز Wikidata CC0 از حقوق منابع ثالث، ODbL برای OSM، قفل استفاده تجاری TMDB، محدودیت IMDb و خاموش ماندن OMDb.",
+    "provider_activation_changed": false
+  },
+  "issue_218_test_pr236": {
+    "status": "open_test_coverage_pr",
+    "pull_request": 236,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
+    "summary": "آزمون مرتب‌سازی فهرست تماشا و رد شناسه فیلمی که عضو همان فهرست نیست.",
+    "tests_executed": false
   }
 }
