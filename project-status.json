@@ -4685,7 +4685,7 @@
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
       "mysql_runtime_verified": false,
-      "latest_ci_run": 47142813448,
+      "latest_ci_run": 47298071143,
       "main_ci_conclusion": "success",
       "pull_request_ci_conclusion": "passed",
       "mysql_ci_verified": true,
@@ -4969,22 +4969,16 @@
       "blade_lint": "passed",
       "composer_validation": "warning_lock_metadata_out_of_sync; composer validate --no-check-lock passes and full validation is temporarily allowed to warn; composer validate --strict still pending",
       "post_merge_main_ci": {
-        "run_id": 47142813448,
-        "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47142813448",
+        "run_id": 47298071143,
+        "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47298071143",
         "conclusion": "success",
-        "checked_at": "2026-12-03",
-        "sqlite_tests": "364 passed / 1423 assertions",
-        "mysql_tests": "364 passed / 1423 assertions",
-        "mysql_migrations": "success",
-        "vite_build": "success",
-        "blade_compile": "success",
-        "blade_lint": "success",
-        "npm_audit": "success",
-        "composer_audit": "success_no_advisories",
-        "notes": [
-          "این CI روی GitHub و commit merge شده اجرا شده است؛ جایگزین تست Laragon، مرورگر یا Production نیست.",
-          "composer validate در workflow هنوز mismatch metadata فایل lock را به warning تبدیل می‌کند؛ validation سخت‌گیرانه باقی است."
-        ]
+        "checked_at": "2026-12-04",
+        "jobs": {
+          "vite_production_build": "passed",
+          "sqlite_tests": "passed",
+          "mysql_8_4_tests": "passed"
+        },
+        "note": "CI پس از ادغام PRهای #227 و #228 روی main موفق شد. تعداد دقیق تست‌ها در خلاصه run ثبت نشده؛ اجرای محلی Laragon و QA مرورگر/موبایل همچنان انجام نشده است."
       }
     },
     "release": {
