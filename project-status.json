@@ -17,9 +17,9 @@
     "database_name": "amdbl",
     "report_scope": "این مخزن فقط برای گزارش و پیگیری AMDB است و کد اصلی پروژه را تغییر نمی‌دهد.",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "source_commit_audited": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+    "source_commit_audited": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+    "latest_main_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "latest_main_commit_verified_on": "2026-12-04",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -9229,31 +9229,35 @@
     ]
   },
   "issue_169_followup_pr235": {
-    "status": "open_pr_review_and_ci_pending",
+    "status": "open_pr_updated_review_and_ci_pending",
     "pull_request": 235,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
+    "branch": "fix/company-duplicate-identifier-normalization",
+    "latest_commit": "dc6515aadd60be0db7ccb825b427ea7d17fbcac9",
     "changes": [
       "مقایسه شماره ثبت شرکت‌ها در compareRecords با normalizeIdentifier یکسان شد.",
+      "جست‌وجوی کاندیداهای شماره ثبت در تشخیص تعاملی با حذف قالب‌بندی رایج همگام شد.",
+      "پیشنهاد تکراری شرکت بر اساس وب‌سایت یا شماره ثبت حتی بدون واردشدن نام شرکت پشتیبانی شد.",
       "آزمون regression برای دو شرکت با نام متفاوت و شماره ثبت هم‌ارز با قالب‌بندی متفاوت افزوده شد.",
-      "سند docs/catalog-duplicate-detection.md با پوشش title/artist/company/news/season/episode و محدودیت‌های merge همگام شد."
+      "آزمون‌های پیشنهاد تکراری فقط با وب‌سایت یا فقط با شماره ثبت اضافه شد.",
+      "سند docs/catalog-duplicate-detection.md با پوشش انواع موجودیت و محدودیت‌های merge همگام شد."
     ],
     "tests_executed": false,
     "remaining": [
-      "بازبینی diff و CI",
+      "بازبینی diff و اجرای تست‌ها در مرحله نهایی",
       "بررسی همه مسیرهای ورود title/company/news در import/API",
       "QA مرورگر"
     ],
-    "ci_run": 47367500630,
-    "ci": "failed_vite_prerequisite_backend_tests_skipped"
+    "ci": "not_run_actions_unavailable"
   },
   "external_data_licensing_policy_pr234": {
-    "status": "open_documentation_pr",
+    "status": "merged_documentation_only",
     "pull_request": 234,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/234",
+    "merge_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "summary": "سیاست منبع و استفاده مجدد از داده خارجی؛ تفکیک مجوز Wikidata CC0 از حقوق منابع ثالث، ODbL برای OSM، قفل استفاده تجاری TMDB، محدودیت IMDb و خاموش ماندن OMDb.",
     "provider_activation_changed": false,
-    "ci_run": 47367024790,
-    "ci": "failed_vite_prerequisite"
+    "ci": "not_run_documentation_only"
   },
   "issue_218_test_pr236": {
     "status": "open_test_coverage_pr",
