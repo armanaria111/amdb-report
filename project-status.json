@@ -4633,7 +4633,7 @@
       "blocked": 0
     },
     "feature_count": 41,
-    "implementation_status": "The main branch remains at 764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb. New feature work for Issues #218–#223 is implemented in open draft PRs #224, #225, #226, #229, #230 and #231. CI passed on PRs #224, #225, #226 and latest #230; PR #231 Vite and SQLite jobs passed while MySQL 8.4 remained in progress at the time of this snapshot; PR #229 CI was not reported. None of these PRs is merged. Local Laragon/database and browser/mobile acceptance remain pending.",
+    "implementation_status": "The main branch remains at 764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb. New feature work for Issues #218–#223 is implemented in open draft PRs #224, #225, #226, #229, #230 and #231. CI passed on PRs #224, #225, #226, #230 and #231; PR #229's first CI run found a missing FestivalTranslation import, now fixed, and the rerun is in progress. None of these PRs is merged. Local Laragon/database and browser/mobile acceptance remain pending.",
     "database_runtime": {
       "status": "partially_verified_local",
       "environment": "Windows 10 + Laragon 8 + MySQL",
@@ -5028,7 +5028,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "این snapshot وضعیت سورس main و PRهای باز را از GitHub ثبت می‌کند. هیچ‌یک از PRهای جدید #224/#225/#226/#229/#230/#231 ادغام نشده‌اند؛ موفقیت CI برای PRهای مشخص به معنی تأیید مرورگر، محیط Laragon یا دیتابیس محلی نیست.",
+    "note": "این snapshot وضعیت سورس main و PRهای باز را از GitHub ثبت می‌کند. PRهای #224/#225/#226/#229/#230/#231 ادغام نشده‌اند؛ موفقیت CI برای PRهای مشخص به معنی تأیید مرورگر، محیط Laragon یا دیتابیس محلی نیست.",
     "panels": [
       {
         "id": "admin",
@@ -5703,7 +5703,7 @@
         "title": "Afghan film-industry research dashboard",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/229",
         "status": "open_draft",
-        "ci": "not_reported",
+        "ci": "running_after_missing_import_fix",
         "local_browser_qa": "pending"
       },
       {
@@ -5721,7 +5721,7 @@
         "title": "Wikidata metadata adapter and selective import",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/231",
         "status": "open_draft",
-        "ci": "vite_sqlite_passed_mysql_running",
+        "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       }
     ]
@@ -7632,7 +7632,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
-    "status": "main_at_764d3f6; six_feature_prs_open_draft; ci_passed_on_224_225_226_230; 231_ci_running; local_browser_acceptance_pending",
+    "status": "main_at_764d3f6; six_feature_prs_open_draft; ci_passed_on_224_225_226_230_231; 229_ci_running_after_fix; local_browser_acceptance_pending",
     "merged_pull_requests": [
       {
         "number": 137,
