@@ -4978,7 +4978,45 @@
           "sqlite_tests": "passed",
           "mysql_8_4_tests": "passed"
         },
-        "note": "CI پس از ادغام PRهای #227 و #228 روی main موفق شد. تعداد دقیق تست‌ها در خلاصه run ثبت نشده؛ اجرای محلی Laragon و QA مرورگر/موبایل همچنان انجام نشده است."
+        "note": "CI پس از ادغام PRهای #227 و #228 روی main موفق شد. تعداد دقیق تست‌ها در خلاصه run ثبت نشده؛ تست محلی Laragon و QA مرورگر/موبایل انجام نشده‌اند."
+      },
+      "pr_ci_runs": {
+        "224": {
+          "run": 47298159783,
+          "conclusion": "success",
+          "checks": [
+            "SQLite",
+            "MySQL 8.4",
+            "Vite"
+          ]
+        },
+        "225": {
+          "run": 47298212833,
+          "conclusion": "success",
+          "checks": [
+            "SQLite",
+            "MySQL 8.4",
+            "Vite"
+          ]
+        },
+        "226": {
+          "run": 47298261147,
+          "conclusion": "success",
+          "checks": [
+            "SQLite",
+            "MySQL 8.4",
+            "Vite"
+          ]
+        },
+        "230": {
+          "run": 47298306535,
+          "conclusion": "success",
+          "checks": [
+            "SQLite",
+            "MySQL 8.4",
+            "Vite"
+          ]
+        }
       }
     },
     "release": {
@@ -5033,7 +5071,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "PRهای #227 و #228 با CI موفق ادغام شدند. شاخه‌های #224، #225، #226 و #230 با main همگام شده‌اند و CI جدید در حال اجرا/صف است. QA محلی Laragon و مرورگر/موبایل هنوز انجام نشده است.",
+    "note": "PRهای #227 و #228 با CI موفق ادغام شدند. شاخه‌های #224، #225، #226 و #230 با main همگام‌اند و CI هر چهار PR روی SQLite، MySQL 8.4 و Vite موفق شده است. این چهار PR همچنان Draft هستند؛ QA محلی Laragon و مرورگر/موبایل pending است.",
     "panels": [
       {
         "id": "admin",
@@ -5682,7 +5720,7 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/224",
         "status": "open_draft_synced_with_main",
         "head": "f708c65e271a7c4288f4ad547e37aafe79275f6b",
-        "ci": "running",
+        "ci": "passed_sqlite_mysql_vite",
         "ci_run": 47298159783,
         "local_browser_qa": "pending"
       },
@@ -5693,7 +5731,7 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/225",
         "status": "open_draft_synced_with_main",
         "head": "9c09f1a7e57cd38e6423be9896b7fb0368fcc633",
-        "ci": "running",
+        "ci": "passed_sqlite_mysql_vite",
         "ci_run": 47298212833,
         "local_browser_qa": "pending"
       },
@@ -5704,7 +5742,7 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/226",
         "status": "open_draft_synced_with_main",
         "head": "c4efffa320df156d689a7106e63686a12221a82c",
-        "ci": "running",
+        "ci": "passed_sqlite_mysql_vite",
         "ci_run": 47298261147,
         "local_browser_qa": "pending"
       },
@@ -5715,7 +5753,7 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/230",
         "status": "open_draft_synced_with_main",
         "head": "7bd00c22e053461a57c32793427d345209c75833",
-        "ci": "queued",
+        "ci": "passed_sqlite_mysql_vite",
         "ci_run": 47298306535,
         "local_browser_qa": "pending"
       }
@@ -9068,7 +9106,7 @@
       "ترجمه‌های en/fa-AF/ps و رابط موبایل/RTL"
     ],
     "ci_run": 47298159783,
-    "ci": "running",
+    "ci": "passed_sqlite_mysql_vite",
     "browser_qa": "pending"
   },
   "issue_219_completion": {
@@ -9082,7 +9120,7 @@
       "عدم افشای داده‌های حقوقی، مالی یا اطلاعات خصوصی شرکت"
     ],
     "ci_run": 47298212833,
-    "ci": "running",
+    "ci": "passed_sqlite_mysql_vite",
     "browser_qa": "pending"
   },
   "issue_220_completion": {
@@ -9096,7 +9134,7 @@
       "نقشه OpenStreetMap و پیشنهاد اصلاح با بررسی مدیر"
     ],
     "ci_run": 47298261147,
-    "ci": "running",
+    "ci": "passed_sqlite_mysql_vite",
     "browser_qa": "pending"
   },
   "issue_222_completion": {
@@ -9110,7 +9148,7 @@
       "گزارش تخلف و انقضا/انتشار کنترل‌شده"
     ],
     "ci_run": 47298306535,
-    "ci": "queued",
+    "ci": "passed_sqlite_mysql_vite",
     "browser_qa": "pending"
   },
   "dependency_updates": {
@@ -9131,5 +9169,12 @@
         "ci_run": 47273760149
       }
     ]
+  },
+  "report_deployment": {
+    "status": "success",
+    "run": 47298531276,
+    "url": "https://github.com/armanaria111/amdb-report/actions/runs/47298531276",
+    "published_url": "https://armanaria111.github.io/amdb-report/",
+    "checked_at": "2026-12-04"
   }
 }
