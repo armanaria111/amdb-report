@@ -19,7 +19,7 @@
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_commit_audited": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
+    "latest_main_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
     "latest_main_commit_verified_on": "2026-12-04",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -258,7 +258,7 @@
     "detail": "شناسه‌های ar هنرمند و co شرکت در URLهای عمومی استفاده می‌شوند؛ شناسه am برای اثر در ساختار موجود است اما مسیر عمومی اثر همچنان بر slug استوار است. تست runtime انجام نشده است."
   },
   "latest_development": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "verified": [
       "مرحله اول ممیزی read-only سورس اصلی در commit a56e92080a227b9e4c531c9edf2e55a02e6946ab انجام شد.",
       "ساختار مخزن: ۴۶۰ ورودی در درخت، ۲۲ migration، ۳۴ فایل مدل PHP، ۳۷ فایل Blade، ۷۳ خط Route در web.php و ۷۱ فراخوانی name ثبت شد.",
@@ -721,7 +721,12 @@
       "QA بصری مرورگر، viewport موبایل/دسکتاپ، اتصال واقعی زرین‌پال و آزمون عملیاتی محیط production هنوز انجام نشده‌اند.",
       "PR #168 merged as 51a3b7b765e2ed4458918204cac4aeac7d3e8d03; post-merge CI run 47155581387 passed.",
       "SQLite and MySQL 8.4 each passed 390 tests / 1509 assertions; Vite, Blade compilation/lint and Composer audit passed.",
-      "Issue #197 tracks real credential-based browser/mobile acceptance and a separate database backup/restore drill."
+      "Issue #197 tracks real credential-based browser/mobile acceptance and a separate database backup/restore drill.",
+      "PR #229 for issue #221 merged as e284876025a872e078c825b49eb0aa94a3d2861f. Research charts use published titles with at least one accepted claim from an approved source; the published denominator and source-backed subset are reported separately. Company/festival dimensions require their own approved source evidence. CSV coverage summaries and methodology are included.",
+      "PR #229 pre-merge CI run 47292733503 and post-merge CI run 47293123734 passed on SQLite and MySQL 8.4; Vite, Blade compile/lint and Composer security audit passed.",
+      "PR #231 for issue #223 merged as d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6. Official Wikidata API adapter, QID lookup, multilingual search, provenance staging, duplicate advisory and explicitly reviewed allowlisted import are in main.",
+      "PR #231 pre-merge CI run 47288222095 and post-merge CI run 47293473989 passed on SQLite and MySQL 8.4; Vite, Blade compile/lint and Composer security audit passed.",
+      "Duplicate PR #232 was closed and its research-dashboard enhancements were consolidated into PR #229."
     ],
     "pending_at_that_point": [
       "افزودن و اجرای تست‌های Feature برای تمام سناریوهای امنیتی P0",
@@ -745,9 +750,12 @@
       "Transcoding با FFmpeg، پروفایل‌های کیفیت، خروجی HLS، کنترل segmentها، CDN خصوصی و signed playback delivery باقی مانده‌اند.",
       "حقوق نشر و قرارداد هر اثر، moderation، entitlement تماشاگر، پرداخت/اجاره/خرید/اشتراک و ledger تقسیم درآمد باید قبل از فعال‌سازی پخش اختصاصی تکمیل شوند.",
       "هیچ‌یک از hosted playback، upload، malware scan یا media probe در محیط production فعال نشده‌اند؛ feature flagها خاموش باقی مانده‌اند.",
-      "PR96 برای تبدیل خصوصی HLS باز است؛ CI هنوز در حال اجرا/انتظار است. نتیجه ادغام و اجرای Migration روی MySQL هنوز تأیید نشده."
+      "PR96 برای تبدیل خصوصی HLS باز است؛ CI هنوز در حال اجرا/انتظار است. نتیجه ادغام و اجرای Migration روی MySQL هنوز تأیید نشده.",
+      "Browser/mobile QA for the merged research dashboard (#221) and Wikidata admin import (#223) remains pending; issue #221 and #223 remain open for acceptance.",
+      "The remaining open feature PRs #224, #225, #226 and #230 must be reconciled with the latest main head before merge; Dependabot PRs #227 and #228 also remain open.",
+      "Local Laragon/database reconciliation (#167) and real Google/third-party credential plus backup/restore acceptance (#197) still require access to the user's local/staging environment."
     ],
-    "summary": "PR #168 merged: AI editorial assistance and translation drafts, per-provider monthly caps, reCAPTCHA v3 public form enforcement, least-privilege Drive catalog export, GTM consent mode, Firebase Analytics consent gating, multilingual artist biographies and locale persistence. Main CI passed with 390 tests / 1509 assertions on SQLite and MySQL 8.4.",
+    "summary": "PR #229 (#221) and PR #231 (#223) are merged to main. Post-merge CI passed on SQLite and MySQL 8.4, with Vite, Blade and Composer security checks green. Six open PRs remain. Browser/mobile acceptance is still pending.",
     "company_advertising_panel": {
       "date": "2026-11-23",
       "branch": "feature/company-advertising-performance-details",
@@ -776,11 +784,13 @@
       ],
       "note": "شاخه قدیمی PR123 در مقایسه با main فعلی ۸۳ commit عقب است؛ تغییرات مربوطه در main موجودند. تست جدیدی اجرا نشد."
     },
-    "head_commit": "51a3b7b765e2ed4458918204cac4aeac7d3e8d03",
+    "head_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
     "next_steps": [
-      "Complete live credential and browser/mobile acceptance tracked in issue #197.",
-      "Continue duplicate-detection acceptance criteria in issue #169.",
-      "Resolve Composer lock metadata mismatch and strict validation in issue #176."
+      "Run browser/mobile QA for #221 and #223 after local/staging deployment.",
+      "Reconcile and review #224, #225, #226 and #230 against current main, then complete CI and browser acceptance.",
+      "Review Dependabot #227 and #228.",
+      "Continue #169 acceptance and deferred test coverage.",
+      "Complete local environment work #167 and live credential/backup-restore acceptance #197 when access is available."
     ]
   },
   "known_issues": [
@@ -7624,15 +7634,15 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
+  "latest_main_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
   "source_commit_audited": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
   "latest_main_commit_verified_on": "2026-12-04",
   "current_development": {
     "updated_at": "2026-12-04",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "764d3f6eaaf0f2c442a4d93aaa19c5a43624afeb",
-    "status": "main_at_764d3f6; six_feature_prs_open_draft; ci_passed_on_224_225_226_230_231; 229_ci_running_after_fix; local_browser_acceptance_pending",
+    "head_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
+    "status": "PR #229 (research dashboard) and PR #231 (Wikidata metadata adapter) merged to main; post-merge CI passed on SQLite and MySQL 8.4. Six open PRs remain: four draft feature PRs and two Dependabot updates. Browser/mobile QA remains pending for the newly merged research and Wikidata workflows.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7873,13 +7883,29 @@
         "ci_run": 47142813448,
         "title": "Add Google Sign-In for AMDB user accounts",
         "tests": "364 passed / 1423 assertions on SQLite and MySQL 8.4; Vite, Blade, MySQL migrations, npm audit and Composer audit passed"
+      },
+      {
+        "number": 229,
+        "status": "merged",
+        "merge_commit": "e284876025a872e078c825b49eb0aa94a3d2861f",
+        "ci_run": 47293123734,
+        "title": "Afghan film-industry research dashboard (#221)",
+        "tests": "Full PHPUnit on SQLite and MySQL 8.4; Vite, Blade compile/lint and Composer security audit passed; browser QA pending"
+      },
+      {
+        "number": 231,
+        "status": "merged",
+        "merge_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
+        "ci_run": 47293473989,
+        "title": "Wikidata metadata adapter and selective import (#223)",
+        "tests": "Full PHPUnit on SQLite and MySQL 8.4; Vite, Blade compile/lint and Composer security audit passed; browser QA pending"
       }
     ],
     "open_pull_requests": [
       {
         "issue": 218,
         "pr": 224,
-        "title": "User-created watchlists and title collections",
+        "title": "User-created watchlists and custom title collections",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/224",
         "status": "open_draft",
         "ci": "passed_sqlite_mysql_vite",
@@ -7888,7 +7914,7 @@
       {
         "issue": 219,
         "pr": 225,
-        "title": "Company follows and activity notifications",
+        "title": "Company follows and safe public activity notifications",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/225",
         "status": "open_draft",
         "ci": "passed_sqlite_mysql_vite",
@@ -7897,20 +7923,29 @@
       {
         "issue": 220,
         "pr": 226,
-        "title": "Afghan cinema locations directory and map",
+        "title": "Verified Afghan cinema locations directory and map",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/226",
         "status": "open_draft",
         "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       },
       {
-        "issue": 221,
-        "pr": 229,
-        "title": "Afghan film-industry research dashboard",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/229",
-        "status": "open_draft",
-        "ci": "not_reported",
-        "local_browser_qa": "pending"
+        "issue": null,
+        "pr": 227,
+        "title": "Dependabot: spatie/laravel-medialibrary 11.23.15",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/227",
+        "status": "open",
+        "ci": "passed",
+        "local_browser_qa": "not_applicable"
+      },
+      {
+        "issue": null,
+        "pr": 228,
+        "title": "Dependabot: spatie/laravel-activitylog 5.1.6",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/228",
+        "status": "open",
+        "ci": "passed",
+        "local_browser_qa": "not_applicable"
       },
       {
         "issue": 222,
@@ -7919,15 +7954,6 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/230",
         "status": "open_draft",
         "ci": "passed_sqlite_mysql_vite",
-        "local_browser_qa": "pending"
-      },
-      {
-        "issue": 223,
-        "pr": 231,
-        "title": "Wikidata metadata adapter and selective import",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/231",
-        "status": "open_draft",
-        "ci": "vite_sqlite_passed_mysql_running",
         "local_browser_qa": "pending"
       }
     ],
@@ -7956,7 +7982,10 @@
       "PR #193 در حال بررسی است: ورود با Google برای کاربران عادی، پیوند امن ایمیل تأییدشده با حساب موجود، ایجاد حساب جدید با نقش user و دکمه ورود در صفحات ورود/ثبت‌نام اضافه شده است.",
       "PR #193 ادغام شد: Google Sign-In با OpenID Connect، ایمیل تأییدشده، پیوند امن حساب موجود یا ایجاد حساب عادی user و ترجمه سه‌زبانه.",
       "CI پس از ادغام روی main در run 47142813448 موفق شد: SQLite و MySQL 8.4 هر دو 364 تست / 1423 assertion؛ Migrationهای MySQL، Vite build، Blade compile/lint، npm audit و Composer audit موفق.",
-      "composer audit --locked اکنون بدون advisory است؛ Symfony http-kernel، mailer و routing روی v8.2.0 هستند. بااین‌حال composer validate هنوز mismatch metadata فایل lock را warning می‌کند و composer validate --strict باقی است."
+      "composer audit --locked اکنون بدون advisory است؛ Symfony http-kernel، mailer و routing روی v8.2.0 هستند. بااین‌حال composer validate هنوز mismatch metadata فایل lock را warning می‌کند و composer validate --strict باقی است.",
+      "PR #229 merged as e284876025a872e078c825b49eb0aa94a3d2861f: research dashboard charts use published titles with accepted claims backed by approved sources; company/festival dimensions also require entity-level source evidence; coverage denominator and source-backed subset are reported separately; aggregate CSV and methodology included.",
+      "PR #231 merged as d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6: official Wikidata API search/QID lookup, cached multilingual metadata, duplicate advisory, provenance staging and explicitly approved allowlisted field application; no automatic merge/overwrite; OMDb remains disabled.",
+      "Duplicate research PR #232 was closed and consolidated into existing PR #229; it was not merged."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -7972,13 +8001,17 @@
       "تست محلی و QA مرورگر/موبایل طبق درخواست کاربر اجرا نشد؛ CI پس از ادغام 17 PR نیز در این مرحله تأیید نشده است.",
       "PR #187 پس از موفقیت کامل CI در main ادغام شد؛ هیچ Migration یا دیتابیس Laragon در این عملیات اجرا یا تغییر داده نشد.",
       "PRهای #183 و #184 به‌عنوان طرح‌های هم‌پوشان superseded بسته شدند؛ PR #186 به‌دلیل ورود dependency update به PR #187 بسته شد.",
-      "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند."
+      "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند.",
+      "Research dashboard and Wikidata admin workflow still require browser/mobile QA against the local or staging environment.",
+      "Province/country research uses the reviewed production_province and country fields; no province is inferred from IP, festival city or company city.",
+      "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason."
     ],
     "next_steps": [
-      "تکمیل CI و رفع هر شکست در PR #193؛ سپس ادغام Google Sign-In.",
-      "پیاده‌سازی reCAPTCHA v3 برای ورود، ثبت‌نام و فرم‌های عمومی.",
-      "اتصال Google Ads و AdSense به گزارش‌های درآمدی AMDB و تسویه مالی.",
-      "تکمیل حقوق پخش، سیستم مالی شرکت‌ها و پذیرش نهایی پروژه."
+      "Complete browser/mobile QA for merged #221 research dashboard and #223 Wikidata admin import, including EN/fa-AF/ps RTL layouts and permission boundaries.",
+      "Review and update remaining feature PRs #224, #225, #226 and #230 against the new main head; resolve branch-behind/conflict state before merging.",
+      "Review Dependabot PRs #227 and #228 and merge only after confirming current CI and dependency compatibility.",
+      "Continue #169 acceptance and deferred tests when the user is ready for final verification.",
+      "Complete #167 local database/Laragon reconciliation and #197 real credential, browser and backup/restore acceptance when the local environment and credentials are available."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8004,6 +8037,12 @@
         "status": "closed_dependency_update_included_in_187",
         "replacement": 187,
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/186"
+      },
+      {
+        "number": 232,
+        "status": "closed_duplicate",
+        "superseded_by": 229,
+        "reason": "Duplicate research dashboard work consolidated into the pre-existing PR #229."
       }
     ],
     "openPullRequests": 6
@@ -9008,5 +9047,27 @@
     "strict_validation_pull_request": 199,
     "strict_validation_merge_commit": "4190d9dc295e24e6e26ec9d0b816a6a9f0685618",
     "issue_closed_on": "2026-12-03"
+  },
+  "issue_221_completion": {
+    "status": "merged_pending_browser_qa",
+    "pull_request": 229,
+    "merge_commit": "e284876025a872e078c825b49eb0aa94a3d2861f",
+    "ci_run": 47293123734,
+    "summary": "Published/source-backed research aggregates, province/country, year, genre, language, company, festival and profession metrics, coverage gap, filters and aggregate CSV.",
+    "browser_qa": "pending"
+  },
+  "issue_223_completion": {
+    "status": "merged_pending_browser_qa",
+    "pull_request": 231,
+    "merge_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
+    "ci_run": 47293473989,
+    "summary": "Official Wikidata search and QID lookup, multilingual metadata, provenance staging, duplicate advisory and reviewed allowlisted field application.",
+    "safeguards": [
+      "no automatic merge",
+      "no silent overwrite",
+      "OMDb remains disabled",
+      "IMDb/TMDB scraping remains prohibited"
+    ],
+    "browser_qa": "pending"
   }
 }
