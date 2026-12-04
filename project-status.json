@@ -4683,7 +4683,8 @@
         "PR #193 merged as 7679d999757811ab88599df57c5c93aee9e80fb2. Post-merge main CI run 47142813448 passed: SQLite 364 passed / 1423 assertions; MySQL 8.4 364 passed / 1423 assertions; MySQL migrations, Vite production build, Blade compile/lint, npm audit and composer audit passed. composer audit --locked found no advisories. Composer full validation still warns that composer.lock metadata is out of sync with composer.json.",
         "PR #234 documentation-only legal external-data reuse policy opened; no provider activated.",
         "PR #235 company registration normalization regression fix and documentation update opened; tests deferred.",
-        "PR #236 watchlist reorder and membership regression tests opened; tests deferred."
+        "PR #236 watchlist reorder and membership regression tests opened; tests deferred.",
+        "PR #234 CI run 47367024790 failed in the Vite production-build prerequisite; SQLite/MySQL jobs were skipped. PR #235 CI run 47367500630 and PR #236 run 47367721474 likewise failed in the Vite build prerequisite; backend test jobs were skipped. Root cause could not be established from available job-log retrieval; do not report these PRs as tested or green."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
@@ -5735,7 +5736,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/234",
         "state": "open",
         "branch": "docs/legal-source-reuse-policy",
-        "scope": "Documentation: provider licensing, CC0/ODbL, commercial-use gates, field-level permissions and provenance."
+        "scope": "Documentation: provider licensing, CC0/ODbL, commercial-use gates, field-level permissions and provenance.",
+        "ci_status": "failed_frontend_build_backend_jobs_skipped"
       },
       {
         "number": 235,
@@ -5743,7 +5745,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
         "state": "open",
         "branch": "fix/company-duplicate-identifier-normalization",
-        "scope": "Normalize registration identifiers consistently; add regression test and update duplicate-detection documentation."
+        "scope": "Normalize registration identifiers consistently; add regression test and update duplicate-detection documentation.",
+        "ci_status": "failed_frontend_build_backend_jobs_skipped"
       },
       {
         "number": 236,
@@ -5751,7 +5754,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
         "state": "open",
         "branch": "test/watchlist-reorder-ownership",
-        "scope": "Add tests for watchlist reorder persistence and rejection of titles outside the list."
+        "scope": "Add tests for watchlist reorder persistence and rejection of titles outside the list.",
+        "ci_status": "failed_frontend_build_backend_jobs_skipped"
       }
     ]
   },
@@ -9226,20 +9230,26 @@
       "بازبینی diff و CI",
       "بررسی همه مسیرهای ورود title/company/news در import/API",
       "QA مرورگر"
-    ]
+    ],
+    "ci_run": 47367500630,
+    "ci": "failed_vite_prerequisite_backend_tests_skipped"
   },
   "external_data_licensing_policy_pr234": {
     "status": "open_documentation_pr",
     "pull_request": 234,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/234",
     "summary": "سیاست منبع و استفاده مجدد از داده خارجی؛ تفکیک مجوز Wikidata CC0 از حقوق منابع ثالث، ODbL برای OSM، قفل استفاده تجاری TMDB، محدودیت IMDb و خاموش ماندن OMDb.",
-    "provider_activation_changed": false
+    "provider_activation_changed": false,
+    "ci_run": 47367024790,
+    "ci": "failed_vite_prerequisite"
   },
   "issue_218_test_pr236": {
     "status": "open_test_coverage_pr",
     "pull_request": 236,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
     "summary": "آزمون مرتب‌سازی فهرست تماشا و رد شناسه فیلمی که عضو همان فهرست نیست.",
-    "tests_executed": false
+    "tests_executed": false,
+    "ci_run": 47367721474,
+    "ci": "failed_vite_prerequisite_backend_tests_skipped"
   }
 }
