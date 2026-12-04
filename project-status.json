@@ -17,9 +17,9 @@
     "database_name": "amdbl",
     "report_scope": "این مخزن فقط برای گزارش و پیگیری AMDB است و کد اصلی پروژه را تغییر نمی‌دهد.",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
-    "source_commit_audited": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
+    "source_commit_audited": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
+    "latest_main_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "latest_main_commit_verified_on": "2026-12-04",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -4607,7 +4607,7 @@
     "abbreviation": "AMDB",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_branch": "main",
-    "source_commit": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
+    "source_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "report_branch": "main",
     "source_inventory": {
       "date": "2026-11-26",
@@ -4969,12 +4969,11 @@
       "blade_lint": "passed",
       "composer_validation": "warning_lock_metadata_out_of_sync; composer validate --no-check-lock passes and full validation is temporarily allowed to warn; composer validate --strict still pending",
       "post_merge_main_ci": {
-        "run_id": 47301359678,
-        "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47301359678",
-        "conclusion": "in_progress",
+        "run_id": null,
+        "url": null,
+        "conclusion": "pending",
         "checked_at": "2026-12-04",
-        "jobs": {},
-        "note": "Post-merge CI for main after PR #230 is running."
+        "note": "منتظر اجرای CI روی main پس از ادغام PR #233."
       },
       "pr_ci_runs": {
         "224": {
@@ -5015,11 +5014,11 @@
         },
         "233": {
           "run": 47301426487,
-          "conclusion": "in_progress",
+          "conclusion": "success",
           "checks": [
-            "Vite passed",
-            "SQLite running",
-            "MySQL 8.4 running"
+            "SQLite",
+            "MySQL 8.4",
+            "Vite"
           ]
         }
       }
@@ -5076,7 +5075,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "PRهای #224، #225، #226 و #230 با CI موفق به main ادغام شدند. PR #227 و #228 نیز به‌روزرسانی‌های وابستگی هستند که ادغام شده‌اند. تنها PR باز #233 برای سخت‌سازی تشخیص تکراری است؛ CI آن در حال اجراست. QA محلی Laragon و مرورگر/موبایل همچنان pending است.",
+    "note": "PRهای #224، #225، #226 و #230 با CI موفق ادغام شدند. PR #233 نیز سخت‌سازی تشخیص تکراری را با CI موفق ادغام کرد. در حال حاضر PR بازی وجود ندارد. تست‌های محلی Laragon و QA مرورگر/موبایل هنوز pending است؛ موارد وابسته به دسترسی محلی/اعتبارنامه واقعی نیز جداگانه باز می‌مانند.",
     "panels": [
       {
         "id": "admin",
@@ -5516,8 +5515,8 @@
         }
       ]
     },
-    "latest_main_commit": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
-    "source_commit_audited": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
+    "latest_main_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+    "source_commit_audited": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "latest_main_commit_verified_on": "2026-12-04",
     "local_activitylog_validation": {
       "checked_at": "2026-11-24",
@@ -5713,23 +5712,11 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 1,
+    "open_pull_requests": 0,
     "open_pull_requests_checked_at": "2026-12-04",
-    "latest_merged_pr": 230,
-    "latest_merged_commit": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
-    "pending_feature_prs": [
-      {
-        "issue": 169,
-        "pr": 233,
-        "title": "Serialize duplicate review decisions and improve news date matching",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/233",
-        "status": "open_draft_synced_with_main",
-        "head": "8636ed9e9af47872a57c9a96aa7bd30d0d89f293",
-        "ci": "running",
-        "ci_run": 47301426487,
-        "local_browser_qa": "pending"
-      }
-    ]
+    "latest_merged_pr": 233,
+    "latest_merged_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+    "pending_feature_prs": []
   },
   "report_methodology": {
     "version": 3,
@@ -7629,8 +7616,8 @@
       "database_migrations": "two_new_migrations_added_not_executed"
     }
   },
-  "latest_main_commit": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
-  "source_commit_audited": "b321e0ee07a9ffb60577b81af2a580bc3c3c25a6",
+  "latest_main_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+  "source_commit_audited": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
   "latest_main_commit_verified_on": "2026-12-04",
   "current_development": {
     "updated_at": "2026-12-04",
@@ -8696,7 +8683,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 1,
+  "open_pull_requests": 0,
   "open_pull_requests_checked_at": "2026-12-04",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9142,11 +9129,11 @@
     "checked_at": "2026-12-04"
   },
   "issue_169_followup_pr233": {
-    "status": "open_draft_ci_pending",
+    "status": "merged_main_ci_pending_browser_qa_pending",
     "pull_request": 233,
-    "pull_request_url": "https://github.com/armanaria111/amdb-laravel2/pull/233",
-    "head": "8636ed9e9af47872a57c9a96aa7bd30d0d89f293",
+    "merge_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "ci_run": 47301426487,
+    "ci": "success",
     "implemented": [
       "قفل تراکنشی تصمیم‌گیری روی duplicate candidate",
       "تطبیق پنجره تاریخ انتشار در پیشنهادهای تعاملی خبر",
