@@ -4685,7 +4685,8 @@
         "PR #235 company registration normalization regression fix and documentation update opened; tests deferred.",
         "PR #236 watchlist reorder and membership regression tests opened; tests deferred.",
         "PR #234 CI run 47367024790 failed in the Vite production-build prerequisite; SQLite/MySQL jobs were skipped. PR #235 CI run 47367500630 and PR #236 run 47367721474 likewise failed in the Vite build prerequisite; backend test jobs were skipped. Root cause could not be established from available job-log retrieval; do not report these PRs as tested or green.",
-        "PR #237 adds remaining discovered view-label translations in en/fa-AF/ps, a Blade inline-CSS guard, and removes two exact duplicate status rules from the canonical app.css; CI pending at report update."
+        "PR #237 adds remaining discovered view-label translations in en/fa-AF/ps, a Blade inline-CSS guard, and removes two exact duplicate status rules from the canonical app.css; CI pending at report update.",
+        "PR #237 CI run 47369374976 failed in Vite production build; SQLite and MySQL Laravel test jobs were skipped. Job logs were unavailable, so exact cause is unconfirmed; translation/asset regression tests remain unexecuted."
       ],
       "ci_migrations_executed": true,
       "ci_workflow": "https://github.com/armanaria111/amdb-laravel2/actions/runs/45778123285",
@@ -5089,7 +5090,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است. در 2026-12-04 سه PR جدید #234 تا #236 در مخزن اصلی باز شدند؛ هیچ‌کدام هنوز ادغام نشده‌اند و اجرای تست‌ها طبق درخواست کاربر به مرحله نهایی موکول است. PR #237 opened for translation extraction and CSS centralization guard; not merged or locally tested.",
+    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است. در 2026-12-04 سه PR جدید #234 تا #236 در مخزن اصلی باز شدند؛ هیچ‌کدام هنوز ادغام نشده‌اند و اجرای تست‌ها طبق درخواست کاربر به مرحله نهایی موکول است. PR #237 opened for translation extraction and CSS centralization guard; not merged or locally tested. PR #237 CI failed at Vite prerequisite; backend test jobs were skipped.",
     "panels": [
       {
         "id": "admin",
@@ -5765,7 +5766,8 @@
         "state": "open",
         "branch": "refactor/extract-view-copy-and-dedupe-css",
         "scope": "Localize remaining user-facing view labels in en/fa-AF/ps, add CSS extraction guard, remove two exact duplicate CSS rules.",
-        "ci_status": "pending"
+        "ci_status": "failed_vite_prerequisite_backend_tests_skipped",
+        "ci_run": 47369374976
       }
     ]
   },
