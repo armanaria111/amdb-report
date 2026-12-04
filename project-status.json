@@ -4971,14 +4971,18 @@
       "post_merge_main_ci": {
         "run_id": 47301882809,
         "url": "https://github.com/armanaria111/amdb-laravel2/actions/runs/47301882809",
-        "conclusion": "in_progress",
+        "conclusion": "success",
         "checked_at": "2026-12-04",
         "jobs": {
           "vite_production_build": "passed",
+          "npm_audit": "passed",
           "sqlite_tests": "passed",
-          "mysql_8_4_tests": "running"
+          "composer_validate_strict": "passed",
+          "composer_audit_locked": "passed",
+          "mysql_8_4_tests": "passed",
+          "mysql_migrations": "passed"
         },
-        "note": "Post-merge CI for main after PR #233 is running."
+        "note": "Post-merge main CI after PR #233 passed all three jobs."
       },
       "pr_ci_runs": {
         "224": {
@@ -5080,7 +5084,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "PRهای #224، #225، #226، #230 و #233 با موفقیت و CI سبز ادغام شدند؛ PR باز وجود ندارد. CI پس از ادغام #233 روی main در حال اجراست. QA محلی Laragon، مرورگر/موبایل و کارهای وابسته به اعتبارنامه واقعی همچنان باقی است.",
+    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است.",
     "panels": [
       {
         "id": "admin",
@@ -9134,7 +9138,7 @@
     "checked_at": "2026-12-04"
   },
   "issue_169_followup_pr233": {
-    "status": "merged_main_ci_running_browser_qa_pending",
+    "status": "merged_main_ci_passed_browser_qa_pending",
     "pull_request": 233,
     "merge_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
     "ci_run": 47301426487,
@@ -9149,6 +9153,35 @@
       "بررسی کامل entry pointهای import/API",
       "گسترش آزمون transliteration و identity برای همه موجودیت‌ها",
       "QA مرورگر و پذیرش نهایی"
+    ]
+  },
+  "issue_167_completion": {
+    "status": "cloud_dependency_security_verified_local_acceptance_pending",
+    "main_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
+    "ci_run": 47301882809,
+    "completed": [
+      "PRهای Dependabot #227 و #228 ادغام شدند",
+      "composer validate --strict موفق شد",
+      "composer audit --locked بدون advisory حل‌نشده موفق شد",
+      "SQLite و MySQL 8.4 tests و migrations موفق شدند",
+      "Vite build و npm audit موفق شدند"
+    ],
+    "remaining": [
+      "پشتیبان‌گیری و همگام‌سازی روی Laragon محلی",
+      "اجرای migrationها روی دیتابیس verification/backup محلی بدون reset",
+      "QA مرورگر برای پنل‌ها و جریان‌های اصلی",
+      "ثبت نتایج لاگ و پذیرش نهایی"
+    ]
+  },
+  "issue_197_completion": {
+    "status": "external_credentials_and_browser_acceptance_pending",
+    "remaining": [
+      "Google OAuth and reCAPTCHA credentials on staging",
+      "Google Drive export with reauthorized scopes",
+      "GTM and Firebase consent behavior",
+      "AI provider credentials and per-purpose routing",
+      "desktop/mobile language and form acceptance",
+      "separate database backup/restore drill"
     ]
   }
 }
