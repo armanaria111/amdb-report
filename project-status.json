@@ -753,7 +753,8 @@
       "PR96 برای تبدیل خصوصی HLS باز است؛ CI هنوز در حال اجرا/انتظار است. نتیجه ادغام و اجرای Migration روی MySQL هنوز تأیید نشده.",
       "Browser/mobile QA for the merged research dashboard (#221) and Wikidata admin import (#223) remains pending; issue #221 and #223 remain open for acceptance.",
       "The remaining open feature PRs #224, #225, #226 and #230 must be reconciled with the latest main head before merge; Dependabot PRs #227 and #228 also remain open.",
-      "Local Laragon/database reconciliation (#167) and real Google/third-party credential plus backup/restore acceptance (#197) still require access to the user's local/staging environment."
+      "Local Laragon/database reconciliation (#167) and real Google/third-party credential plus backup/restore acceptance (#197) still require access to the user's local/staging environment.",
+      "After merging #229 and #231, remaining open PRs #224, #225, #226, #227, #228 and #230 are based on the previous main head and currently report mergeable=false; branch synchronization/rebase is required before merge."
     ],
     "summary": "PR #229 (#221) and PR #231 (#223) are merged to main. Post-merge CI passed on SQLite and MySQL 8.4, with Vite, Blade and Composer security checks green. Six open PRs remain. Browser/mobile acceptance is still pending.",
     "company_advertising_panel": {
@@ -7642,7 +7643,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
-    "status": "PR #229 (research dashboard) and PR #231 (Wikidata metadata adapter) merged to main; post-merge CI passed on SQLite and MySQL 8.4. Six open PRs remain: four draft feature PRs and two Dependabot updates. Browser/mobile QA remains pending for the newly merged research and Wikidata workflows.",
+    "status": "PR #229 (research dashboard) and PR #231 (Wikidata metadata adapter) merged to main; post-merge CI passed on SQLite and MySQL 8.4. Six open PRs remain: four draft feature PRs and two Dependabot updates. Browser/mobile QA remains pending for the newly merged research and Wikidata workflows. The remaining feature/Dependabot branches are based on the pre-merge main head and currently report mergeable=false; they need synchronization with the new main head before merge.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7907,7 +7908,7 @@
         "pr": 224,
         "title": "User-created watchlists and custom title collections",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/224",
-        "status": "open_draft",
+        "status": "needs_main_sync_open_draft",
         "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       },
@@ -7916,7 +7917,7 @@
         "pr": 225,
         "title": "Company follows and safe public activity notifications",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/225",
-        "status": "open_draft",
+        "status": "needs_main_sync_open_draft",
         "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       },
@@ -7925,7 +7926,7 @@
         "pr": 226,
         "title": "Verified Afghan cinema locations directory and map",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/226",
-        "status": "open_draft",
+        "status": "needs_main_sync_open_draft",
         "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       },
@@ -7934,7 +7935,7 @@
         "pr": 227,
         "title": "Dependabot: spatie/laravel-medialibrary 11.23.15",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/227",
-        "status": "open",
+        "status": "needs_main_sync_open",
         "ci": "passed",
         "local_browser_qa": "not_applicable"
       },
@@ -7943,7 +7944,7 @@
         "pr": 228,
         "title": "Dependabot: spatie/laravel-activitylog 5.1.6",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/228",
-        "status": "open",
+        "status": "needs_main_sync_open",
         "ci": "passed",
         "local_browser_qa": "not_applicable"
       },
@@ -7952,7 +7953,7 @@
         "pr": 230,
         "title": "Moderated film-industry opportunities board",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/230",
-        "status": "open_draft",
+        "status": "needs_main_sync_open_draft",
         "ci": "passed_sqlite_mysql_vite",
         "local_browser_qa": "pending"
       }
@@ -8007,6 +8008,7 @@
       "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason."
     ],
     "next_steps": [
+      "Synchronize open PR branches #224, #225, #226, #227, #228 and #230 with the new main head; re-run CI and resolve conflicts before merging.",
       "Complete browser/mobile QA for merged #221 research dashboard and #223 Wikidata admin import, including EN/fa-AF/ps RTL layouts and permission boundaries.",
       "Review and update remaining feature PRs #224, #225, #226 and #230 against the new main head; resolve branch-behind/conflict state before merging.",
       "Review Dependabot PRs #227 and #228 and merge only after confirming current CI and dependency compatibility.",
