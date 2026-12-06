@@ -9373,6 +9373,19 @@
             "محدودسازی نرخ و خنثی‌سازی سلول‌های فرمولی",
             "ترجمه en/fa-AF/ps"
           ]
+        },
+        {
+          "number": 243,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/243",
+          "branch": "feature/admin-catalog-quality-dashboard",
+          "title": "Add admin catalog data quality dashboard",
+          "status": "open_unverified_not_merged",
+          "scope": [
+            "گزارش تکمیل اطلاعات فیلم‌ها، سریال‌ها، هنرمندان و شرکت‌ها",
+            "نمایش داده‌های مفقود و درصد تکمیل",
+            "زندگی‌نامه هنرمندان به تفکیک en/fa-AF/ps",
+            "داشبورد فقط‌خواندنی و بدون نمایش اطلاعات مالی/تماس خصوصی"
+          ]
         }
       ]
     }
