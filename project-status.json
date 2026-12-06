@@ -730,7 +730,9 @@
       "PR #234 با commit 47ac7cbddbf1f0fc626d608c0eb304dc97bf256f در main ادغام شده است؛ بنابراین فقط PRهای #235، #236 و #237 باز هستند.",
       "PR #235 به شاخه main فعلی retarget شد و تشخیص شماره ثبت شرکت را برای ارقام فارسی و عربی نیز تقویت کرد؛ تست‌های regression اضافه شدند اما اجرا نشده‌اند.",
       "در ممیزی مسیرهای #169 مشخص شد Admin/NewsController در create و update مقدار published_at را به findForInput نمی‌فرستاد؛ PR #238 این زمینه را در هر دو مسیر اضافه کرد تا کنترل فاصله زمانی انتشار اعمال شود.",
-      "مسیرهای Admin Title/Company/News و User Title/News از duplicate detector استفاده می‌کنند؛ ArtistImportService از تطبیق دقیق نام هنرمند استفاده می‌کند؛ Wikidata import در مرحله preview کاندیداهای تکراری را نشان می‌دهد؛ API v1 کاتالوگ فقط GET است و write endpoint کاتالوگ ندارد."
+      "مسیرهای Admin Title/Company/News و User Title/News از duplicate detector استفاده می‌کنند؛ ArtistImportService از تطبیق دقیق نام هنرمند استفاده می‌کند؛ Wikidata import در مرحله preview کاندیداهای تکراری را نشان می‌دهد؛ API v1 کاتالوگ فقط GET است و write endpoint کاتالوگ ندارد.",
+      "ممیزی moderation نشان داد تأیید پیشنهاد عنوان و خبر ابتدا رکورد کاتالوگ را می‌ساخت و فقط پس از آن تشخیص تکراری را اجرا می‌کرد؛ بنابراین رکورد جدیدی که در زمان انتظار درخواست اضافه شده بود، قبل از تأیید دوباره بررسی نمی‌شد.",
+      "PR #239 برای moderation عنوان و خبر، بازبینی دوباره پیش از تأیید، الزام acknowledgement و دلیل ۱۰ تا ۵۰۰ نویسه‌ای در صورت وجود کاندیدا، نمایش کاندیدا در کارت همان درخواست و ثبت audit را اضافه کرد؛ تست‌ها نوشته شدند اما اجرا نشده‌اند."
     ],
     "pending_at_that_point": [
       "افزودن و اجرای تست‌های Feature برای تمام سناریوهای امنیتی P0",
@@ -760,7 +762,7 @@
       "Local Laragon/database reconciliation (#167) and real Google/third-party credential plus backup/restore acceptance (#197) still require access to the user's local/staging environment.",
       "After merging #229 and #231, remaining open PRs #224, #225, #226, #227, #228 and #230 are based on the previous main head and currently report mergeable=false; branch synchronization/rebase is required before merge."
     ],
-    "summary": "PR #234 merged. PR #235 hardened company identity normalization for Persian/Arabic digits. Entry-point review found and fixed missing publication-date context in admin news create/update via PR #238. PRs #235, #236, #237 and #238 remain open; tests/CI/browser validation pending.",
+    "summary": "PR #234 merged. PR #235 hardens company identity normalization for Persian/Arabic digits. PR #238 supplies publication-date context to admin news duplicate checks. PR #239 adds a second duplicate review gate before approving community title/news submissions, with audited overrides. PRs #235–#239 remain open; validation pending.",
     "company_advertising_panel": {
       "date": "2026-11-23",
       "branch": "feature/company-advertising-performance-details",
@@ -791,6 +793,7 @@
     },
     "head_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "next_steps": [
+      "Review PR #239 implementation and assess the remaining simultaneous-approval race; design a safe database-level or transaction-level serialization strategy without vendor-specific assumptions.",
       "Complete deterministic duplicate-detection review across all title/company/news/import write paths, including override audit and concurrency behavior.",
       "Review and reconcile PR #236 and PR #237 against current main; keep CI/test status honest while Actions are unavailable.",
       "Continue the remaining open product roadmap items and record browser/credential acceptance as deferred where local access is required.",
@@ -5730,7 +5733,7 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 4,
+    "open_pull_requests": 5,
     "open_pull_requests_checked_at": "2026-12-06",
     "latest_merged_pr": 233,
     "latest_merged_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
@@ -5770,6 +5773,15 @@
         "state": "open",
         "branch": "fix/admin-news-duplicate-date-context",
         "scope": "Pass published_at into admin news create/update duplicate matching so date-window safeguards apply.",
+        "ci_status": "not_run_actions_unavailable"
+      },
+      {
+        "number": 239,
+        "title": "Recheck catalog duplicates before approving community submissions",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
+        "state": "open",
+        "branch": "fix/moderation-approval-duplicate-recheck",
+        "scope": "Recheck title/news duplicates at admin approval time; require explicit acknowledgement and reason when matches exist; audit overrides and add feature tests.",
         "ci_status": "not_run_actions_unavailable"
       }
     ]
@@ -8739,7 +8751,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 4,
+  "open_pull_requests": 5,
   "open_pull_requests_checked_at": "2026-12-06",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9289,6 +9301,31 @@
     "remaining": [
       "بازبینی diff و اجرای تست‌ها در مرحله اعتبارسنجی",
       "QA مرورگر برای ثبت و ویرایش خبر"
+    ]
+  },
+  "issue_169_followup_pr239": {
+    "status": "open_pr_review_and_validation_pending",
+    "pull_request": 239,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
+    "branch": "fix/moderation-approval-duplicate-recheck",
+    "latest_commit": "a1b02f915a5665ce84870671416c602abd949a01",
+    "changes": [
+      "پیش از تأیید پیشنهاد اثر توسط مدیر، تشخیص تکراری دوباره اجرا می‌شود تا رکوردهای افزوده‌شده در زمان انتظار درخواست نیز دیده شوند.",
+      "پیش از تأیید خبر ارسالی کاربر نیز تشخیص تکراری دوباره اجرا می‌شود.",
+      "در صورت وجود کاندیدا، درخواست در وضعیت pending می‌ماند تا مدیر موارد را بررسی، checkbox تأیید را انتخاب و دلیل ۱۰ تا ۵۰۰ نویسه‌ای ثبت کند.",
+      "فهرست کاندیدا و فرم بازبینی فقط روی کارت همان درخواست نمایش داده می‌شود.",
+      "تصمیم مدیر در event history درخواست عنوان و activity log خبر ثبت می‌شود.",
+      "تست‌های Feature برای توقف تأیید بدون دلیل و ثبت override برای عنوان و خبر افزوده شدند."
+    ],
+    "tests_executed": false,
+    "ci": "not_run_actions_unavailable",
+    "limitations": [
+      "این بازبینی انسانی است و جایگزین قید یکتایی دیتابیسی یا تضمین کامل در برابر دو تأیید هم‌زمان نیست."
+    ],
+    "remaining": [
+      "بازبینی diff و اجرای تست‌های Feature در مرحله اعتبارسنجی",
+      "QA مرورگر برای صف moderation عنوان و خبر",
+      "طراحی تضمین تراکنشی/DB-level برای جلوگیری از تأیید هم‌زمان دو رکورد مشابه"
     ]
   }
 }
