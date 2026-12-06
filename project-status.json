@@ -9403,6 +9403,19 @@
             "Service Worker و صفحه آفلاین سه‌زبانه",
             "ذخیره محدود منابع ثابت؛ بدون cache صفحات HTML، API و اطلاعات کاربران"
           ]
+        },
+        {
+          "number": 245,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/245",
+          "branch": "feature/optional-totp-two-factor-auth",
+          "title": "Add optional TOTP two-factor authentication",
+          "status": "open_unverified_not_merged",
+          "scope": [
+            "احراز هویت TOTP اختیاری برای ورود با رمز و Google OAuth",
+            "ذخیره رمزنگاری‌شده کلید و کدهای بازیابی هش‌شده",
+            "کدهای بازیابی یک‌بارمصرف و مدیریت تنظیمات حساب",
+            "رابط en/fa-AF/ps"
+          ]
         }
       ]
     }
