@@ -728,7 +728,9 @@
       "PR #231 pre-merge CI run 47288222095 and post-merge CI run 47293473989 passed on SQLite and MySQL 8.4; Vite, Blade compile/lint and Composer security audit passed.",
       "Duplicate PR #232 was closed and its research-dashboard enhancements were consolidated into PR #229.",
       "PR #234 با commit 47ac7cbddbf1f0fc626d608c0eb304dc97bf256f در main ادغام شده است؛ بنابراین فقط PRهای #235، #236 و #237 باز هستند.",
-      "PR #235 به شاخه main فعلی retarget شد و تشخیص شماره ثبت شرکت را برای ارقام فارسی و عربی نیز تقویت کرد؛ تست‌های regression اضافه شدند اما اجرا نشده‌اند."
+      "PR #235 به شاخه main فعلی retarget شد و تشخیص شماره ثبت شرکت را برای ارقام فارسی و عربی نیز تقویت کرد؛ تست‌های regression اضافه شدند اما اجرا نشده‌اند.",
+      "در ممیزی مسیرهای #169 مشخص شد Admin/NewsController در create و update مقدار published_at را به findForInput نمی‌فرستاد؛ PR #238 این زمینه را در هر دو مسیر اضافه کرد تا کنترل فاصله زمانی انتشار اعمال شود.",
+      "مسیرهای Admin Title/Company/News و User Title/News از duplicate detector استفاده می‌کنند؛ ArtistImportService از تطبیق دقیق نام هنرمند استفاده می‌کند؛ Wikidata import در مرحله preview کاندیداهای تکراری را نشان می‌دهد؛ API v1 کاتالوگ فقط GET است و write endpoint کاتالوگ ندارد."
     ],
     "pending_at_that_point": [
       "افزودن و اجرای تست‌های Feature برای تمام سناریوهای امنیتی P0",
@@ -758,7 +760,7 @@
       "Local Laragon/database reconciliation (#167) and real Google/third-party credential plus backup/restore acceptance (#197) still require access to the user's local/staging environment.",
       "After merging #229 and #231, remaining open PRs #224, #225, #226, #227, #228 and #230 are based on the previous main head and currently report mergeable=false; branch synchronization/rebase is required before merge."
     ],
-    "summary": "PR #234 merged. PR #235 updated on current main with Unicode digit normalization and identity-only company matching; PRs #236 and #237 remain open. No tests were executed in this development step.",
+    "summary": "PR #234 merged. PR #235 hardened company identity normalization for Persian/Arabic digits. Entry-point review found and fixed missing publication-date context in admin news create/update via PR #238. PRs #235, #236, #237 and #238 remain open; tests/CI/browser validation pending.",
     "company_advertising_panel": {
       "date": "2026-11-23",
       "branch": "feature/company-advertising-performance-details",
@@ -789,7 +791,7 @@
     },
     "head_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "next_steps": [
-      "Complete deterministic duplicate-detection review across all title/company/news/import write paths.",
+      "Complete deterministic duplicate-detection review across all title/company/news/import write paths, including override audit and concurrency behavior.",
       "Review and reconcile PR #236 and PR #237 against current main; keep CI/test status honest while Actions are unavailable.",
       "Continue the remaining open product roadmap items and record browser/credential acceptance as deferred where local access is required.",
       "Run the full test/build/database/browser validation only in the final validation phase."
@@ -5728,7 +5730,7 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 3,
+    "open_pull_requests": 4,
     "open_pull_requests_checked_at": "2026-12-06",
     "latest_merged_pr": 233,
     "latest_merged_commit": "363cf80bf8ef6a5a6586d32a3926538fed5d30aa",
@@ -5760,6 +5762,15 @@
         "scope": "Localize remaining user-facing view labels in en/fa-AF/ps, add CSS extraction guard, remove two exact duplicate CSS rules.",
         "ci_status": "failed_vite_prerequisite_backend_tests_skipped",
         "ci_run": 47369374976
+      },
+      {
+        "number": 238,
+        "title": "Pass publication dates into admin news duplicate checks",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/238",
+        "state": "open",
+        "branch": "fix/admin-news-duplicate-date-context",
+        "scope": "Pass published_at into admin news create/update duplicate matching so date-window safeguards apply.",
+        "ci_status": "not_run_actions_unavailable"
       }
     ]
   },
@@ -8728,7 +8739,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 3,
+  "open_pull_requests": 4,
   "open_pull_requests_checked_at": "2026-12-06",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9261,5 +9272,23 @@
     "tests_executed": false,
     "ci_run": 47367721474,
     "ci": "failed_vite_prerequisite_backend_tests_skipped"
+  },
+  "issue_169_followup_pr238": {
+    "status": "open_pr_review_and_validation_pending",
+    "pull_request": 238,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/238",
+    "branch": "fix/admin-news-duplicate-date-context",
+    "latest_commit": "34ebbc0e78b4163d464171a14bebb9ef73d51d48",
+    "changes": [
+      "در مسیر ایجاد خبر در پنل مدیریت، published_at به ورودی تشخیص تکراری افزوده شد.",
+      "در مسیر ویرایش خبر در پنل مدیریت نیز published_at به ورودی تشخیص تکراری افزوده شد.",
+      "منطق بازه زمانی خبر که در سرویس و تست‌های CatalogDuplicateDetectionTest وجود داشت، اکنون در مسیرهای CRUD مدیریت نیز قابل استفاده است."
+    ],
+    "tests_executed": false,
+    "ci": "not_run_actions_unavailable",
+    "remaining": [
+      "بازبینی diff و اجرای تست‌ها در مرحله اعتبارسنجی",
+      "QA مرورگر برای ثبت و ویرایش خبر"
+    ]
   }
 }
