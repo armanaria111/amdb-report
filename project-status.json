@@ -19,7 +19,7 @@
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
     "source_commit_audited": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
     "report_repository": "https://github.com/armanaria111/amdb-report",
-    "latest_main_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
+    "latest_main_commit": "6f5b4eab1de89269b72333e2c305f8538d18e0c9",
     "latest_main_commit_verified_on": "2026-12-06",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
@@ -9332,60 +9332,64 @@
     {
       "date": "2026-12-06",
       "source_base_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
-      "status": "open_pull_requests_not_merged_not_verified",
-      "note": "سه قابلیت جدید به‌صورت افزایشی در شاخه‌های مستقل پیاده‌سازی و برای بازبینی ثبت شده‌اند. تست، اجرای migration و QA مرورگر عمداً به مرحله نهایی موکول شده‌اند.",
+      "status": "merged_main_validation_pending",
+      "note": "چهار قابلیت جدید در main ادغام شده‌اند. تست‌های خودکار، اجرای migration جدید و QA مرورگر هنوز انجام نشده و در مرحله اعتبارسنجی پایانی باقی مانده‌اند؛ بنابراین قابلیت‌ها هنوز verified محسوب نمی‌شوند.",
       "pull_requests": [
         {
           "number": 240,
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/240",
           "branch": "feature/public-title-comparison",
           "title": "Add public film and series comparison",
-          "status": "open_unverified_not_merged",
+          "status": "merged_main_validation_pending",
           "scope": [
             "مقایسه حداکثر چهار اثر منتشرشده",
             "جست‌وجو با عنوان، عنوان اصلی، ترجمه و شناسه AMDB",
             "مقایسه اطلاعات عمومی و امتیاز AMDB",
             "ترجمه en/fa-AF/ps"
-          ]
+          ],
+          "merge_commit": "a18a27ba57326b6cafac189a42fdd068c780a778"
         },
         {
           "number": 241,
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/241",
           "branch": "feature/artist-company-catalog-corrections",
           "title": "Add moderated artist and company profile corrections",
-          "status": "open_unverified_not_merged",
+          "status": "merged_main_validation_pending",
           "scope": [
             "پیشنهاد اصلاح پروفایل هنرمند و شرکت",
             "صف مدیریت و تاریخچه کاربر",
             "اعمال تغییر فقط پس از تأیید مدیر و کنترل stale value",
             "حذف اطلاعات تماس و مالی از دامنه پیشنهادها"
-          ]
+          ],
+          "merge_commit": "636217d309ceaf1608867d170092561ab8317efd"
         },
         {
           "number": 242,
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/242",
           "branch": "feature/public-catalog-csv-export",
           "title": "Add filtered public movie and series CSV exports",
-          "status": "open_unverified_not_merged",
+          "status": "merged_main_validation_pending",
           "scope": [
             "خروجی CSV جریانی و فیلترپذیر",
             "فقط آثار منتشرشده و فیلدهای عمومی",
             "محدودسازی نرخ و خنثی‌سازی سلول‌های فرمولی",
             "ترجمه en/fa-AF/ps"
-          ]
+          ],
+          "merge_commit": "5f8db4fc4aad63e573d5667a2a635167a59e87cb"
         },
         {
           "number": 243,
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/243",
           "branch": "feature/admin-catalog-quality-dashboard",
           "title": "Add admin catalog data quality dashboard",
-          "status": "open_unverified_not_merged",
+          "status": "merged_main_validation_pending",
           "scope": [
             "گزارش تکمیل اطلاعات فیلم‌ها، سریال‌ها، هنرمندان و شرکت‌ها",
             "نمایش داده‌های مفقود و درصد تکمیل",
             "زندگی‌نامه هنرمندان به تفکیک en/fa-AF/ps",
             "داشبورد فقط‌خواندنی و بدون نمایش اطلاعات مالی/تماس خصوصی"
-          ]
+          ],
+          "merge_commit": "6f5b4eab1de89269b72333e2c305f8538d18e0c9"
         }
       ]
     }
