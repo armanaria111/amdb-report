@@ -9233,22 +9233,25 @@
     "pull_request": 235,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
     "branch": "fix/company-duplicate-identifier-normalization",
-    "latest_commit": "dc6515aadd60be0db7ccb825b427ea7d17fbcac9",
+    "latest_commit": "efb51dfef1a45f223cd837eac305ba33d399f7e8",
     "changes": [
       "مقایسه شماره ثبت شرکت‌ها در compareRecords با normalizeIdentifier یکسان شد.",
       "جست‌وجوی کاندیداهای شماره ثبت در تشخیص تعاملی با حذف قالب‌بندی رایج همگام شد.",
       "پیشنهاد تکراری شرکت بر اساس وب‌سایت یا شماره ثبت حتی بدون واردشدن نام شرکت پشتیبانی شد.",
       "آزمون regression برای دو شرکت با نام متفاوت و شماره ثبت هم‌ارز با قالب‌بندی متفاوت افزوده شد.",
       "آزمون‌های پیشنهاد تکراری فقط با وب‌سایت یا فقط با شماره ثبت اضافه شد.",
-      "سند docs/catalog-duplicate-detection.md با پوشش انواع موجودیت و محدودیت‌های merge همگام شد."
+      "سند docs/catalog-duplicate-detection.md با پوشش انواع موجودیت و محدودیت‌های merge همگام شد.",
+      "پس از ثبت شرکت، تشخیص تکراری با دامنه وب‌سایت یا شماره ثبت حتی در نبود نام شرکت ادامه می‌یابد؛ دو تست regression برای این مسیر افزوده شد."
     ],
     "tests_executed": false,
     "remaining": [
-      "بازبینی diff و اجرای تست‌ها در مرحله نهایی",
-      "بررسی همه مسیرهای ورود title/company/news در import/API",
+      "بازبینی نهایی diff و اجرای تست‌ها در مرحله اعتبارسنجی",
+      "بررسی سایر مسیرهای ثبت title/company/news و import/API با جست‌وجوی کامل",
       "QA مرورگر"
     ],
-    "ci": "not_run_actions_unavailable"
+    "ci": "not_run_actions_unavailable",
+    "mergeable": true,
+    "mergeable_state": "unstable"
   },
   "external_data_licensing_policy_pr234": {
     "status": "merged_documentation_only",
