@@ -9327,5 +9327,54 @@
       "QA مرورگر برای صف moderation عنوان و خبر",
       "طراحی تضمین تراکنشی/DB-level برای جلوگیری از تأیید هم‌زمان دو رکورد مشابه"
     ]
-  }
+  },
+  "development_updates": [
+    {
+      "date": "2026-12-06",
+      "source_base_commit": "47ac7cbddbf1f0fc626d608c0eb304dc97bf256f",
+      "status": "open_pull_requests_not_merged_not_verified",
+      "note": "سه قابلیت جدید به‌صورت افزایشی در شاخه‌های مستقل پیاده‌سازی و برای بازبینی ثبت شده‌اند. تست، اجرای migration و QA مرورگر عمداً به مرحله نهایی موکول شده‌اند.",
+      "pull_requests": [
+        {
+          "number": 240,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/240",
+          "branch": "feature/public-title-comparison",
+          "title": "Add public film and series comparison",
+          "status": "open_unverified_not_merged",
+          "scope": [
+            "مقایسه حداکثر چهار اثر منتشرشده",
+            "جست‌وجو با عنوان، عنوان اصلی، ترجمه و شناسه AMDB",
+            "مقایسه اطلاعات عمومی و امتیاز AMDB",
+            "ترجمه en/fa-AF/ps"
+          ]
+        },
+        {
+          "number": 241,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/241",
+          "branch": "feature/artist-company-catalog-corrections",
+          "title": "Add moderated artist and company profile corrections",
+          "status": "open_unverified_not_merged",
+          "scope": [
+            "پیشنهاد اصلاح پروفایل هنرمند و شرکت",
+            "صف مدیریت و تاریخچه کاربر",
+            "اعمال تغییر فقط پس از تأیید مدیر و کنترل stale value",
+            "حذف اطلاعات تماس و مالی از دامنه پیشنهادها"
+          ]
+        },
+        {
+          "number": 242,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/242",
+          "branch": "feature/public-catalog-csv-export",
+          "title": "Add filtered public movie and series CSV exports",
+          "status": "open_unverified_not_merged",
+          "scope": [
+            "خروجی CSV جریانی و فیلترپذیر",
+            "فقط آثار منتشرشده و فیلدهای عمومی",
+            "محدودسازی نرخ و خنثی‌سازی سلول‌های فرمولی",
+            "ترجمه en/fa-AF/ps"
+          ]
+        }
+      ]
+    }
+  ]
 }
