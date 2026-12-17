@@ -9714,18 +9714,19 @@
     {
       "date": "2026-12-17",
       "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-      "status": "moderation_duplicate_recheck_pr_open_ci_queued",
-      "note": "مسیر تأیید مدیر برای درخواست‌های عنوان و خبر تکمیل شد: پیش از تأیید دوباره موارد مشابه بررسی می‌شوند، تأیید بدون اعلام صریح مدیر و ثبت دلیل متوقف می‌شود و تصمیم override در تاریخچه/گزارش فعالیت ثبت می‌گردد. PR #275 بر پایه آخرین main ایجاد شده و CI در صف اجراست. تست‌های جدید نوشته شده اما هنوز اجرا نشده‌اند.",
+      "status": "moderation_duplicate_recheck_pr_open_ci_blocked",
+      "note": "مسیر تأیید مدیر برای درخواست‌های عنوان و خبر تکمیل شد: پیش از تأیید موارد مشابه بررسی می‌شوند، تأیید بدون اعلام صریح مدیر و ثبت دلیل متوقف می‌شود و تصمیم override ثبت می‌گردد. PR #275 باز است؛ CI در مرحله Vite شکست خورد و تست‌های PHP اجرا نشدند. دریافت log مرحله Vite با خطای BlobNotFound ناموفق بود.",
       "pull_requests": [
         {
           "number": 275,
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
           "branch": "feature/recheck-duplicates-before-moderation-approval",
           "title": "Recheck catalog duplicates before submission approval",
-          "status": "open_ci_queued",
+          "status": "open_ci_failed_vite_build_php_tests_skipped",
           "tests_added": true,
           "tests_executed": false,
-          "ci_run": 50106134934
+          "ci_run": 50106134934,
+          "ci": "Vite build failed; PHP test jobs skipped"
         }
       ]
     }
@@ -9808,7 +9809,7 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
     "branch": "feature/recheck-duplicates-before-moderation-approval",
     "title": "Recheck catalog duplicates before submission approval",
-    "status": "open_ci_queued",
+    "status": "open_ci_failed_vite_build_php_tests_skipped",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "bdac624708c3ad21614595b76766c07c494bdd1a",
     "scope": [
@@ -9820,6 +9821,6 @@
     "tests_added": true,
     "tests_executed": false,
     "ci_run": 50106134934,
-    "ci": "queued at 2026-12-17T16:51:01Z"
+    "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log artifact unavailable"
   }
 }
