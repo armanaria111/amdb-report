@@ -9315,7 +9315,7 @@
     ]
   },
   "issue_169_followup_pr235": {
-    "status": "open_pr_updated_review_and_final_validation_pending",
+    "status": "closed_superseded_by_pr274",
     "pull_request": 235,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
     "branch": "fix/company-duplicate-identifier-normalization",
@@ -9336,7 +9336,9 @@
     "ci": "not_run_actions_unavailable",
     "mergeable": true,
     "mergeable_state": "unstable",
-    "base_branch": "main"
+    "base_branch": "main",
+    "superseded_by": 274,
+    "note": "این PR قدیمی بر پایه main قبلی بود و برای جلوگیری از دو PR هم‌پوشان بسته شد. نسخه به‌روز و دارای تست regression روی آخرین main در PR #274 قرار دارد."
   },
   "external_data_licensing_policy_pr234": {
     "status": "merged_documentation_only",
@@ -9691,6 +9693,23 @@
           "ci": "Vite production build failed; PHP test jobs skipped"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+      "status": "company_duplicate_identifier_normalization_pr_open_ci_blocked",
+      "note": "مسیر تشخیص تکراری شرکت‌ها بازبینی شد. مشخص شد نسخه فعلی در ثبت و پیشنهادهای تعاملی، بعضی قالب‌های شماره ثبت با ارقام فارسی/عربی و جداکننده‌ها را یکسان نمی‌بیند. اصلاح روی شاخه جداگانه و مبتنی بر آخرین main انجام شد. PR قدیمی #235 برای جلوگیری از هم‌پوشانی با #274 بسته شد. CI در مرحله Vite شکست خورد و تست‌های PHP اجرا نشدند.",
+      "pull_requests": [
+        {
+          "number": 274,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+          "branch": "feature/normalize-company-registration-identifiers",
+          "title": "Normalize company registration identifiers in duplicate detection",
+          "status": "open_ci_failed_vite_build_php_tests_skipped",
+          "tests_added": true,
+          "tests_executed": false
+        }
+      ]
     }
   ],
   "hierarchical_news_taxonomy_pr268": {
@@ -9747,5 +9766,23 @@
     "tests_added": true,
     "tests_executed": false,
     "ci": "Vite production build failed; PHP test jobs skipped"
+  },
+  "feature_pr_274": {
+    "number": 274,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+    "branch": "feature/normalize-company-registration-identifiers",
+    "title": "Normalize company registration identifiers in duplicate detection",
+    "status": "open_ci_failed_vite_build_php_tests_skipped",
+    "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+    "head_commit": "90cdc79a8814968dcec1ad5f9a9173640c03cb08",
+    "scope": [
+      "نرمال‌سازی شناسه ثبت شرکت با ارقام فارسی/عربی و جداکننده‌های رایج",
+      "استفاده از هویت دامنه وب‌سایت و شماره ثبت حتی در نبود نام مشابه",
+      "یکسان‌سازی نرمال‌سازی در جست‌وجوی ورودی و اسکن رکورد ذخیره‌شده",
+      "افزودن تست regression برای جست‌وجوی شناسه بدون نام و ایجاد کاندیدای تکراری"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log download unavailable"
   }
 }
