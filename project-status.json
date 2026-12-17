@@ -8822,7 +8822,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 19,
+  "open_pull_requests": 20,
   "open_pull_requests_checked_at": "2026-12-17",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9729,6 +9729,25 @@
           "ci": "Vite build failed; PHP test jobs skipped"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+      "status": "artist_import_duplicate_recheck_pr_open_ci_blocked",
+      "note": "در ممیزی مسیر import هنرمندان مشخص شد تشخیص نام تکراری پیش از تراکنش ذخیره‌سازی انجام می‌شود. PR #276 این بررسی را به داخل تراکنش منتقل می‌کند تا پیش‌نمایش قدیمی تنها معیار جلوگیری از تکرار نباشد. این تغییر تضمین قفل هم‌زمان چند پردازش نیست. CI در مرحله Vite شکست خورد و jobهای PHP اجرا نشدند؛ تست‌ها هنوز اجرا نشده‌اند.",
+      "pull_requests": [
+        {
+          "number": 276,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
+          "branch": "fix/artist-import-duplicate-recheck",
+          "title": "Recheck artist duplicates inside import transaction",
+          "status": "open_ci_failed_vite_build_php_tests_skipped",
+          "tests_added": false,
+          "tests_executed": false,
+          "ci_run": 50108848836,
+          "ci": "Vite build failed; PHP test jobs skipped; log unavailable"
+        }
+      ]
     }
   ],
   "hierarchical_news_taxonomy_pr268": {
@@ -9822,5 +9841,41 @@
     "tests_executed": false,
     "ci_run": 50106134934,
     "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log artifact unavailable"
+  },
+  "feature_pr_276": {
+    "number": 276,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
+    "branch": "fix/artist-import-duplicate-recheck",
+    "title": "Recheck artist duplicates inside import transaction",
+    "status": "open_ci_failed_vite_build_php_tests_skipped",
+    "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+    "head_commit": "0f88cd1d7a3ce55f19e4a0cf1cddf1ca331c1287",
+    "scope": [
+      "Move normalized artist-name duplicate detection into the import write transaction",
+      "Treat import preview as advisory and recheck immediately before creating each artist",
+      "Preserve existing WordPress identifier and slug duplicate checks"
+    ],
+    "tests_added": false,
+    "tests_executed": false,
+    "ci_run": 50108848836,
+    "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; Vite log unavailable (BlobNotFound)",
+    "limitation": "This narrows the stale preflight window for sequential imports; it does not serialize simultaneous imports across processes."
+  },
+  "issue_169_followup_pr276": {
+    "status": "open_ci_blocked_validation_pending",
+    "pull_request": 276,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
+    "branch": "fix/artist-import-duplicate-recheck",
+    "latest_commit": "0f88cd1d7a3ce55f19e4a0cf1cddf1ca331c1287",
+    "changes": [
+      "تشخیص نام هنرمند از مرحله پیش‌بررسی بیرون تراکنش به داخل تراکنش نوشتن منتقل شد.",
+      "پیش‌نمایش import صرفاً راهنمای اولیه است و درست پیش از ساخت هر هنرمند، تطبیق نرمال‌شده دوباره اجرا می‌شود.",
+      "بررسی شناسه WordPress و slug بدون تغییر باقی مانده است."
+    ],
+    "tests_executed": false,
+    "ci": "Vite production build failed; PHP SQLite/MySQL jobs skipped; log unavailable",
+    "limitations": [
+      "این اصلاح پنجره stale check در importهای متوالی را می‌بندد، اما به‌تنهایی قفل مشترک برای دو import هم‌زمان ایجاد نمی‌کند."
+    ]
   }
 }
