@@ -7688,11 +7688,11 @@
   "source_commit_audited": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
   "latest_main_commit_verified_on": "2026-12-17",
   "current_development": {
-    "updated_at": "2026-12-04",
+    "updated_at": "2026-12-17",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
-    "head_commit": "d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6",
-    "status": "PR #229 (research dashboard) and PR #231 (Wikidata metadata adapter) merged to main; post-merge CI passed on SQLite and MySQL 8.4. Six open PRs remain: four draft feature PRs and two Dependabot updates. Browser/mobile QA remains pending for the newly merged research and Wikidata workflows. The remaining feature/Dependabot branches are based on the pre-merge main head and currently report mergeable=false; they need synchronization with the new main head before merge.",
+    "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+    "status": "سه قابلیت جدید در PRهای #271 تا #273 آماده بازبینی هستند؛ هر سه در CI فعلی به شکست job ساخت Vite رسیده‌اند و تست‌های PHP به همین دلیل اجرا نشده‌اند. شاخه main همچنان روی commit 97876edc است؛ هیچ‌یک از این PRها ادغام نشده‌اند.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7953,58 +7953,130 @@
     ],
     "open_pull_requests": [
       {
-        "issue": 218,
-        "pr": 224,
-        "title": "User-created watchlists and custom title collections",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/224",
-        "status": "needs_main_sync_open_draft",
-        "ci": "passed_sqlite_mysql_vite",
-        "local_browser_qa": "pending"
+        "number": 273,
+        "title": "Add opt-in release notifications for watchlists",
+        "branch": "feature/watchlist-release-notifications",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/273",
+        "status": "open"
       },
       {
-        "issue": 219,
-        "pr": 225,
-        "title": "Company follows and safe public activity notifications",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/225",
-        "status": "needs_main_sync_open_draft",
-        "ci": "passed_sqlite_mysql_vite",
-        "local_browser_qa": "pending"
+        "number": 272,
+        "title": "Add safe offline support to the AMDB PWA",
+        "branch": "feature/pwa-offline-support",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+        "status": "open"
       },
       {
-        "issue": 220,
-        "pr": 226,
-        "title": "Verified Afghan cinema locations directory and map",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/226",
-        "status": "needs_main_sync_open_draft",
-        "ci": "passed_sqlite_mysql_vite",
-        "local_browser_qa": "pending"
+        "number": 271,
+        "title": "Add Afghan film screening calendar",
+        "branch": "feature/screening-events-calendar",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/271",
+        "status": "open"
       },
       {
-        "issue": null,
-        "pr": 227,
-        "title": "Dependabot: spatie/laravel-medialibrary 11.23.15",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/227",
-        "status": "needs_main_sync_open",
-        "ci": "passed",
-        "local_browser_qa": "not_applicable"
+        "number": 270,
+        "title": "Persist Wikidata identifiers on canonical AMDB records",
+        "branch": "feature/wikidata-external-identifiers",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
+        "status": "open"
       },
       {
-        "issue": null,
-        "pr": 228,
-        "title": "Dependabot: spatie/laravel-activitylog 5.1.6",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/228",
-        "status": "needs_main_sync_open",
-        "ci": "passed",
-        "local_browser_qa": "not_applicable"
+        "number": 269,
+        "title": "Refresh AMDB admin dashboard with dark neomorphic design",
+        "branch": "feature/admin-dashboard-refresh",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/269",
+        "status": "open"
       },
       {
-        "issue": 222,
-        "pr": 230,
-        "title": "Moderated film-industry opportunities board",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/230",
-        "status": "needs_main_sync_open_draft",
-        "ci": "passed_sqlite_mysql_vite",
-        "local_browser_qa": "pending"
+        "number": 267,
+        "title": "Bump spatie/laravel-medialibrary from 11.23.15 to 11.23.17",
+        "branch": "dependabot/composer/spatie/laravel-medialibrary-11.23.17",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/267",
+        "status": "open"
+      },
+      {
+        "number": 266,
+        "title": "Bump phpunit/phpunit from 13.4.8 to 13.5.2",
+        "branch": "dependabot/composer/phpunit/phpunit-13.5.2",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/266",
+        "status": "open"
+      },
+      {
+        "number": 265,
+        "title": "Bump vite from 8.4.0 to 8.4.2",
+        "branch": "dependabot/npm_and_yarn/vite-8.4.2",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/265",
+        "status": "open"
+      },
+      {
+        "number": 264,
+        "title": "Bump laravel/framework from 13.45.0 to 13.46.0",
+        "branch": "dependabot/composer/laravel/framework-13.46.0",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/264",
+        "status": "open"
+      },
+      {
+        "number": 263,
+        "title": "Bump chart.js from 4.6.2 to 4.6.3",
+        "branch": "dependabot/npm_and_yarn/chart.js-4.6.3",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/263",
+        "status": "open"
+      },
+      {
+        "number": 262,
+        "title": "Bump livewire/livewire from 4.4.10 to 4.4.12",
+        "branch": "dependabot/composer/livewire/livewire-4.4.12",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/262",
+        "status": "open"
+      },
+      {
+        "number": 260,
+        "title": "Bump spatie/laravel-activitylog from 5.1.6 to 5.1.7",
+        "branch": "dependabot/composer/spatie/laravel-activitylog-5.1.7",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/260",
+        "status": "open"
+      },
+      {
+        "number": 256,
+        "title": "Bump concurrently from 10.0.7 to 10.1.0",
+        "branch": "dependabot/npm_and_yarn/concurrently-10.1.0",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/256",
+        "status": "open"
+      },
+      {
+        "number": 239,
+        "title": "Recheck catalog duplicates before approving community submissions",
+        "branch": "fix/moderation-approval-duplicate-recheck",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
+        "status": "open"
+      },
+      {
+        "number": 238,
+        "title": "Pass publication dates into admin news duplicate checks",
+        "branch": "fix/admin-news-duplicate-date-context",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/238",
+        "status": "open"
+      },
+      {
+        "number": 237,
+        "title": "Centralize remaining view translations and guard extracted assets",
+        "branch": "refactor/extract-view-copy-and-dedupe-css",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
+        "status": "open"
+      },
+      {
+        "number": 236,
+        "title": "Add watchlist ordering and membership regression coverage",
+        "branch": "test/watchlist-reorder-ownership",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
+        "status": "open"
+      },
+      {
+        "number": 235,
+        "title": "Normalize company registration identifiers in duplicate detection",
+        "branch": "fix/company-duplicate-identifier-normalization",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
+        "status": "open"
       }
     ],
     "changes": [
@@ -8057,12 +8129,11 @@
       "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason."
     ],
     "next_steps": [
-      "Synchronize open PR branches #224, #225, #226, #227, #228 and #230 with the new main head; re-run CI and resolve conflicts before merging.",
-      "Complete browser/mobile QA for merged #221 research dashboard and #223 Wikidata admin import, including EN/fa-AF/ps RTL layouts and permission boundaries.",
-      "Review and update remaining feature PRs #224, #225, #226 and #230 against the new main head; resolve branch-behind/conflict state before merging.",
-      "Review Dependabot PRs #227 and #228 and merge only after confirming current CI and dependency compatibility.",
-      "Continue #169 acceptance and deferred tests when the user is ready for final verification.",
-      "Complete #167 local database/Laragon reconciliation and #197 real credential, browser and backup/restore acceptance when the local environment and credentials are available."
+      "رفع علت مشترک شکست Vite production build در CI؛ تا آن زمان نتایج PHPUnit در PRهای جدید در دسترس نیست.",
+      "بازبینی و همگام‌سازی PRهای #269 و #270 و اجرای دوباره CI.",
+      "بازبینی PRهای #271 تا #273 پس از رفع CI و اجرای تست‌های SQLite/MySQL.",
+      "ادامه PRهای باز duplicate detection و ترجمه‌ها پس از حل conflict و همگام‌سازی با main.",
+      "QA مرورگر/موبایل و بررسی محیط محلی همچنان نیازمند دسترسی کاربر به محیط اجرا است."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -8751,8 +8822,8 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 5,
-  "open_pull_requests_checked_at": "2026-12-06",
+  "open_pull_requests": 18,
+  "open_pull_requests_checked_at": "2026-12-17",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -9567,6 +9638,59 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+      "status": "three_new_feature_prs_open_ci_blocked",
+      "note": "سه قابلیت مستقل جدید روی شاخه‌های جداگانه ساخته شدند. هیچ‌کدام در main ادغام نشده‌اند. CI هر سه PR در مرحله Vite production build شکست خورد و jobهای PHP به‌صورت skipped پایان یافتند؛ بنابراین تست‌های PHPUnit هنوز اجرا یا تأیید نشده‌اند.",
+      "pull_requests": [
+        {
+          "number": 271,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/271",
+          "branch": "feature/screening-events-calendar",
+          "title": "Add Afghan film screening calendar",
+          "status": "open_ci_failed_shared_vite_build",
+          "scope": [
+            "Public screening schedule with search and province/date filters",
+            "Admin creation and publication against published titles and verified active venues",
+            "Timezone-safe UTC storage and EN/fa-AF/ps public pages"
+          ],
+          "tests_added": true,
+          "tests_executed": false,
+          "ci": "Vite production build failed; PHP test jobs skipped"
+        },
+        {
+          "number": 272,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+          "branch": "feature/pwa-offline-support",
+          "title": "Add safe offline support to the AMDB PWA",
+          "status": "open_ci_failed_shared_vite_build",
+          "scope": [
+            "Add missing service worker already registered by app.js",
+            "Localized offline fallback and static asset caching only",
+            "Never cache HTML, API, authenticated pages or non-GET requests"
+          ],
+          "tests_added": true,
+          "tests_executed": false,
+          "ci": "Vite production build failed; PHP test jobs skipped"
+        },
+        {
+          "number": 273,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/273",
+          "branch": "feature/watchlist-release-notifications",
+          "title": "Add opt-in release notifications for watchlists",
+          "status": "open_ci_failed_shared_vite_build",
+          "scope": [
+            "Per-watchlist release alerts, opt-in and off by default",
+            "Notify on title and episode releases, independent from artist follows",
+            "Deduplicate delivery and avoid exposing private list metadata"
+          ],
+          "tests_added": true,
+          "tests_executed": false,
+          "ci": "Vite production build failed; PHP test jobs skipped"
+        }
+      ]
     }
   ],
   "hierarchical_news_taxonomy_pr268": {
@@ -9578,5 +9702,50 @@
     "tests_executed": false,
     "migration_executed": false,
     "browser_qa": "pending"
+  },
+  "feature_pr_271": {
+    "number": 271,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/271",
+    "branch": "feature/screening-events-calendar",
+    "title": "Add Afghan film screening calendar",
+    "status": "open_ci_failed_shared_vite_build",
+    "scope": [
+      "Public screening schedule with search and province/date filters",
+      "Admin creation and publication against published titles and verified active venues",
+      "Timezone-safe UTC storage and EN/fa-AF/ps public pages"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "ci": "Vite production build failed; PHP test jobs skipped"
+  },
+  "feature_pr_272": {
+    "number": 272,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+    "branch": "feature/pwa-offline-support",
+    "title": "Add safe offline support to the AMDB PWA",
+    "status": "open_ci_failed_shared_vite_build",
+    "scope": [
+      "Add missing service worker already registered by app.js",
+      "Localized offline fallback and static asset caching only",
+      "Never cache HTML, API, authenticated pages or non-GET requests"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "ci": "Vite production build failed; PHP test jobs skipped"
+  },
+  "feature_pr_273": {
+    "number": 273,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/273",
+    "branch": "feature/watchlist-release-notifications",
+    "title": "Add opt-in release notifications for watchlists",
+    "status": "open_ci_failed_shared_vite_build",
+    "scope": [
+      "Per-watchlist release alerts, opt-in and off by default",
+      "Notify on title and episode releases, independent from artist follows",
+      "Deduplicate delivery and avoid exposing private list metadata"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "ci": "Vite production build failed; PHP test jobs skipped"
   }
 }
