@@ -8822,7 +8822,7 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 18,
+  "open_pull_requests": 19,
   "open_pull_requests_checked_at": "2026-12-17",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
@@ -9710,6 +9710,24 @@
           "tests_executed": false
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+      "status": "moderation_duplicate_recheck_pr_open_ci_queued",
+      "note": "مسیر تأیید مدیر برای درخواست‌های عنوان و خبر تکمیل شد: پیش از تأیید دوباره موارد مشابه بررسی می‌شوند، تأیید بدون اعلام صریح مدیر و ثبت دلیل متوقف می‌شود و تصمیم override در تاریخچه/گزارش فعالیت ثبت می‌گردد. PR #275 بر پایه آخرین main ایجاد شده و CI در صف اجراست. تست‌های جدید نوشته شده اما هنوز اجرا نشده‌اند.",
+      "pull_requests": [
+        {
+          "number": 275,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
+          "branch": "feature/recheck-duplicates-before-moderation-approval",
+          "title": "Recheck catalog duplicates before submission approval",
+          "status": "open_ci_queued",
+          "tests_added": true,
+          "tests_executed": false,
+          "ci_run": 50106134934
+        }
+      ]
     }
   ],
   "hierarchical_news_taxonomy_pr268": {
@@ -9784,5 +9802,24 @@
     "tests_added": true,
     "tests_executed": false,
     "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log download unavailable"
+  },
+  "feature_pr_275": {
+    "number": 275,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
+    "branch": "feature/recheck-duplicates-before-moderation-approval",
+    "title": "Recheck catalog duplicates before submission approval",
+    "status": "open_ci_queued",
+    "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+    "head_commit": "bdac624708c3ad21614595b76766c07c494bdd1a",
+    "scope": [
+      "Recheck title and news duplicate candidates before administrator approval",
+      "Keep submissions pending until explicit acknowledgement and a reason are provided when candidates exist",
+      "Show duplicate candidates only on the matching moderation card",
+      "Audit title overrides in submission event history and news overrides in activity log"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "ci_run": 50106134934,
+    "ci": "queued at 2026-12-17T16:51:01Z"
   }
 }
