@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "Development continued without running tests. External source import now supports reviewed link-only IMDb IDs from Wikidata, per-record source search and safe rollback of both imported fields and identifier links. Screening visibility, PWA cache cleanup, watchlist release visibility and admin dashboard shortcuts were also improved. Duplicate-lock branch #277 carries integrated changes from #270, #274 and #278. All feature PRs remain draft pending validation.",
+    "status": "Development continued without running tests. External Sources now includes manual link-only IMDb/Wikidata IDs, per-record source search, reviewed IMDb identifier verification and safe rollback, live Wikidata connection checks, per-account API usage metering with an enforced request cap, and CC0-only multi-record staging. Duplicate-lock branch #277 carries integrated changes from #270, #274 and #278. All feature PRs remain draft pending validation.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8124,7 +8124,12 @@
       "PR #270/#277 batch rollback expanded to include IMDb identifier links. A rollback returns the link to pending only when the current canonical URL and entity association still match the imported state; other accepted sources or pre-existing manual verification preserve the verified link.",
       "PR #270/#277 admin workflow now includes per-record 'Find in external sources' actions for titles, artists and companies, and admin search by external IDs.",
       "PR #274/#277 SQL registration normalization expanded to cover Arabic/Persian Yeh and Kaf variants and additional punctuation while keeping the SQL expression portable across supported database engines.",
-      "PR #277 cross-branch integration updated: Wikidata import staging, field application and rollback now share the per-entity duplicate lock; company notifications, registration normalization and external identifier changes are carried in the same branch."
+      "PR #277 cross-branch integration updated: Wikidata import staging, field application and rollback now share the per-entity duplicate lock; company notifications, registration normalization and external identifier changes are carried in the same branch.",
+      "PR #270/#277: added manual external identifier entry on title, artist and company admin records. Editors can store Wikidata QIDs and IMDb title/person IDs; IMDb links are strictly identifier-only, and manual verification requires an explicit confirmation. Provider/external-ID uniqueness prevents the same identifier being linked to different AMDB records.",
+      "PR #270/#277: added Wikidata-only batch staging for up to five existing AMDB records per request using CSV rows `entity_type,entity_id,QID`. Only allowlisted facts are staged as pending claims; each row creates a separate reviewable source. No canonical catalog field is automatically changed, and blocked providers cannot use batch staging.",
+      "PR #270/#277: added an uncached live Wikidata connection probe and per-account adapter usage metrics (current minute and current day). A database-backed atomic cap enforces 30 adapter calls per account/minute; metrics are retained for 90 days. The public Wikidata API does not expose remaining upstream quota, so the UI explicitly distinguishes AMDB usage from provider quota.",
+      "PR #270/#277: added `catalog_source_usage` migration, usage tracker, 90-day scheduled cleanup, and fail-soft handling when usage tracking is unavailable. Rate-limit responses are not swallowed and are surfaced in the connection and batch workflows.",
+      "PR #270/#277: manual external identifier changes and reviewed IMDb link verification now record before/after status and canonical URL in the activity log. Batch rollback includes link-only IMDb identifiers and preserves verification when another accepted source or prior manual verification still supports the link."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8153,21 +8158,17 @@
       "PR #277 now contains overlapping code from #270, #274 and #278 to keep lock ordering consistent. Merge order is documented in the PR body; other route/model overlaps have also been synchronized.",
       "IMDb P345 values are treated strictly as public identifiers: only validated tt/nm IDs and canonical HTTPS links are stored. No IMDb metadata, ratings, images or scraped content are copied.",
       "An IMDb identifier becomes verified only after an editor accepts its Wikidata source claim; cross-record collisions and invalid identifier formats cannot be accepted.",
-      "Rollback of an IMDb link checks the current canonical URL and entity association, and retains verification if another accepted source or a prior manual verification still supports the identifier."
+      "Rollback of an IMDb link checks the current canonical URL and entity association, and retains verification if another accepted source or a prior manual verification still supports the identifier.",
+      "IMDb title/person IDs are stored only as public identifiers and canonical HTTPS links; IMDb ratings, images, descriptions or other protected metadata are never copied or scraped.",
+      "Batch staging is restricted to the Wikidata CC0 adapter, limited to five mapped records per request, and creates pending claims only. It never directly updates canonical catalog fields.",
+      "Per-account Wikidata adapter calls are atomically limited to 30 per minute. Usage counts are tracked locally; upstream remaining quota is not claimed or fabricated.",
+      "Manual identifier verification requires an explicit editor confirmation and is recorded with before/after values in the activity log."
     ],
     "next_steps": [
-      "Complete the remaining External Sources acceptance items: provider-specific connection/usage status where applicable and licensed batch staging only for sources whose reuse terms permit it; keep all unlicensed providers blocked.",
-      "Keep merge order aligned with shared files: PR #270, #274 and #278 before PR #277; PR #271 after #277; PR #273 can follow. No tests/builds have been run.",
-      "Keep feature branches synchronized according to documented merge order: #270, #274 and #278 before #277; #271 after #277; #273 can follow because the shared Title model relation is preserved.",
-      "Continue reviewing remaining PRs for cross-branch conflicts and implementation gaps without running tests/builds until explicitly requested.",
-      "Continue issue #171 by completing legal/source policy and the field-level import experience without enabling unlicensed providers; review the Wikidata identifier PR before any merge.",
-      "Inspect remaining publication and association paths for company follower notification coverage after PR #278; tests and browser QA remain deferred.",
-      "Review PR #278 notification dispatch wiring and check other publication/write paths before merging; tests and browser QA remain deferred by user instruction.",
-      "رفع علت مشترک شکست Vite production build در CI؛ تا آن زمان نتایج PHPUnit در PRهای جدید در دسترس نیست.",
-      "بازبینی و همگام‌سازی PRهای #269 و #270 و اجرای دوباره CI.",
-      "بازبینی PRهای #271 تا #273 پس از رفع CI و اجرای تست‌های SQLite/MySQL.",
-      "ادامه PRهای باز duplicate detection و ترجمه‌ها پس از حل conflict و همگام‌سازی با main.",
-      "QA مرورگر/موبایل و بررسی محیط محلی همچنان نیازمند دسترسی کاربر به محیط اجرا است."
+      "Review the enlarged PR #270 external-source workflow and PR #277 duplicate-lock integration; both remain draft and unvalidated by user instruction.",
+      "Merge order remains PR #270, #274 and #278 first, then PR #277; merge PR #271 afterward, followed by PR #273/#272/#269 as shared route and model changes are reconciled.",
+      "Keep TMDB, IMDb metadata, OMDb, TVmaze and TVDB disabled until provider-specific commercial reuse rights are documented. Only then add encrypted credentials, provider-specific connection tests and quota adapters.",
+      "Browser QA, migration execution and all automated tests remain deferred; no test/build success is claimed."
     ],
     "closed_superseded_pull_requests": [
       {
@@ -9954,7 +9955,7 @@
     "status": "open_draft_tests_not_run",
     "pull_request": 271,
     "branch": "feature/screening-events-calendar",
-    "head_commit": "ed733ba8767dee7ae0c2fb1021a5c52f356064a0",
+    "head_commit": "14a6f504172605356d17ee1f073d9f75051be514",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/271",
     "scope": [
       "Afghan film screening calendar with admin publishing",
@@ -9964,7 +9965,8 @@
     ],
     "tests_executed": false,
     "browser_qa": "pending",
-    "merge_dependency": "PR #270 must merge first because routes/web.php preserves its rollback route."
+    "merge_dependency": "PR #270 must merge first because routes/web.php preserves its rollback route.",
+    "note": "Route branch also preserves external-source connection test, batch staging, manual identifier and rollback routes; merge after PR #270/#277."
   },
   "feature_pr_272": {
     "status": "open_draft_tests_not_run",
@@ -10073,12 +10075,12 @@
     "status": "open_draft_tests_not_run_runner_assignment_issue_unresolved",
     "pull_request": 277,
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "head_commit": "7266a6135c02dccfc3b5c6342fba3fadaa56269f",
+    "head_commit": "9c0698e10258dbfc5abe4863d091811cae042ab7",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "scope": [
       "Per-entity transaction locks across title/artist/company/news/season/episode writes",
       "Fresh duplicate rechecks across CRUD, moderation, imports, corrections and merges",
-      "Carries PR #270 external source identifiers, reviewed IMDb link-only IDs and safe rollback",
+      "Carries PR #270 external source identifiers, manual IMDb/Wikidata links, CC0 batch staging, usage cap and safe rollback",
       "Carries PR #274 company registration normalization",
       "Carries PR #278 company follower notification dispatch",
       "Preserves PR #273 watchlist relation"
@@ -10143,19 +10145,21 @@
     "status": "open_draft_tests_not_run",
     "pull_request": 270,
     "branch": "feature/wikidata-external-identifiers",
-    "head_commit": "7b0eb2f34a477a5e59ba6b13278b8e1934dba16b",
+    "head_commit": "36f3ce0111b701c4de36b44eb244a6096ed27df8",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
     "scope": [
       "Unique provider/external ID registry linked to titles, artists and companies",
       "Wikidata QID persistence and selective field import",
-      "Per-record external source search and admin search by external ID",
-      "Wikidata-sourced IMDb tt/nm identifiers stored as link-only records after review",
-      "Provider licensing/status panel; TMDB, IMDb metadata, OMDb, TVmaze and TVDB remain blocked",
-      "Safe batch rollback for catalog fields and link-only IMDb identifiers",
+      "Per-record external source search and manual identifier entry",
+      "IMDb tt/nm IDs stored as link-only records with explicit verification",
+      "Wikidata-only batch staging for up to five existing AMDB records; pending claims only",
+      "Live connection probe, per-account usage metrics, atomic 30/min cap and 90-day retention",
+      "Safe rollback for catalog fields and link-only IMDb identifiers",
       "Dari fa to fa-AF claim provenance"
     ],
     "tests_executed": false,
-    "browser_qa": "pending"
+    "browser_qa": "pending",
+    "upstream_quota": "Remaining Wikimedia quota is not exposed by the public API; local AMDB adapter usage is tracked."
   },
   "feature_pr_279": {
     "status": "closed_superseded_by_pr270",
