@@ -5776,8 +5776,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
         "state": "open",
         "branch": "feature/catalog-duplicate-transaction-locks",
-        "scope": "Per-entity transaction locks; in-transaction duplicate rechecks for admin CRUD, title/news moderation, artist import and selective Wikidata claims.",
-        "ci_status": "failed_before_runner_assignment_php_tests_not_executed"
+        "scope": "Per-entity transaction locks; in-transaction duplicate rechecks for admin CRUD, title/news moderation, artist import, selective Wikidata claims and merge operations.",
+        "ci_status": "runner_assignment_failure_retry_queued_php_tests_not_executed"
       }
     ]
   },
@@ -9913,32 +9913,33 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_runner_unavailable_validation_pending",
+    "status": "open_ci_retry_queued_after_runner_assignment_failure",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "c0ad855b4e794a677b1a2e7c60cdab5a26dc8cf2",
-    "ci_run": 50194030118,
+    "head_commit": "09d04c42e3300486d2b0942f98856cc422d879fd",
+    "ci_run": 50194309015,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
       "Create per-entity catalog_duplicate_locks rows and a transaction-only atomic-update lock service",
       "Repeat duplicate detection while holding locks for admin title, artist, company and news create/update",
-      "Serialize title/news submission approvals and surface newly discovered candidates for fresh moderator acknowledgement",
+      "Serialize title/news submission approvals and require fresh moderator acknowledgement when candidate sets change",
       "Move artist import duplicate matching into the locked write transaction",
-      "Protect selective approved Wikidata claims for title, artist and company with pre-write duplicate detection, acknowledgement and audited reason",
+      "Lock and duplicate-scan selective approved Wikidata claims applied to existing title, artist and company records",
       "Include published_at in admin news duplicate checks",
-      "Add lock service feature tests and document cross-database behavior and limitations",
-      "Decouple PHP SQLite/MySQL jobs from Vite build dependency"
+      "Acquire the same entity lock during artist, title, company and news merge operations",
+      "Add lock service, moderation and merge regression tests plus rollout documentation",
+      "Decouple PHP SQLite/MySQL jobs from Vite build failure using an isolated fallback manifest"
     ],
-    "ci": "Run 50194030118 failed before runner assignment: all three jobs have runner_id=0 and steps=[]; neither Vite nor PHPUnit started. GitHub job logs return BlobNotFound.",
-    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for the Wikidata duplicate-confirmation flow, true parallel-connection concurrency tests and production migration verification remain pending. API catalog routes are read-only and title-credit imports do not create catalog entities.",
-    "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest for backend-only validation.",
+    "ci": "Run 50194309015 attempt 1 failed before runner assignment: all three jobs had runner_id=0 and empty step lists. Attempt 2 was queued; no PHP test step has executed yet. Job log downloads return BlobNotFound.",
+    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. True parallel-connection concurrency tests and production migration verification remain pending. Only integrated write paths participate; API catalog routes are read-only and title-credit imports do not create catalog entities.",
+    "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
-      "run_id": 50194030118,
-      "run_attempt": 1,
-      "all_jobs_runner_id": 0,
-      "all_jobs_steps": 0,
-      "conclusion": "failure_before_runner_assignment",
-      "logs": "BlobNotFound"
+      "run_id": 50194309015,
+      "run_attempt": 2,
+      "first_attempt_all_jobs_runner_id": 0,
+      "first_attempt_all_jobs_steps": 0,
+      "retry_status": "queued",
+      "conclusion": "first_attempt_failed_before_runner_assignment"
     }
   },
   "issue_169_followup_pr277": {
