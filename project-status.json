@@ -11,7 +11,7 @@
     "database": "MySQL",
     "development_environment": "Windows 10 + Laragon 8",
     "local_path": "C:\\laragon\\www\\amdb\\amdb-laravel2",
-    "last_verified": "2026-12-17",
+    "last_verified": "2026-12-18",
     "overall_progress": null,
     "progress_note": "درصد پیشرفت کلی نمایش داده نمی‌شود؛ وضعیت هر قابلیت، پنل، دیتابیس و QA مستقل است.",
     "database_name": "amdbl",
@@ -20,7 +20,7 @@
     "source_commit_audited": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "report_repository": "https://github.com/armanaria111/amdb-report",
     "latest_main_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "latest_main_commit_verified_on": "2026-12-17",
+    "latest_main_commit_verified_on": "2026-12-18",
     "advertising_note": "گزارش عملکرد کمپین، درآمد پلتفرم و صورتحساب تبلیغ‌دهندگان در ماژول‌های جدا هستند؛ صورتحساب و دریافت وجه فقط به‌صورت ثبت دستی رسید بیرونی انجام می‌شود و ارزها مستقل می‌مانند.",
     "platform_revenue_export": "خروجی CSV فیلترپذیر دفتر درآمد پلتفرم با ستون‌های منبع، ارز، مبلغ، دوره، وضعیت، کمپین و ممیزی ثبت/تأیید؛ مسیر GET export در گروه route صحیح ثبت شده است."
   },
@@ -7681,13 +7681,13 @@
   },
   "latest_main_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
   "source_commit_audited": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-  "latest_main_commit_verified_on": "2026-12-17",
+  "latest_main_commit_verified_on": "2026-12-18",
   "current_development": {
     "updated_at": "2026-12-18",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 now covers identified catalog identity write paths: admin CRUD, artist/company self-service identity edits, correction-suggestion approvals, title/news moderation, artist import, Wikidata claims and controlled merges. Public catalog API routes are GET-only. Latest CI run 50194999306 failed before runner assignment (runner_id=0, no steps); PHPUnit has not executed.",
+    "status": "PR #277 duplicate-write serialization is under review. Its failed jobs were re-queued successfully; Vite, SQLite and MySQL jobs are queued and have not started. Do not treat tests as executed.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8824,8 +8824,128 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 17,
-  "open_pull_requests_checked_at": "2026-12-18",
+  "open_pull_requests": [
+    {
+      "number": 277,
+      "title": "Serialize duplicate-sensitive catalog writes across databases",
+      "branch": "feature/catalog-duplicate-transaction-locks",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+      "status": "open"
+    },
+    {
+      "number": 274,
+      "title": "Normalize company registration identifiers in duplicate detection",
+      "branch": "feature/normalize-company-registration-identifiers",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+      "status": "open"
+    },
+    {
+      "number": 273,
+      "title": "Add opt-in release notifications for watchlists",
+      "branch": "feature/watchlist-release-notifications",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/273",
+      "status": "open"
+    },
+    {
+      "number": 272,
+      "title": "Add safe offline support to the AMDB PWA",
+      "branch": "feature/pwa-offline-support",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+      "status": "open"
+    },
+    {
+      "number": 271,
+      "title": "Add Afghan film screening calendar",
+      "branch": "feature/screening-events-calendar",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/271",
+      "status": "open"
+    },
+    {
+      "number": 270,
+      "title": "Persist Wikidata identifiers on canonical AMDB records",
+      "branch": "feature/wikidata-external-identifiers",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
+      "status": "open"
+    },
+    {
+      "number": 269,
+      "title": "Refresh AMDB admin dashboard with dark neomorphic design",
+      "branch": "feature/admin-dashboard-refresh",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/269",
+      "status": "open"
+    },
+    {
+      "number": 267,
+      "title": "Bump spatie/laravel-medialibrary from 11.23.15 to 11.23.17",
+      "branch": "dependabot/composer/spatie/laravel-medialibrary-11.23.17",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/267",
+      "status": "open"
+    },
+    {
+      "number": 266,
+      "title": "Bump phpunit/phpunit from 13.4.8 to 13.5.2",
+      "branch": "dependabot/composer/phpunit/phpunit-13.5.2",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/266",
+      "status": "open"
+    },
+    {
+      "number": 265,
+      "title": "Bump vite from 8.4.0 to 8.4.2",
+      "branch": "dependabot/npm_and_yarn/vite-8.4.2",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/265",
+      "status": "open"
+    },
+    {
+      "number": 264,
+      "title": "Bump laravel/framework from 13.45.0 to 13.46.0",
+      "branch": "dependabot/composer/laravel/framework-13.46.0",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/264",
+      "status": "open"
+    },
+    {
+      "number": 263,
+      "title": "Bump chart.js from 4.6.2 to 4.6.3",
+      "branch": "dependabot/npm_and_yarn/chart.js-4.6.3",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/263",
+      "status": "open"
+    },
+    {
+      "number": 262,
+      "title": "Bump livewire/livewire from 4.4.10 to 4.4.12",
+      "branch": "dependabot/composer/livewire/livewire-4.4.12",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/262",
+      "status": "open"
+    },
+    {
+      "number": 260,
+      "title": "Bump spatie/laravel-activitylog from 5.1.6 to 5.1.7",
+      "branch": "dependabot/composer/spatie/laravel-activitylog-5.1.7",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/260",
+      "status": "open"
+    },
+    {
+      "number": 256,
+      "title": "Bump concurrently from 10.0.7 to 10.1.0",
+      "branch": "dependabot/npm_and_yarn/concurrently-10.1.0",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/256",
+      "status": "open"
+    },
+    {
+      "number": 237,
+      "title": "Centralize remaining view translations and guard extracted assets",
+      "branch": "refactor/extract-view-copy-and-dedupe-css",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
+      "status": "open"
+    },
+    {
+      "number": 236,
+      "title": "Add watchlist ordering and membership regression coverage",
+      "branch": "test/watchlist-reorder-ownership",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
+      "status": "open"
+    }
+  ],
+  "open_pull_requests_checked_at": "2026-12-18T04:12:00Z",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -9917,7 +10037,7 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_runner_unavailable_validation_pending",
+    "status": "open_ci_retry_queued_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "9e8f79903ddd25a0d334da141c1c1688240521f4",
     "ci_run": 50195597800,
@@ -9933,7 +10053,7 @@
       "Add lock-service and merge regression tests; update cross-database documentation",
       "Decouple PHP SQLite/MySQL jobs from Vite build dependency"
     ],
-    "ci": "Run 50195597800 failed before runner assignment: all three jobs have runner_id=0 and steps=[]; neither Vite nor PHPUnit started. GitHub job logs return BlobNotFound.",
+    "ci": "A retry of failed jobs was accepted at 2026-12-18 04:12 UTC. Vite, SQLite and MySQL jobs are queued; no steps have started and tests are not yet executed.",
     "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for Wikidata duplicate confirmation, true parallel-connection concurrency tests and production migration verification remain pending. Public catalog API routes are GET-only; the API POST route is a payment webhook. User title/news submissions create pending request records and are rechecked at approval.",
     "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
@@ -9942,11 +10062,18 @@
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
       "conclusion": "failure_before_runner_assignment",
-      "logs": "BlobNotFound"
+      "logs": "BlobNotFound",
+      "retry_requested_at": "2026-12-18T04:12:06Z",
+      "retry_status": "queued",
+      "jobs": [
+        "Vite production build (Node 22)",
+        "Laravel tests (PHP 8.5 / SQLite)",
+        "Laravel tests (PHP 8.5 / MySQL 8.4)"
+      ]
     }
   },
   "issue_169_followup_pr277": {
-    "status": "open_ci_runner_unavailable_validation_pending",
+    "status": "open_ci_retry_queued_validation_pending",
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
@@ -9960,11 +10087,20 @@
     ],
     "tests_executed": false,
     "ci_run": 50195597800,
-    "ci": "Run 50195597800: all jobs failed before runner assignment (runner_id=0, steps=[]); Vite and PHPUnit did not start; logs unavailable.",
+    "ci": "A retry of failed jobs was accepted at 2026-12-18 04:12 UTC. Vite, SQLite and MySQL jobs are queued; no steps have started and tests are not yet executed.",
     "limitations": [
       "قفل درشت‌دانه بر اساس نوع موجودیت است و ممکن است نوشتن‌های مستقل را پشت سر هم اجرا کند.",
       "تست هم‌زمانی واقعی با چند اتصال و اجرای migration روی MySQL/SQLite هنوز لازم است.",
       "تست end-to-end مسیر تأیید duplicate در Wikidata هنوز اضافه نشده است."
-    ]
+    ],
+    "runner_diagnosis": {
+      "retry_requested_at": "2026-12-18T04:12:06Z",
+      "retry_status": "queued",
+      "jobs": [
+        "Vite production build (Node 22)",
+        "Laravel tests (PHP 8.5 / SQLite)",
+        "Laravel tests (PHP 8.5 / MySQL 8.4)"
+      ]
+    }
   }
 }
