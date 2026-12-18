@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #278 wires the existing company activity notification dispatcher into admin title create/update after the transaction; tests intentionally not run. PR #277 remains open with GitHub Actions runner assignment failure (runner_id=0, steps=[]), so no PHPUnit/build result is available.",
+    "status": "Three code changes are in progress without test execution: PR #278 connects company-follow notifications to admin title create/update; PR #270 adds canonical Wikidata identifiers, admin visibility and licensing-gated provider status; PR #279 preserves Dari (fa-AF) language provenance on staged Wikidata claims. PR #277 remains blocked before runner assignment (runner_id=0, steps=[]).",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7948,6 +7948,13 @@
     ],
     "open_pull_requests": [
       {
+        "number": 279,
+        "title": "Preserve Dari language on staged Wikidata claims",
+        "branch": "fix/wikidata-dari-claim-language",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/279",
+        "status": "open"
+      },
+      {
         "number": 278,
         "title": "Dispatch company follower notifications after title saves",
         "branch": "feature/dispatch-company-follow-notifications",
@@ -8110,7 +8117,10 @@
       "Wikidata apply-claim flow now surfaces duplicate candidates to the administrator and requires explicit acknowledgement plus a reason before applying the accepted field; candidate IDs are compared against the preview so new candidates reset the acknowledgement.",
       "Further audit added shared-lock coverage for artist self-service primary-name changes, company self-service website changes, title edit suggestion approvals, artist/company correction suggestion approvals, and controlled catalog merges.",
       "Final write-path audit: API v1 catalog endpoints are GET-only; the only API POST route is a payment webhook. Pending user title/news submissions do not create catalog entities; their approval step is protected by the shared lock.",
-      "PR #278 opened as draft: the existing company-follow notification dispatcher was not invoked by the admin title create/update workflows. The controller now calls titlePublished after each successful save transaction; the dispatcher checks publication state and uses per-user event keys to prevent duplicate deliveries. No tests were run."
+      "PR #278 opened as draft: the existing company-follow notification dispatcher was not invoked by the admin title create/update workflows. The controller now calls titlePublished after each successful save transaction; the dispatcher checks publication state and uses per-user event keys to prevent duplicate deliveries. No tests were run.",
+      "PR #278 opened as draft: the existing company activity notification dispatcher was not invoked by admin title create/update. Both successful save paths now call titlePublished after their DB transaction; unpublished titles are ignored and per-user event keys prevent duplicate deliveries. No tests run.",
+      "PR #270 expanded and converted to draft: canonical external identifier registry for titles, artists and companies; unique provider/external ID; QID collision protection; identifier verification after selective approved import; admin visibility on title/artist/company records; multilingual provider licensing/status panel. TMDB, IMDb, OMDb, TVmaze and TVDB remain blocked pending commercial rights review; official Afghan sources remain manual and reviewed. No tests run.",
+      "PR #279 opened as draft: map Wikidata language tag fa to AMDB locale fa-AF when staging field claims, preserving Dari provenance instead of dropping the language value. No tests run."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8130,9 +8140,13 @@
       "Research dashboard and Wikidata admin workflow still require browser/mobile QA against the local or staging environment.",
       "Province/country research uses the reviewed production_province and country fields; no province is inferred from IP, festival city or company city.",
       "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason.",
-      "PR #278 changes one controller only; no migration, database, test execution or browser QA was performed. Company notifications remain limited to public published-title associations; private rights, contracts and financial data are excluded."
+      "PR #278 changes one controller only; no migration, database, test execution or browser QA was performed. Company notifications remain limited to public published-title associations; private rights, contracts and financial data are excluded.",
+      "PR #270 external source provider cards do not enable third-party APIs. TMDB/IMDb/OMDb/TVmaze/TVDB remain blocked until provider-specific commercial reuse rights, attribution, credentials and data/image terms are verified; IMDb scraping is not implemented and OMDb remains disabled.",
+      "PR #270 external identifiers are visible only in admin views; external links render only when their canonical URL uses HTTPS."
     ],
     "next_steps": [
+      "Continue issue #171 by completing legal/source policy and the field-level import experience without enabling unlicensed providers; review the Wikidata identifier PR before any merge.",
+      "Inspect remaining publication and association paths for company follower notification coverage after PR #278; tests and browser QA remain deferred.",
       "Review PR #278 notification dispatch wiring and check other publication/write paths before merging; tests and browser QA remain deferred by user instruction.",
       "رفع علت مشترک شکست Vite production build در CI؛ تا آن زمان نتایج PHPUnit در PRهای جدید در دسترس نیست.",
       "بازبینی و همگام‌سازی PRهای #269 و #270 و اجرای دوباره CI.",
@@ -8828,6 +8842,13 @@
     ]
   },
   "open_pull_requests": [
+    {
+      "number": 279,
+      "title": "Preserve Dari language on staged Wikidata claims",
+      "branch": "fix/wikidata-dari-claim-language",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/279",
+      "status": "open"
+    },
     {
       "number": 278,
       "title": "Dispatch company follower notifications after title saves",
@@ -10128,6 +10149,35 @@
       "Wire company activity notifications into admin title create/update after successful transaction",
       "Reuse published-title guard and idempotent per-user event keys",
       "Do not expose private company rights, contracts or financial data"
+    ],
+    "tests_executed": false,
+    "browser_qa": "pending"
+  },
+  "feature_pr_270": {
+    "status": "open_draft_tests_not_run",
+    "pull_request": 270,
+    "branch": "feature/wikidata-external-identifiers",
+    "head_commit": "5310e117dfec5ae088aaf756b26bafbabcb82125",
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
+    "scope": [
+      "Unique provider/external ID registry linked to titles, artists and companies",
+      "Persist Wikidata QID on staging and verify after approved selective import",
+      "Admin visibility of external IDs and verification state",
+      "Provider availability panel with explicit commercial licensing gates",
+      "TMDB, IMDb, OMDb, TVmaze and TVDB remain blocked pending rights review"
+    ],
+    "tests_executed": false,
+    "browser_qa": "pending"
+  },
+  "feature_pr_279": {
+    "status": "open_draft_tests_not_run",
+    "pull_request": 279,
+    "branch": "fix/wikidata-dari-claim-language",
+    "head_commit": "30b5f80669abe5f8eeab7a39f22161806c684ba6",
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/279",
+    "scope": [
+      "Map Wikidata fa language to AMDB fa-AF when staging source claims",
+      "Preserve Dari field-level provenance"
     ],
     "tests_executed": false,
     "browser_qa": "pending"
