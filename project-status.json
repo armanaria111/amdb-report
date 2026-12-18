@@ -9760,7 +9760,7 @@
       "date": "2026-12-18",
       "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
       "status": "catalog_duplicate_write_serialization_pr_open_runner_blocked",
-      "note": "کارهای هم‌پوشان تشخیص تکراری #275 و #276 در PR یکپارچه #277 تجمیع شدند. قفل تراکنشی مشترک بر اساس نوع موجودیت برای مسیرهای CRUD ادمین، تأیید درخواست‌های فیلم و خبر، import هنرمندان و اعمال انتخابی claimهای Wikidata افزوده شد. در صورت تغییر فهرست کاندیداها بین پیش‌بررسی و تراکنش، تأیید/ذخیره متوقف و تأیید تازه درخواست می‌شود. CI آخرین commit در مرحله تخصیص runner شکست خورد: هر سه job دارای runner_id=0 و بدون step هستند؛ بنابراین PHPUnit اجرا نشده است.",
+      "note": "کارهای هم‌پوشان تشخیص تکراری #275 و #276 در PR یکپارچه #277 تجمیع شدند. قفل تراکنشی مشترک برای CRUD ادمین، تأیید درخواست‌های فیلم و خبر، import هنرمندان و اعمال انتخابی claimهای Wikidata افزوده شد. دو خطای مقایسه کاندیدا در مسیر هنرمند/شرکت نیز اصلاح شدند. آخرین CI با شناسه 50194030118 پیش از تخصیص runner شکست خورد: هر سه job دارای runner_id=0 و بدون step هستند؛ بنابراین نه Vite و نه PHPUnit اجرا نشده‌اند.",
       "pull_requests": [
         {
           "number": 277,
@@ -9768,11 +9768,11 @@
           "branch": "feature/catalog-duplicate-transaction-locks",
           "title": "Serialize duplicate-sensitive catalog writes across databases",
           "status": "open_ci_failed_before_runner_assignment",
-          "head_commit": "71de45df9877b9d38a9376a2f8b2decdc5507f7b",
+          "head_commit": "c0ad855b4e794a677b1a2e7c60cdab5a26dc8cf2",
           "tests_added": true,
           "tests_executed": false,
-          "ci_run": 50193810841,
-          "ci": "All jobs failed before runner assignment; runner_id=0 and steps=[]; logs unavailable"
+          "ci_run": 50194030118,
+          "ci": "All jobs failed before runner assignment; runner_id=0 and steps=[]; neither Vite nor PHPUnit started."
         }
       ]
     }
@@ -9915,8 +9915,8 @@
     "title": "Serialize duplicate-sensitive catalog writes across databases",
     "status": "open_ci_runner_unavailable_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "85188dc44b4b5aad7a1aa80ab958f2aa19e22183",
-    "ci_run": 50193977325,
+    "head_commit": "c0ad855b4e794a677b1a2e7c60cdab5a26dc8cf2",
+    "ci_run": 50194030118,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
@@ -9924,47 +9924,46 @@
       "Repeat duplicate detection while holding locks for admin title, artist, company and news create/update",
       "Serialize title/news submission approvals and surface newly discovered candidates for fresh moderator acknowledgement",
       "Move artist import duplicate matching into the locked write transaction",
-      "Lock and duplicate-scan selective approved Wikidata claims applied to existing title, artist and company records",
+      "Protect selective approved Wikidata claims for title, artist and company with pre-write duplicate detection, acknowledgement and audited reason",
       "Include published_at in admin news duplicate checks",
       "Add lock service feature tests and document cross-database behavior and limitations",
-      "Decouple PHP SQLite/MySQL jobs from Vite build failure with an isolated fallback manifest",
-      "Add moderator-facing duplicate candidate review, fresh acknowledgement and audited reason before applying accepted Wikidata claims"
+      "Decouple PHP SQLite/MySQL jobs from Vite build dependency"
     ],
-    "ci": "Run 50193977325 failed before any job step: Vite, SQLite and MySQL jobs report runner_id=0 and steps=[]; GitHub runner was not assigned. PHPUnit did not execute.",
-    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. True parallel-connection concurrency tests and production migration verification remain pending. Only integrated write paths participate; API catalog routes are read-only and title-credit imports do not create catalog entities.",
-    "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
+    "ci": "Run 50194030118 failed before runner assignment: all three jobs have runner_id=0 and steps=[]; neither Vite nor PHPUnit started. GitHub job logs return BlobNotFound.",
+    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for the Wikidata duplicate-confirmation flow, true parallel-connection concurrency tests and production migration verification remain pending. API catalog routes are read-only and title-credit imports do not create catalog entities.",
+    "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest for backend-only validation.",
     "runner_diagnosis": {
-      "run_id": 50193977325,
+      "run_id": 50194030118,
       "run_attempt": 1,
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
-      "conclusion": "failure_before_runner_assignment"
+      "conclusion": "failure_before_runner_assignment",
+      "logs": "BlobNotFound"
     }
   },
   "issue_169_followup_pr277": {
-    "status": "open_ci_blocked_validation_pending",
+    "status": "open_ci_runner_unavailable_validation_pending",
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "latest_commit": "85188dc44b4b5aad7a1aa80ab958f2aa19e22183",
+    "latest_commit": "c0ad855b4e794a677b1a2e7c60cdab5a26dc8cf2",
     "changes": [
-      "جدول قفل مستقل برای هر نوع موجودیت و سرویس اجباریِ داخل تراکنش با UPDATE اتمیک اضافه شد؛ بدون وابستگی به advisory lock اختصاصی MySQL.",
-      "بازبینی تکراری‌ها پس از گرفتن قفل برای ایجاد/ویرایش فیلم، هنرمند، شرکت و خبر در پنل مدیر تکرار می‌شود.",
-      "تأیید درخواست‌های فیلم و خبر و import هنرمند نیز از قفل و بررسی مجدد استفاده می‌کنند.",
-      "اگر کاندیدای تازه پس از پیش‌نمایش مدیر پیدا شود، تأیید متوقف می‌ماند تا مدیر همان کاندیدا را ببیند و دوباره صریحاً تأیید کند.",
-      "تست‌های سرویس قفل و مستندات افزوده شدند.",
-      "Workflow CI was decoupled so SQLite/MySQL jobs no longer skip when Vite fails; a fallback manifest is provided for backend-only validation.",
-      "Wikidata selective claim application now acquires the shared lock before locking the target and runs duplicate detection after the approved field update.",
-      "Admin news duplicate matching now includes published_at in both preflight and locked transactional recheck.",
-      "Wikidata accepted-claim application now shows possible duplicate candidates, requires a fresh acknowledgement and a 10–500 character reason, resets acknowledgement when new candidates appear, and audits the override."
+      "جدول قفل مستقل برای هر نوع موجودیت و سرویس اجباری داخل تراکنش با UPDATE اتمیک اضافه شد؛ بدون advisory lock اختصاصی دیتابیس.",
+      "بررسی مجدد تکراری‌ها پس از گرفتن قفل برای CRUD مدیر در فیلم، هنرمند، شرکت و خبر.",
+      "قفل و بررسی مجدد برای تأیید درخواست‌های فیلم و خبر و import هنرمندان.",
+      "اگر کاندیدای تازه پس از پیش‌نمایش ظاهر شود، ذخیره/تأیید متوقف می‌شود تا بررسی و تأیید تازه انجام شود.",
+      "اعمال انتخابی claimهای تأییدشده Wikidata برای فیلم، هنرمند و شرکت نیز پیش از نوشتن بررسی تکراری می‌کند و برای override دلیل ثبت می‌کند.",
+      "مقایسه کاندیداهای هنرمند و شرکت از داخل تراکنش و پس از گرفتن قفل انجام می‌شود.",
+      "تست‌های سرویس قفل و مستندات افزوده شدند؛ تست اختصاصی end-to-end برای تأیید تکراری Wikidata هنوز افزوده نشده است.",
+      "Workflow از وابستگی jobهای PHP به build فرانت‌اند جدا شد."
     ],
     "tests_executed": false,
-    "ci_run": 50193977325,
-    "ci": "Latest run failed before any job step; runner_id=0 and steps=[] for all jobs. PHPUnit did not execute.",
+    "ci_run": 50194030118,
+    "ci": "هر سه job پیش از تخصیص runner شکست خوردند؛ runner_id=0 و steps=[]؛ بنابراین PHPUnit و Vite شروع نشدند. دریافت log نیز BlobNotFound برمی‌گرداند.",
     "limitations": [
-      "قفل به‌صورت درشت‌دانه برای هر نوع موجودیت است و ممکن است نوشتن‌های مستقل همان نوع را نیز پشت سر هم اجرا کند.",
-      "اعمال انتخابی claimهای Wikidata روی رکوردهای موجود هنوز در این rollout پوشش داده نشده است.",
-      "تست واقعی هم‌زمانی و اجرای Migration روی SQLite/MySQL هنوز لازم است."
+      "قفل درشت‌دانه بر اساس نوع موجودیت است و ممکن است نوشتن‌های مستقل را پشت سر هم اجرا کند.",
+      "تست هم‌زمانی واقعی با چند اتصال و اجرای migration روی MySQL/SQLite هنوز لازم است.",
+      "تست end-to-end مسیر تأیید duplicate در Wikidata هنوز اضافه نشده است."
     ]
   }
 }
