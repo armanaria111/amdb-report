@@ -5101,7 +5101,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "main remains at commit 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 is open and adds cross-database transaction locks plus in-transaction duplicate rechecks. CI now runs PHP jobs independently from Vite; latest run 50192942230 reports Vite, SQLite and MySQL job failures, but GitHub job logs are unavailable and the PHPUnit execution point is unconfirmed. Total open PRs: 17.",
+    "note": "main remains at commit 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 adds transaction-scoped catalog duplicate locks and rechecks, including Wikidata selective claim application and publication-date context for admin news. CI jobs now run independently; previous run reported failures but logs were unavailable, and a new run for the latest commit is queued. Total open PRs: 17.",
     "panels": [
       {
         "id": "admin",
@@ -5738,7 +5738,7 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 5,
+    "open_pull_requests": 4,
     "open_pull_requests_checked_at": "2026-12-06",
     "latest_merged_pr": 268,
     "latest_merged_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
@@ -5760,15 +5760,6 @@
         "branch": "refactor/extract-view-copy-and-dedupe-css",
         "scope": "Move remaining view labels into en/fa-AF/ps language files and guard centralized CSS.",
         "ci_status": "failed_vite_prerequisite_backend_tests_skipped"
-      },
-      {
-        "number": 238,
-        "title": "Pass publication dates into admin news duplicate checks",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/238",
-        "state": "open",
-        "branch": "fix/admin-news-duplicate-date-context",
-        "scope": "Pass published_at into admin news create/update duplicate matching so date-window safeguards apply.",
-        "ci_status": "not_verified"
       },
       {
         "number": 274,
@@ -7696,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 adds transaction-scoped catalog duplicate locks and in-transaction rechecks. CI was changed so PHP jobs run independently of Vite; the latest run reports failures in Vite, SQLite and MySQL jobs, but job logs are unavailable, so the exact failing step and PHPUnit completion are unconfirmed. main remains at 97876edc.",
+    "status": "PR #277 adds per-entity transaction locks and in-transaction duplicate rechecks across admin CRUD, title/news moderation, artist import and selective Wikidata claim application. Admin news checks now include publication dates. Latest CI run for the current head is queued; the previous run reported Vite/SQLite/MySQL failures but logs were unavailable.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8113,7 +8104,8 @@
       "PR #231 merged as d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6: official Wikidata API search/QID lookup, cached multilingual metadata, duplicate advisory, provenance staging and explicitly approved allowlisted field application; no automatic merge/overwrite; OMDb remains disabled.",
       "Duplicate research PR #232 was closed and consolidated into existing PR #229; it was not merged.",
       "PR #277 opened: per-entity database lock rows serialize duplicate-sensitive writes on MySQL and SQLite; in-transaction rechecks now cover admin title/artist/company/news create-update, title/news moderation approvals, and artist imports. PRs #239, #235, #275 and #276 were closed as superseded by the consolidated/current implementations (#277 and #274). CI run 50192389174 failed at Vite; PHP test jobs were skipped and the Vite log artifact was unavailable.",
-      "CI workflow in PR #277 now runs PHP/SQLite and PHP/MySQL independently from the Vite build, using a fallback manifest when the frontend artifact is unavailable. Latest run 50192942230 failed in all three jobs; log downloads returned BlobNotFound, so failure details remain unverified."
+      "CI workflow in PR #277 now runs PHP/SQLite and PHP/MySQL independently from the Vite build, using a fallback manifest when the frontend artifact is unavailable. Latest run 50192942230 failed in all three jobs; log downloads returned BlobNotFound, so failure details remain unverified.",
+      "PR #277 now also covers selective Wikidata claim application to existing title/artist/company records under the shared entity lock, and ports the publication-date context fix from PR #238 into admin news preflight and locked rechecks. PR #238 was closed as superseded."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -9139,7 +9131,7 @@
     "validation": "composer validate --strict is required in both SQLite and MySQL jobs; composer audit --locked remains enabled."
   },
   "catalog_duplicate_detection_followup": {
-    "status": "partial_implementation_open_pr277_ci_failures_unclassified_acceptance_open",
+    "status": "partial_implementation_open_pr277_latest_ci_queued_acceptance_open",
     "issue": 169,
     "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/169",
     "pull_request": 200,
@@ -9160,11 +9152,11 @@
       "Artist import duplicate recheck moved into locked write transaction"
     ],
     "remaining_acceptance": [
-      "Integrate lock/recheck with Wikidata selective application to existing records where identity fields change.",
       "Verify every catalog write entry point and any future API write path uses the shared lock.",
       "Run concurrency/race-condition tests on MySQL and SQLite and validate the migration.",
       "Complete browser QA for moderator review, duplicate acknowledgement and all catalog forms.",
-      "Identify the exact failing step in the new independent PHP CI jobs; GitHub log downloads currently return BlobNotFound."
+      "Identify the exact failing step in the new independent PHP CI jobs; GitHub log downloads currently return BlobNotFound.",
+      "Confirm all other non-API catalog write entry points use the shared lock; current documented API catalog routes are read-only."
     ],
     "latest_followup_pr": 277,
     "latest_followup_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/277"
@@ -9896,10 +9888,10 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_failed_vite_and_php_jobs_logs_unavailable",
+    "status": "open_ci_latest_run_queued_previous_run_failed_logs_unavailable",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "fc779cd8fb8fb1510e23c07ef6b2274ce1cac6e5",
-    "ci_run": 50192942230,
+    "head_commit": "fbc21ce963723d00d33609eeb1f5fb232635e5ed",
+    "ci_run": 50193431141,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
@@ -9907,9 +9899,11 @@
       "Repeat duplicate detection while holding locks for admin title, artist, company and news create/update",
       "Serialize title/news submission approvals and surface newly discovered candidates for fresh moderator acknowledgement",
       "Move artist import duplicate matching into the locked write transaction",
-      "Add lock service tests and document cross-database behavior and limitations"
+      "Add lock service tests and document cross-database behavior and limitations",
+      "Lock and duplicate scan after selectively applying approved Wikidata claims to existing title, artist and company records",
+      "Include published_at in admin news duplicate checks"
     ],
-    "ci": "Vite production build failed; after decoupling backend jobs, PHP SQLite and MySQL jobs also ended in failure. Job logs are unavailable (BlobNotFound), so the failing step and whether PHPUnit completed are unconfirmed.",
+    "ci": "Latest run 50193431141 is queued. Previous run 50192942230 reported failures in Vite, SQLite and MySQL jobs; logs were unavailable, so exact failing steps and PHPUnit completion are unconfirmed.",
     "limitation": "Coarse lock serializes unrelated writes of the same entity type. Wikidata selective application to existing records is not included. Concurrency tests and migration runtime validation remain pending.",
     "workflow_change": "Removed the frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently."
   },
@@ -9918,18 +9912,20 @@
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "latest_commit": "fc779cd8fb8fb1510e23c07ef6b2274ce1cac6e5",
+    "latest_commit": "fbc21ce963723d00d33609eeb1f5fb232635e5ed",
     "changes": [
       "جدول قفل مستقل برای هر نوع موجودیت و سرویس اجباریِ داخل تراکنش با UPDATE اتمیک اضافه شد؛ بدون وابستگی به advisory lock اختصاصی MySQL.",
       "بازبینی تکراری‌ها پس از گرفتن قفل برای ایجاد/ویرایش فیلم، هنرمند، شرکت و خبر در پنل مدیر تکرار می‌شود.",
       "تأیید درخواست‌های فیلم و خبر و import هنرمند نیز از قفل و بررسی مجدد استفاده می‌کنند.",
       "اگر کاندیدای تازه پس از پیش‌نمایش مدیر پیدا شود، تأیید متوقف می‌ماند تا مدیر همان کاندیدا را ببیند و دوباره صریحاً تأیید کند.",
       "تست‌های سرویس قفل و مستندات افزوده شدند.",
-      "Workflow CI was decoupled so SQLite/MySQL jobs no longer skip when Vite fails; a fallback manifest is provided for backend-only validation."
+      "Workflow CI was decoupled so SQLite/MySQL jobs no longer skip when Vite fails; a fallback manifest is provided for backend-only validation.",
+      "Wikidata selective claim application now acquires the shared lock before locking the target and runs duplicate detection after the approved field update.",
+      "Admin news duplicate matching now includes published_at in both preflight and locked transactional recheck."
     ],
     "tests_executed": false,
-    "ci_run": 50192942230,
-    "ci": "Vite failed; SQLite and MySQL PHP jobs also failed after running independently. GitHub job logs are unavailable, so PHPUnit execution/result is unconfirmed.",
+    "ci_run": 50193431141,
+    "ci": "Latest run queued; previous run reported Vite/SQLite/MySQL failures but logs were unavailable.",
     "limitations": [
       "قفل به‌صورت درشت‌دانه برای هر نوع موجودیت است و ممکن است نوشتن‌های مستقل همان نوع را نیز پشت سر هم اجرا کند.",
       "اعمال انتخابی claimهای Wikidata روی رکوردهای موجود هنوز در این rollout پوشش داده نشده است.",
