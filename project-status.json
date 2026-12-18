@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 duplicate-write serialization is under review. CI run 50195597800 attempt 2 again failed before runner assignment: all three jobs have runner_id=0 and steps=[]; Vite and PHPUnit did not start. No test result is available.",
+    "status": "PR #278 wires the existing company activity notification dispatcher into admin title create/update after the transaction; tests intentionally not run. PR #277 remains open with GitHub Actions runner assignment failure (runner_id=0, steps=[]), so no PHPUnit/build result is available.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -7948,6 +7948,27 @@
     ],
     "open_pull_requests": [
       {
+        "number": 278,
+        "title": "Dispatch company follower notifications after title saves",
+        "branch": "feature/dispatch-company-follow-notifications",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+        "status": "open"
+      },
+      {
+        "number": 277,
+        "title": "Serialize duplicate-sensitive catalog writes across databases",
+        "branch": "feature/catalog-duplicate-transaction-locks",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+        "status": "open"
+      },
+      {
+        "number": 274,
+        "title": "Normalize company registration identifiers in duplicate detection",
+        "branch": "feature/normalize-company-registration-identifiers",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+        "status": "open"
+      },
+      {
         "number": 273,
         "title": "Add opt-in release notifications for watchlists",
         "branch": "feature/watchlist-release-notifications",
@@ -8039,20 +8060,6 @@
         "status": "open"
       },
       {
-        "number": 239,
-        "title": "Recheck catalog duplicates before approving community submissions",
-        "branch": "fix/moderation-approval-duplicate-recheck",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
-        "status": "open"
-      },
-      {
-        "number": 238,
-        "title": "Pass publication dates into admin news duplicate checks",
-        "branch": "fix/admin-news-duplicate-date-context",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/238",
-        "status": "open"
-      },
-      {
         "number": 237,
         "title": "Centralize remaining view translations and guard extracted assets",
         "branch": "refactor/extract-view-copy-and-dedupe-css",
@@ -8064,13 +8071,6 @@
         "title": "Add watchlist ordering and membership regression coverage",
         "branch": "test/watchlist-reorder-ownership",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
-        "status": "open"
-      },
-      {
-        "number": 235,
-        "title": "Normalize company registration identifiers in duplicate detection",
-        "branch": "fix/company-duplicate-identifier-normalization",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
         "status": "open"
       }
     ],
@@ -8109,7 +8109,8 @@
       "CI diagnosis: workflow run 50193431141 and retry attempt 2 failed before any step started; GitHub Actions reports runner_id=0 and steps=[] for Vite, SQLite and MySQL jobs. This is a runner-assignment failure, not a PHP test result. PHPUnit has not executed.",
       "Wikidata apply-claim flow now surfaces duplicate candidates to the administrator and requires explicit acknowledgement plus a reason before applying the accepted field; candidate IDs are compared against the preview so new candidates reset the acknowledgement.",
       "Further audit added shared-lock coverage for artist self-service primary-name changes, company self-service website changes, title edit suggestion approvals, artist/company correction suggestion approvals, and controlled catalog merges.",
-      "Final write-path audit: API v1 catalog endpoints are GET-only; the only API POST route is a payment webhook. Pending user title/news submissions do not create catalog entities; their approval step is protected by the shared lock."
+      "Final write-path audit: API v1 catalog endpoints are GET-only; the only API POST route is a payment webhook. Pending user title/news submissions do not create catalog entities; their approval step is protected by the shared lock.",
+      "PR #278 opened as draft: the existing company-follow notification dispatcher was not invoked by the admin title create/update workflows. The controller now calls titlePublished after each successful save transaction; the dispatcher checks publication state and uses per-user event keys to prevent duplicate deliveries. No tests were run."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8128,9 +8129,11 @@
       "PR #188 پس از موفقیت کامل CI در main ادغام شد؛ اتصال‌های Google در محیط عملیاتی هنوز به credential واقعی و تست مجاز هر حساب نیاز دارند.",
       "Research dashboard and Wikidata admin workflow still require browser/mobile QA against the local or staging environment.",
       "Province/country research uses the reviewed production_province and country fields; no province is inferred from IP, festival city or company city.",
-      "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason."
+      "External metadata imports remain review-gated; unsupported fields are retained as evidence only, and overwrites require explicit confirmation and a reason.",
+      "PR #278 changes one controller only; no migration, database, test execution or browser QA was performed. Company notifications remain limited to public published-title associations; private rights, contracts and financial data are excluded."
     ],
     "next_steps": [
+      "Review PR #278 notification dispatch wiring and check other publication/write paths before merging; tests and browser QA remain deferred by user instruction.",
       "رفع علت مشترک شکست Vite production build در CI؛ تا آن زمان نتایج PHPUnit در PRهای جدید در دسترس نیست.",
       "بازبینی و همگام‌سازی PRهای #269 و #270 و اجرای دوباره CI.",
       "بازبینی PRهای #271 تا #273 پس از رفع CI و اجرای تست‌های SQLite/MySQL.",
@@ -8826,6 +8829,13 @@
   },
   "open_pull_requests": [
     {
+      "number": 278,
+      "title": "Dispatch company follower notifications after title saves",
+      "branch": "feature/dispatch-company-follow-notifications",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+      "status": "open"
+    },
+    {
       "number": 277,
       "title": "Serialize duplicate-sensitive catalog writes across databases",
       "branch": "feature/catalog-duplicate-transaction-locks",
@@ -8945,7 +8955,7 @@
       "status": "open"
     }
   ],
-  "open_pull_requests_checked_at": "2026-12-18T04:12:19Z",
+  "open_pull_requests_checked_at": "2026-12-18",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -10107,5 +10117,19 @@
       "all_jobs_steps": 0,
       "completed_at": "2026-12-18T04:12:19Z"
     }
+  },
+  "feature_pr_278": {
+    "status": "open_draft_tests_not_run",
+    "pull_request": 278,
+    "branch": "feature/dispatch-company-follow-notifications",
+    "head_commit": "62ebdfb8655bdfa55ebed84ae85bce283d495632",
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+    "scope": [
+      "Wire company activity notifications into admin title create/update after successful transaction",
+      "Reuse published-title guard and idempotent per-user event keys",
+      "Do not expose private company rights, contracts or financial data"
+    ],
+    "tests_executed": false,
+    "browser_qa": "pending"
   }
 }
