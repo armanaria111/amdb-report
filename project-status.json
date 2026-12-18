@@ -1963,6 +1963,11 @@
       "date": "2026-11-22",
       "title": "بررسی داده اثر و خطای نحوی محلی ترجمه‌ها",
       "detail": "بررسی Tinker اثر am0000001: فقط یک ترجمه در language_code=en وجود دارد، اما title آن «سرخ سالی» است؛ original_title و synopsis خالی‌اند. یک title_credit با artist_id=1 و profession_id=7 ثبت است و companyCredits خالی است. این نتیجه نقص داده نمونه را نشان می‌دهد، نه شکست endpoint یا PHPUnit. بررسی محلی php -l در 2026-11-22: lang/fa-AF/artists.php بدون خطای نحوی؛ lang/en/artists.php و lang/ps/artists.php هر دو در خط 89 خطای Cannot use empty array elements in arrays دارند. بنابراین اصلاح GitHub هنوز در نسخه محلی این دو فایل تأیید/همگام نشده است؛ optimize:clear نیز به‌علت واردکردن بک‌اسلش انتهایی اجرا نشد."
+    },
+    {
+      "date": "2026-12-18",
+      "title": "PR #277 — قفل تراکنشی مشترک برای جلوگیری از تکرار هم‌زمان کاتالوگ",
+      "detail": "جدول catalog_duplicate_locks و سرویس قفل اتمیک و وابسته به تراکنش برای MySQL/SQLite افزوده شد. قفل و بازبینی مجدد در مسیرهای CRUD مدیر برای title/artist/company/news، تأیید title/news و import هنرمند به‌کار رفت. کاندیداهای تازه در moderation باعث توقف و درخواست تأیید مجدد می‌شوند. تست سرویس و مستندات اضافه شدند؛ CI در Vite شکست خورد و تست‌های PHP اجرا نشدند. PRهای هم‌پوشان #235، #239، #275 و #276 بسته و با #274/#277 جایگزین شدند."
     }
   ],
   "source_code_audit": {
@@ -4607,7 +4612,7 @@
     "notes": "گزارش ممیزی در docs/dependency-usage-audit.md مخزن اصلی قرار دارد. هیچ داده تجاری تغییر نکرده است."
   },
   "current_status": {
-    "snapshot_date": "2026-12-17",
+    "snapshot_date": "2026-12-18",
     "product_name": "Afghanistan Movie Database",
     "product_name_fa": "بانک اطلاعاتی فیلم افغانستان",
     "abbreviation": "AMDB",
@@ -5096,7 +5101,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "همه PRهای #224، #225، #226، #227، #228، #230 و #233 ادغام شده‌اند؛ PR باز وجود ندارد. CI نهایی روی main سبز است: SQLite، MySQL 8.4، Vite، composer validate --strict، composer audit --locked و npm audit. QA محلی Laragon، مرورگر/موبایل و اعتبارنامه‌های واقعی Google/Firebase/AI همچنان pending است. در 2026-12-04 سه PR جدید #234 تا #236 در مخزن اصلی باز شدند؛ هیچ‌کدام هنوز ادغام نشده‌اند و اجرای تست‌ها طبق درخواست کاربر به مرحله نهایی موکول است. PR #237 opened for translation extraction and CSS centralization guard; not merged or locally tested. PR #237 CI failed at Vite prerequisite; backend test jobs were skipped.\nقابلیت دسته‌بندی سلسله‌مراتبی خبر و SEO مسیرهای والد/فرزند با PR #268 ادغام شد؛ migration، تست‌ها و QA نهایی هنوز اجرا نشده‌اند.",
+    "note": "شاخه main همچنان روی commit 97876edc6776c8c6e3393176a1b4302c1aa940b0 است. PR #277 برای قفل تراکنشی تشخیص تکراری‌ها ساخته شده؛ CI آن در Vite شکست خورده و تست‌های PHP اجرا نشده‌اند. PRهای #271 تا #274 نیز هنوز در انتظار بررسی/اعتبارسنجی هستند. مجموع PRهای باز مخزن طبق API گیت‌هاب ۱۷ مورد است. هیچ‌یک از PRهای جدید در main ادغام نشده‌اند.",
     "panels": [
       {
         "id": "admin",
@@ -5739,21 +5744,12 @@
     "latest_merged_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "pending_feature_prs": [
       {
-        "number": 235,
-        "title": "Normalize company registration identifiers in duplicate detection",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/235",
-        "state": "open",
-        "branch": "fix/company-duplicate-identifier-normalization",
-        "scope": "Normalize company registration identifiers including Persian/Arabic digits; match identity-only company submissions; add regression tests and update duplicate-detection documentation.",
-        "ci_status": "not_run_actions_unavailable"
-      },
-      {
         "number": 236,
         "title": "Add watchlist ordering and membership regression coverage",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/236",
         "state": "open",
         "branch": "test/watchlist-reorder-ownership",
-        "scope": "Add tests for watchlist reorder persistence and rejection of titles outside the list.",
+        "scope": "Regression tests for watchlist reorder persistence and membership ownership.",
         "ci_status": "failed_frontend_build_backend_jobs_skipped"
       },
       {
@@ -5762,9 +5758,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
         "state": "open",
         "branch": "refactor/extract-view-copy-and-dedupe-css",
-        "scope": "Localize remaining user-facing view labels in en/fa-AF/ps, add CSS extraction guard, remove two exact duplicate CSS rules.",
-        "ci_status": "failed_vite_prerequisite_backend_tests_skipped",
-        "ci_run": 47369374976
+        "scope": "Move remaining view labels into en/fa-AF/ps language files and guard centralized CSS.",
+        "ci_status": "failed_vite_prerequisite_backend_tests_skipped"
       },
       {
         "number": 238,
@@ -5773,16 +5768,25 @@
         "state": "open",
         "branch": "fix/admin-news-duplicate-date-context",
         "scope": "Pass published_at into admin news create/update duplicate matching so date-window safeguards apply.",
-        "ci_status": "not_run_actions_unavailable"
+        "ci_status": "not_verified"
       },
       {
-        "number": 239,
-        "title": "Recheck catalog duplicates before approving community submissions",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
+        "number": 274,
+        "title": "Normalize company registration identifiers in duplicate detection",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
         "state": "open",
-        "branch": "fix/moderation-approval-duplicate-recheck",
-        "scope": "Recheck title/news duplicates at admin approval time; require explicit acknowledgement and reason when matches exist; audit overrides and add feature tests.",
-        "ci_status": "not_run_actions_unavailable"
+        "branch": "feature/normalize-company-registration-identifiers",
+        "scope": "Normalize registration identifiers across Persian/Arabic digits and separators; support identifier-only company matching.",
+        "ci_status": "failed_vite_build_php_tests_skipped"
+      },
+      {
+        "number": 277,
+        "title": "Serialize duplicate-sensitive catalog writes across databases",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+        "state": "open",
+        "branch": "feature/catalog-duplicate-transaction-locks",
+        "scope": "Per-entity transaction locks; in-transaction duplicate rechecks for admin CRUD, title/news moderation and artist import; fail-closed lock service and tests.",
+        "ci_status": "failed_vite_build_php_tests_skipped"
       }
     ]
   },
@@ -7441,7 +7445,7 @@
     ],
     "next_step": "بررسی چند صفحه نمونه هنرمند، سریال و اثر؛ سپس طراحی adapter واردسازی بر اساس فایل export واقعی و ساختار واقعی متادیتا."
   },
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "architecture_standards": {
     "catalog_domain": {
       "status": "implementation_in_review",
@@ -7688,11 +7692,11 @@
   "source_commit_audited": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
   "latest_main_commit_verified_on": "2026-12-17",
   "current_development": {
-    "updated_at": "2026-12-17",
+    "updated_at": "2026-12-18",
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "سه قابلیت جدید در PRهای #271 تا #273 آماده بازبینی هستند؛ هر سه در CI فعلی به شکست job ساخت Vite رسیده‌اند و تست‌های PHP به همین دلیل اجرا نشده‌اند. شاخه main همچنان روی commit 97876edc است؛ هیچ‌یک از این PRها ادغام نشده‌اند.",
+    "status": "PR #277 قفل تراکنشی مشترک برای نوشتن کاتالوگ را اضافه می‌کند و بازبینی تکراری‌ها را داخل تراکنش و پس از گرفتن قفل تکرار می‌کند. PR باز است؛ CI در Vite شکست خورده و jobهای PHP اجرا نشده‌اند. main همچنان روی commit 97876edc است.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8107,7 +8111,8 @@
       "composer audit --locked اکنون بدون advisory است؛ Symfony http-kernel، mailer و routing روی v8.2.0 هستند. بااین‌حال composer validate هنوز mismatch metadata فایل lock را warning می‌کند و composer validate --strict باقی است.",
       "PR #229 merged as e284876025a872e078c825b49eb0aa94a3d2861f: research dashboard charts use published titles with accepted claims backed by approved sources; company/festival dimensions also require entity-level source evidence; coverage denominator and source-backed subset are reported separately; aggregate CSV and methodology included.",
       "PR #231 merged as d65cf435ffb21ad4334e94a5fa3f5a7879f86ba6: official Wikidata API search/QID lookup, cached multilingual metadata, duplicate advisory, provenance staging and explicitly approved allowlisted field application; no automatic merge/overwrite; OMDb remains disabled.",
-      "Duplicate research PR #232 was closed and consolidated into existing PR #229; it was not merged."
+      "Duplicate research PR #232 was closed and consolidated into existing PR #229; it was not merged.",
+      "PR #277 opened: per-entity database lock rows serialize duplicate-sensitive writes on MySQL and SQLite; in-transaction rechecks now cover admin title/artist/company/news create-update, title/news moderation approvals, and artist imports. PRs #239, #235, #275 and #276 were closed as superseded by the consolidated/current implementations (#277 and #274). CI run 50192389174 failed at Vite; PHP test jobs were skipped and the Vite log artifact was unavailable."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8822,8 +8827,8 @@
       "Full database backup scheduling and restore verification; the Drive export contains published catalog metadata only."
     ]
   },
-  "open_pull_requests": 20,
-  "open_pull_requests_checked_at": "2026-12-17",
+  "open_pull_requests": 17,
+  "open_pull_requests_checked_at": "2026-12-18",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -9133,7 +9138,7 @@
     "validation": "composer validate --strict is required in both SQLite and MySQL jobs; composer audit --locked remains enabled."
   },
   "catalog_duplicate_detection_followup": {
-    "status": "partial_implementation_merged_ci_passed_acceptance_open",
+    "status": "partial_implementation_open_pr277_ci_blocked_acceptance_open",
     "issue": 169,
     "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/169",
     "pull_request": 200,
@@ -9148,15 +9153,19 @@
       "composer validate --strict passed"
     ],
     "implemented_in_followup": [
-      "Catalog merge foreign-key discovery now uses Laravel driver-aware schema introspection rather than MySQL-only information_schema.",
-      "Company merge regression test passes on SQLite and MySQL."
+      "Cross-database transaction lock rows and atomic update lock service",
+      "Locked duplicate rechecks across admin title, artist, company and news create/update paths",
+      "Locked duplicate rechecks during title/news submission approval, with fresh acknowledgement for newly appeared candidates",
+      "Artist import duplicate recheck moved into locked write transaction"
     ],
     "remaining_acceptance": [
-      "Apply duplicate detection consistently to public user submissions, imports and API write paths.",
-      "Expand aliases/transliteration and entity-specific identity matching where appropriate.",
-      "Add concurrency/race-condition coverage and complete moderator review/audit acceptance.",
-      "Perform browser QA before declaring the duplicate-prevention issue complete."
-    ]
+      "Integrate lock/recheck with Wikidata selective application to existing records where identity fields change.",
+      "Verify every catalog write entry point and any future API write path uses the shared lock.",
+      "Run concurrency/race-condition tests on MySQL and SQLite and validate the migration.",
+      "Complete browser QA for moderator review, duplicate acknowledgement and all catalog forms."
+    ],
+    "latest_followup_pr": 277,
+    "latest_followup_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/277"
   },
   "composer_security_advisories": {
     "status": "resolved_and_closed",
@@ -9377,7 +9386,7 @@
     ]
   },
   "issue_169_followup_pr239": {
-    "status": "open_pr_review_and_validation_pending",
+    "status": "closed_superseded_by_pr277",
     "pull_request": 239,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/239",
     "branch": "fix/moderation-approval-duplicate-recheck",
@@ -9399,7 +9408,8 @@
       "بازبینی diff و اجرای تست‌های Feature در مرحله اعتبارسنجی",
       "QA مرورگر برای صف moderation عنوان و خبر",
       "طراحی تضمین تراکنشی/DB-level برای جلوگیری از تأیید هم‌زمان دو رکورد مشابه"
-    ]
+    ],
+    "superseded_by": 277
   },
   "development_updates": [
     {
@@ -9862,7 +9872,7 @@
     "limitation": "This narrows the stale preflight window for sequential imports; it does not serialize simultaneous imports across processes."
   },
   "issue_169_followup_pr276": {
-    "status": "open_ci_blocked_validation_pending",
+    "status": "closed_superseded_by_pr277",
     "pull_request": 276,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
     "branch": "fix/artist-import-duplicate-recheck",
@@ -9876,6 +9886,50 @@
     "ci": "Vite production build failed; PHP SQLite/MySQL jobs skipped; log unavailable",
     "limitations": [
       "این اصلاح پنجره stale check در importهای متوالی را می‌بندد، اما به‌تنهایی قفل مشترک برای دو import هم‌زمان ایجاد نمی‌کند."
+    ],
+    "superseded_by": 277
+  },
+  "feature_pr_277": {
+    "number": 277,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+    "branch": "feature/catalog-duplicate-transaction-locks",
+    "title": "Serialize duplicate-sensitive catalog writes across databases",
+    "status": "open_ci_failed_vite_build_php_tests_skipped",
+    "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+    "head_commit": "5cbeb7d82293da89e0aa54d9a0af9ba6660c05db",
+    "ci_run": 50192389174,
+    "tests_added": true,
+    "tests_executed": false,
+    "scope": [
+      "Create per-entity catalog_duplicate_locks rows and transaction-only atomic-update lock service",
+      "Repeat duplicate detection while holding locks for admin title, artist, company and news create/update",
+      "Serialize title/news submission approvals and surface newly discovered candidates for fresh moderator acknowledgement",
+      "Move artist import duplicate matching into the locked write transaction",
+      "Add lock service tests and document cross-database behavior and limitations"
+    ],
+    "ci": "Vite production build failed; PHP SQLite/MySQL jobs skipped; job log unavailable (BlobNotFound)",
+    "limitation": "Coarse lock serializes unrelated writes of the same entity type. Wikidata selective application to existing records is not included. Concurrency tests and migration runtime validation remain pending."
+  },
+  "issue_169_followup_pr277": {
+    "status": "open_ci_blocked_validation_pending",
+    "pull_request": 277,
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+    "branch": "feature/catalog-duplicate-transaction-locks",
+    "latest_commit": "5cbeb7d82293da89e0aa54d9a0af9ba6660c05db",
+    "changes": [
+      "جدول قفل مستقل برای هر نوع موجودیت و سرویس اجباریِ داخل تراکنش با UPDATE اتمیک اضافه شد؛ بدون وابستگی به advisory lock اختصاصی MySQL.",
+      "بازبینی تکراری‌ها پس از گرفتن قفل برای ایجاد/ویرایش فیلم، هنرمند، شرکت و خبر در پنل مدیر تکرار می‌شود.",
+      "تأیید درخواست‌های فیلم و خبر و import هنرمند نیز از قفل و بررسی مجدد استفاده می‌کنند.",
+      "اگر کاندیدای تازه پس از پیش‌نمایش مدیر پیدا شود، تأیید متوقف می‌ماند تا مدیر همان کاندیدا را ببیند و دوباره صریحاً تأیید کند.",
+      "تست‌های سرویس قفل و مستندات افزوده شدند."
+    ],
+    "tests_executed": false,
+    "ci_run": 50192389174,
+    "ci": "Vite production build failed; SQLite/MySQL PHP jobs skipped; logs unavailable",
+    "limitations": [
+      "قفل به‌صورت درشت‌دانه برای هر نوع موجودیت است و ممکن است نوشتن‌های مستقل همان نوع را نیز پشت سر هم اجرا کند.",
+      "اعمال انتخابی claimهای Wikidata روی رکوردهای موجود هنوز در این rollout پوشش داده نشده است.",
+      "تست واقعی هم‌زمانی و اجرای Migration روی SQLite/MySQL هنوز لازم است."
     ]
   }
 }
