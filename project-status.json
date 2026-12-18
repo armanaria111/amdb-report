@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "Development continued without running tests. External Sources now includes manual link-only IMDb/Wikidata IDs, per-record source search, reviewed IMDb identifier verification and safe rollback, live Wikidata connection checks, per-account API usage metering with an enforced request cap, and CC0-only multi-record staging. Duplicate-lock branch #277 carries integrated changes from #270, #274 and #278. All feature PRs remain draft pending validation.",
+    "status": "Development continued without running tests. External Sources now includes manual link-only IMDb/Wikidata IDs, per-record source search, reviewed IMDb identifier verification and rollback, live Wikidata connection checks, per-account usage metering with an enforced request cap, and CC0-only multi-record staging. Duplicate detection now scans companies by normalized domain/registration identity independently of name, with indexed lookup columns and clearer review evidence. PR #277 carries integrated changes from #270, #274 and #278. All feature PRs remain open and unvalidated.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8129,7 +8129,12 @@
       "PR #270/#277: added Wikidata-only batch staging for up to five existing AMDB records per request using CSV rows `entity_type,entity_id,QID`. Only allowlisted facts are staged as pending claims; each row creates a separate reviewable source. No canonical catalog field is automatically changed, and blocked providers cannot use batch staging.",
       "PR #270/#277: added an uncached live Wikidata connection probe and per-account adapter usage metrics (current minute and current day). A database-backed atomic cap enforces 30 adapter calls per account/minute; metrics are retained for 90 days. The public Wikidata API does not expose remaining upstream quota, so the UI explicitly distinguishes AMDB usage from provider quota.",
       "PR #270/#277: added `catalog_source_usage` migration, usage tracker, 90-day scheduled cleanup, and fail-soft handling when usage tracking is unavailable. Rate-limit responses are not swallowed and are surfaced in the connection and batch workflows.",
-      "PR #270/#277: manual external identifier changes and reviewed IMDb link verification now record before/after status and canonical URL in the activity log. Batch rollback includes link-only IMDb identifiers and preserves verification when another accepted source or prior manual verification still supports the link."
+      "PR #270/#277: manual external identifier changes and reviewed IMDb link verification now record before/after status and canonical URL in the activity log. Batch rollback includes link-only IMDb identifiers and preserves verification when another accepted source or prior manual verification still supports the link.",
+      "PR #277 duplicate engine improvement: full catalog scans now use company normalized website-domain and registration-identifier buckets independently of company names. This closes a false-negative gap where renamed companies sharing a domain or registration number were not considered by the full scan.",
+      "PR #277 database lookup improvement: add backfilled `companies.website_domain` and `companies.registration_identifier` columns with indexes; Company model saves keep them synchronized, while the original website and registration values remain unchanged and normalized fields are hidden from serialized output.",
+      "PR #277 adds lookup indexes for canonical title, original title, artist primary name, company name and artist/company translated names. News and title translation indexes already exist.",
+      "PR #277 duplicate review UI now displays matching company domains, registration identifiers, news source URLs and language fingerprints to make the match evidence understandable.",
+      "PR #277 adds unexecuted regression coverage for full-scan company domain matches, normalized registration matches and Company model normalized-field synchronization."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8162,7 +8167,9 @@
       "IMDb title/person IDs are stored only as public identifiers and canonical HTTPS links; IMDb ratings, images, descriptions or other protected metadata are never copied or scraped.",
       "Batch staging is restricted to the Wikidata CC0 adapter, limited to five mapped records per request, and creates pending claims only. It never directly updates canonical catalog fields.",
       "Per-account Wikidata adapter calls are atomically limited to 30 per minute. Usage counts are tracked locally; upstream remaining quota is not claimed or fabricated.",
-      "Manual identifier verification requires an explicit editor confirmation and is recorded with before/after values in the activity log."
+      "Manual identifier verification requires an explicit editor confirmation and is recorded with before/after values in the activity log.",
+      "Company website and registration source values are preserved; normalized columns are internal lookup keys only and are excluded from serialized model output and activity-log fields.",
+      "Company duplicate scans use normalized identity keys as advisory evidence; differing country metadata can still lower confidence, and no company is automatically merged."
     ],
     "next_steps": [
       "Review the enlarged PR #270 external-source workflow and PR #277 duplicate-lock integration; both remain draft and unvalidated by user instruction.",
@@ -10075,16 +10082,21 @@
     "status": "open_draft_tests_not_run_runner_assignment_issue_unresolved",
     "pull_request": 277,
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "head_commit": "9c0698e10258dbfc5abe4863d091811cae042ab7",
+    "head_commit": "2223631761e1a8143abd44eb178b923683b25df7",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "scope": [
       "Per-entity transaction locks across title/artist/company/news/season/episode writes",
       "Fresh duplicate rechecks across CRUD, moderation, imports, corrections and merges",
-      "Carries PR #270 external source identifiers, manual IMDb/Wikidata links, CC0 batch staging, usage cap and safe rollback",
+      "Full-scan company domain and registration matching independent of company names",
+      "Backfilled indexed company website_domain and registration_identifier fields",
+      "Indexes for canonical and translated title/artist/company lookup names",
+      "More explainable duplicate review evidence",
+      "Carries PR #270 external identifiers, manual IMDb/Wikidata links, CC0 batch staging, usage cap and safe rollback",
       "Carries PR #274 company registration normalization",
       "Carries PR #278 company follower notification dispatch",
       "Preserves PR #273 watchlist relation"
     ],
+    "tests_added": true,
     "tests_executed": false,
     "browser_qa": "pending",
     "ci_run": 50195597800,
