@@ -5101,7 +5101,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "main remains at commit 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 adds transaction-scoped catalog duplicate locks and rechecks, including Wikidata selective claim application and publication-date context for admin news. CI jobs now run independently; previous run reported failures but logs were unavailable, and a new run for the latest commit is queued. Total open PRs: 17.",
+    "note": "main remains at 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 adds cross-database transaction locks and in-transaction duplicate rechecks across admin CRUD, moderation, artist import and Wikidata claim application. CI jobs run independently, but run 50193431141 and retry attempt 2 failed before runner assignment (runner_id=0, no steps); PHPUnit has not run. Total open PRs: 17.",
     "panels": [
       {
         "id": "admin",
@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 adds per-entity transaction locks and in-transaction duplicate rechecks across admin CRUD, title/news moderation, artist import and selective Wikidata claim application. Admin news checks now include publication dates. Latest CI run for the current head is queued; the previous run reported Vite/SQLite/MySQL failures but logs were unavailable.",
+    "status": "PR #277 adds transaction-scoped duplicate locks and rechecks across admin CRUD, title/news moderation, artist import and Wikidata selective application. Backend jobs are decoupled from Vite, but latest CI run 50193431141 and retry attempt 2 failed before runner assignment (runner_id=0, steps=[]). PHPUnit has not executed; validation is pending GitHub Actions runner availability.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8105,7 +8105,8 @@
       "Duplicate research PR #232 was closed and consolidated into existing PR #229; it was not merged.",
       "PR #277 opened: per-entity database lock rows serialize duplicate-sensitive writes on MySQL and SQLite; in-transaction rechecks now cover admin title/artist/company/news create-update, title/news moderation approvals, and artist imports. PRs #239, #235, #275 and #276 were closed as superseded by the consolidated/current implementations (#277 and #274). CI run 50192389174 failed at Vite; PHP test jobs were skipped and the Vite log artifact was unavailable.",
       "CI workflow in PR #277 now runs PHP/SQLite and PHP/MySQL independently from the Vite build, using a fallback manifest when the frontend artifact is unavailable. Latest run 50192942230 failed in all three jobs; log downloads returned BlobNotFound, so failure details remain unverified.",
-      "PR #277 now also covers selective Wikidata claim application to existing title/artist/company records under the shared entity lock, and ports the publication-date context fix from PR #238 into admin news preflight and locked rechecks. PR #238 was closed as superseded."
+      "PR #277 now also covers selective Wikidata claim application to existing title/artist/company records under the shared entity lock, and ports the publication-date context fix from PR #238 into admin news preflight and locked rechecks. PR #238 was closed as superseded.",
+      "CI diagnosis: workflow run 50193431141 and retry attempt 2 failed before any step started; GitHub Actions reports runner_id=0 and steps=[] for Vite, SQLite and MySQL jobs. This is a runner-assignment failure, not a PHP test result. PHPUnit has not executed."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -9131,7 +9132,7 @@
     "validation": "composer validate --strict is required in both SQLite and MySQL jobs; composer audit --locked remains enabled."
   },
   "catalog_duplicate_detection_followup": {
-    "status": "partial_implementation_open_pr277_latest_ci_queued_acceptance_open",
+    "status": "partial_implementation_open_pr277_runner_unavailable_acceptance_open",
     "issue": 169,
     "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/169",
     "pull_request": 200,
@@ -9156,7 +9157,8 @@
       "Run concurrency/race-condition tests on MySQL and SQLite and validate the migration.",
       "Complete browser QA for moderator review, duplicate acknowledgement and all catalog forms.",
       "Identify the exact failing step in the new independent PHP CI jobs; GitHub log downloads currently return BlobNotFound.",
-      "Confirm all other non-API catalog write entry points use the shared lock; current documented API catalog routes are read-only."
+      "Confirm all other non-API catalog write entry points use the shared lock; current documented API catalog routes are read-only.",
+      "Re-run full CI when GitHub Actions assigns runners; PHPUnit and Vite have not started on the latest run."
     ],
     "latest_followup_pr": 277,
     "latest_followup_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/277"
@@ -9888,7 +9890,7 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_latest_run_queued_previous_run_failed_logs_unavailable",
+    "status": "open_ci_runner_unavailable_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "fbc21ce963723d00d33609eeb1f5fb232635e5ed",
     "ci_run": 50193431141,
@@ -9903,9 +9905,16 @@
       "Lock and duplicate scan after selectively applying approved Wikidata claims to existing title, artist and company records",
       "Include published_at in admin news duplicate checks"
     ],
-    "ci": "Latest run 50193431141 is queued. Previous run 50192942230 reported failures in Vite, SQLite and MySQL jobs; logs were unavailable, so exact failing steps and PHPUnit completion are unconfirmed.",
+    "ci": "Run 50193431141 and retry attempt 2 failed before any job step: all three jobs have runner_id=0 and steps=[]; this is a runner-assignment/infrastructure failure. PHPUnit did not execute.",
     "limitation": "Coarse lock serializes unrelated writes of the same entity type. Wikidata selective application to existing records is not included. Concurrency tests and migration runtime validation remain pending.",
-    "workflow_change": "Removed the frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently."
+    "workflow_change": "Removed the frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
+    "runner_diagnosis": {
+      "run_id": 50193431141,
+      "run_attempt": 2,
+      "all_jobs_runner_id": 0,
+      "all_jobs_steps": 0,
+      "conclusion": "failure_before_runner_assignment"
+    }
   },
   "issue_169_followup_pr277": {
     "status": "open_ci_blocked_validation_pending",
@@ -9925,7 +9934,7 @@
     ],
     "tests_executed": false,
     "ci_run": 50193431141,
-    "ci": "Latest run queued; previous run reported Vite/SQLite/MySQL failures but logs were unavailable.",
+    "ci": "Workflow attempt 1 and retry attempt 2 both failed before runner assignment (runner_id=0, steps=[] for Vite/SQLite/MySQL). PHPUnit did not execute; no code-test conclusion can be drawn.",
     "limitations": [
       "قفل به‌صورت درشت‌دانه برای هر نوع موجودیت است و ممکن است نوشتن‌های مستقل همان نوع را نیز پشت سر هم اجرا کند.",
       "اعمال انتخابی claimهای Wikidata روی رکوردهای موجود هنوز در این rollout پوشش داده نشده است.",
