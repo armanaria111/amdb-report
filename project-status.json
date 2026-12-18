@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "Development continued without running tests. Release notifications now record preference enable times and the event-time eligibility of artist follows, global release settings, watchlist creation and watchlist membership. Retroactive notices after re-enabling or adding a title are suppressed; stale events older than two days are skipped. Company activity notifications have the same opt-in timestamp and stale-event protections. Duplicate detection also has indexed normalized company identity lookup and name-independent full-scan matching. PRs remain open and unvalidated.",
+    "status": "Development continued without running tests. Duplicate prevention now includes versioned rule v5, indexed company identity lookups, name-independent company full-scan matching, explicit pre-save acknowledgement/reason with transaction recheck, and external-identifier preservation in artist/title/company/news merges. Release notifications include opt-in timestamps and anti-retroactivity safeguards for watchlists, artist follows, global preferences and company follows. All changes remain in open feature PRs; no tests/build/browser validation is claimed.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8140,7 +8140,12 @@
       "PR #273: legacy published titles without `published_at` now retain `created_at` as the event-time fallback instead of being assigned the current time on first dispatch. The scheduled command scans only the recent two-day title/episode release window.",
       "PR #273 adds regression coverage for post-release watchlist opt-in, post-release membership, artist/global preference re-enablement and stable legacy release timestamps. Tests were added but not executed.",
       "PR #278/#277: company follower notifications now record notification opt-in transitions, preserve timestamps on repeated follow actions, clear timestamps when disabled, and suppress notices for followers who follow or re-enable after the association event.",
-      "PR #278/#277: company activity dispatch computes the event time from the later of title publication and company association creation, and skips stale events older than two days to avoid historical notifications on unrelated title edits. Regression coverage added but not run."
+      "PR #278/#277: company activity dispatch computes the event time from the later of title publication and company association creation, and skips stale events older than two days to avoid historical notifications on unrelated title edits. Regression coverage added but not run.",
+      "PR #277 duplicate rule version bumped from v4 to v5 after changing company identity normalization and full-scan candidate selection. Candidate rows retain `rule_version`; only pending candidates refresh on rescans, while reviewed decisions retain their historical version.",
+      "PR #277 controlled catalog merge preview now counts polymorphic external identifiers. Title/company/news merges snapshot provider, external ID, canonical URL, verification state, timestamps and metadata, then move identifiers to the canonical record.",
+      "PR #277 artist profile merges now perform the same external-identifier snapshot and move. Added regression coverage for external identifier preservation in both company and artist merges; tests not run.",
+      "PR #277 documentation corrected to match the actual pre-save workflow: candidate preview, explicit acknowledgement, mandatory reason, transactional lock and fresh candidate recheck. Override reasons are audited; no silent merge occurs.",
+      "PR #277 merge documentation now includes news and external identifiers alongside title/company/artist relationships, with merge audit snapshots and rollback-on-conflict semantics."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8178,7 +8183,9 @@
       "Company duplicate scans use normalized identity keys as advisory evidence; differing country metadata can still lower confidence, and no company is automatically merged.",
       "Release notifications are in-app only. Private/unlisted watchlist names and membership are never included in payloads.",
       "Release and company-follow notifications require opt-in timestamps no later than the event time; migration backfills existing enabled preferences to deployment time to avoid retroactive delivery.",
-      "Stale viewer and company activity events older than two days are suppressed, including when a later edit causes a dispatcher to revisit legacy records."
+      "Stale viewer and company activity events older than two days are suppressed, including when a later edit causes a dispatcher to revisit legacy records.",
+      "Controlled merges now move polymorphic external identifiers to the canonical record while preserving provider IDs, verification state, canonical URLs and metadata in the merge audit; unique provider/external-ID constraints remain intact.",
+      "Matching-rule version is recorded per duplicate candidate; reviewed moderator decisions are not rewritten when a later algorithm version rescans the catalog."
     ],
     "next_steps": [
       "Review the enlarged PR #270 external-source workflow and PR #277 duplicate-lock integration; both remain draft and unvalidated by user instruction.",
@@ -10093,7 +10100,7 @@
     "status": "open_draft_tests_not_run_runner_assignment_issue_unresolved",
     "pull_request": 277,
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "head_commit": "8fcbdb98e03cab4f9db4c141f1c816fd42aefa19",
+    "head_commit": "3247b60d261235f5383284f505e23ac9c3cc979c",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "scope": [
       "Per-entity transaction locks across title/artist/company/news/season/episode writes",
@@ -10106,7 +10113,10 @@
       "Carries PR #274 company registration normalization",
       "Carries PR #278 company follower notification dispatch",
       "Preserves PR #273 watchlist relation",
-      "Carries PR #278 company follow notification opt-in timestamps and two-day stale-event guard"
+      "Carries PR #278 company follow notification opt-in timestamps and two-day stale-event guard",
+      "Matching rules versioned as v5 with candidate-level rule_version audit",
+      "Pre-save duplicate acknowledgement and mandatory override reason documented with transactional fresh recheck",
+      "Preserve polymorphic external identifiers in artist/title/company/news merges, including preview counts and audit snapshots"
     ],
     "tests_added": true,
     "tests_executed": false,
