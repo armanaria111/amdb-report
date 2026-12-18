@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "Development continued without running tests. External Sources now includes manual link-only IMDb/Wikidata IDs, per-record source search, reviewed IMDb identifier verification and rollback, live Wikidata connection checks, per-account usage metering with an enforced request cap, and CC0-only multi-record staging. Duplicate detection now scans companies by normalized domain/registration identity independently of name, with indexed lookup columns and clearer review evidence. PR #277 carries integrated changes from #270, #274 and #278. All feature PRs remain open and unvalidated.",
+    "status": "Development continued without running tests. Release notifications now record preference enable times and the event-time eligibility of artist follows, global release settings, watchlist creation and watchlist membership. Retroactive notices after re-enabling or adding a title are suppressed; stale events older than two days are skipped. Company activity notifications have the same opt-in timestamp and stale-event protections. Duplicate detection also has indexed normalized company identity lookup and name-independent full-scan matching. PRs remain open and unvalidated.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8134,7 +8134,13 @@
       "PR #277 database lookup improvement: add backfilled `companies.website_domain` and `companies.registration_identifier` columns with indexes; Company model saves keep them synchronized, while the original website and registration values remain unchanged and normalized fields are hidden from serialized output.",
       "PR #277 adds lookup indexes for canonical title, original title, artist primary name, company name and artist/company translated names. News and title translation indexes already exist.",
       "PR #277 duplicate review UI now displays matching company domains, registration identifiers, news source URLs and language fingerprints to make the match evidence understandable.",
-      "PR #277 adds unexecuted regression coverage for full-scan company domain matches, normalized registration matches and Company model normalized-field synchronization."
+      "PR #277 adds unexecuted regression coverage for full-scan company domain matches, normalized registration matches and Company model normalized-field synchronization.",
+      "PR #273: added opt-in timestamps for watchlist release alerts, artist-follow alerts and global title/episode notification preferences. Existing enabled preferences are backfilled to migration time; new opt-ins and re-enablement record the transition time.",
+      "PR #273: release eligibility now requires watchlist creation, title membership and alert opt-in to predate the release event. Artist-follow creation, follow alert opt-in and global category preference enablement must also predate the event. Re-enabling notifications or adding a title after release cannot send a retroactive notice.",
+      "PR #273: legacy published titles without `published_at` now retain `created_at` as the event-time fallback instead of being assigned the current time on first dispatch. The scheduled command scans only the recent two-day title/episode release window.",
+      "PR #273 adds regression coverage for post-release watchlist opt-in, post-release membership, artist/global preference re-enablement and stable legacy release timestamps. Tests were added but not executed.",
+      "PR #278/#277: company follower notifications now record notification opt-in transitions, preserve timestamps on repeated follow actions, clear timestamps when disabled, and suppress notices for followers who follow or re-enable after the association event.",
+      "PR #278/#277: company activity dispatch computes the event time from the later of title publication and company association creation, and skips stale events older than two days to avoid historical notifications on unrelated title edits. Regression coverage added but not run."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8169,7 +8175,10 @@
       "Per-account Wikidata adapter calls are atomically limited to 30 per minute. Usage counts are tracked locally; upstream remaining quota is not claimed or fabricated.",
       "Manual identifier verification requires an explicit editor confirmation and is recorded with before/after values in the activity log.",
       "Company website and registration source values are preserved; normalized columns are internal lookup keys only and are excluded from serialized model output and activity-log fields.",
-      "Company duplicate scans use normalized identity keys as advisory evidence; differing country metadata can still lower confidence, and no company is automatically merged."
+      "Company duplicate scans use normalized identity keys as advisory evidence; differing country metadata can still lower confidence, and no company is automatically merged.",
+      "Release notifications are in-app only. Private/unlisted watchlist names and membership are never included in payloads.",
+      "Release and company-follow notifications require opt-in timestamps no later than the event time; migration backfills existing enabled preferences to deployment time to avoid retroactive delivery.",
+      "Stale viewer and company activity events older than two days are suppressed, including when a later edit causes a dispatcher to revisit legacy records."
     ],
     "next_steps": [
       "Review the enlarged PR #270 external-source workflow and PR #277 duplicate-lock integration; both remain draft and unvalidated by user instruction.",
@@ -9993,17 +10002,19 @@
     "status": "open_draft_tests_not_run",
     "pull_request": 273,
     "branch": "feature/watchlist-release-notifications",
-    "head_commit": "c42fc6e514a723dbb7b419a6e16c53cf621e6a04",
+    "head_commit": "fdb1a8a908974f0d45e9b1d7994436eb89ab121e",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/273",
     "scope": [
-      "Opt-in per-watchlist release alerts",
-      "Title and episode release notifications",
-      "Skip non-public titles, inactive content types, soft-deleted titles and future releases",
-      "Deduplicate deliveries and protect private watchlist metadata"
+      "Per-watchlist title and episode release alerts, off by default",
+      "Track watchlist opt-in and title membership creation times to prevent retroactive notices",
+      "Track artist-follow and global release preference re-enablement times",
+      "Stable legacy title event-time fallback",
+      "Two-day stale-event guard and recent-window scheduler scan",
+      "In-app notifications only; no private list metadata in payloads"
     ],
+    "tests_added": true,
     "tests_executed": false,
-    "browser_qa": "pending",
-    "merge_dependency": "Title model relation includes PR #270 externalIdentifiers relation; merge #270 first."
+    "browser_qa": "pending"
   },
   "feature_pr_274": {
     "status": "open_draft_tests_not_run",
@@ -10082,7 +10093,7 @@
     "status": "open_draft_tests_not_run_runner_assignment_issue_unresolved",
     "pull_request": 277,
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "head_commit": "2223631761e1a8143abd44eb178b923683b25df7",
+    "head_commit": "8fcbdb98e03cab4f9db4c141f1c816fd42aefa19",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "scope": [
       "Per-entity transaction locks across title/artist/company/news/season/episode writes",
@@ -10094,7 +10105,8 @@
       "Carries PR #270 external identifiers, manual IMDb/Wikidata links, CC0 batch staging, usage cap and safe rollback",
       "Carries PR #274 company registration normalization",
       "Carries PR #278 company follower notification dispatch",
-      "Preserves PR #273 watchlist relation"
+      "Preserves PR #273 watchlist relation",
+      "Carries PR #278 company follow notification opt-in timestamps and two-day stale-event guard"
     ],
     "tests_added": true,
     "tests_executed": false,
@@ -10142,16 +10154,18 @@
     "status": "open_draft_tests_not_run",
     "pull_request": 278,
     "branch": "feature/dispatch-company-follow-notifications",
-    "head_commit": "aa3f0bf232522f5b0dff3afd71d6bb12c4d014e9",
+    "head_commit": "127aa40af9911d45ffece25797fe38c4ff154d38",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
     "scope": [
       "Dispatch company follower notifications after admin title create/update transactions",
-      "Reuse published-title guard and idempotent event keys",
-      "Exclude private rights, contracts and financial information"
+      "Record company follow notification opt-in transitions",
+      "Suppress post-event follows/re-enablement and stale association events older than two days",
+      "Keep private rights, contracts and financial information out of notification payloads"
     ],
+    "tests_added": true,
     "tests_executed": false,
     "browser_qa": "pending",
-    "merge_dependency": "PR #270 first; PR #277 already carries this wiring."
+    "merge_dependency": "PR #277 carries the same changes."
   },
   "feature_pr_270": {
     "status": "open_draft_tests_not_run",
