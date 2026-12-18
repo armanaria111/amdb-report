@@ -5101,7 +5101,7 @@
       ],
       "post_merge_ci": "not_verified"
     },
-    "note": "main remains at commit 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 extends transaction-scoped duplicate locks to admin CRUD, self-service identity edits, suggestion approvals, moderation, imports, Wikidata claims and controlled merges. Latest CI run 50194722957 is queued; previous attempts failed before runner assignment (runner_id=0, no steps), so PHPUnit has not run. Total open PRs: 17.",
+    "note": "main remains at commit 97876edc6776c8c6e3393176a1b4302c1aa940b0. PR #277 covers identified catalog write paths with per-entity transaction locks and duplicate rechecks, including admin CRUD, self-service identity edits, suggestion approvals, moderation, imports, Wikidata and merges. API catalog routes are GET-only. CI run 50194999306 failed before runner assignment (runner_id=0, no steps); PHPUnit has not run. Total open PRs: 17.",
     "panels": [
       {
         "id": "admin",
@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 now covers admin CRUD, self-service identity edits, correction-suggestion approvals, title/news moderation, artist import, Wikidata selective claim application and controlled merges with shared per-entity transaction locks and duplicate rechecks. Latest CI run 50194722957 is queued; previous attempts failed before runner assignment (runner_id=0, no steps), so PHPUnit has not executed.",
+    "status": "PR #277 now covers identified catalog identity write paths: admin CRUD, artist/company self-service identity edits, correction-suggestion approvals, title/news moderation, artist import, Wikidata claims and controlled merges. Public catalog API routes are GET-only. Latest CI run 50194999306 failed before runner assignment (runner_id=0, no steps); PHPUnit has not executed.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8108,7 +8108,8 @@
       "PR #277 now also covers selective Wikidata claim application to existing title/artist/company records under the shared entity lock, and ports the publication-date context fix from PR #238 into admin news preflight and locked rechecks. PR #238 was closed as superseded.",
       "CI diagnosis: workflow run 50193431141 and retry attempt 2 failed before any step started; GitHub Actions reports runner_id=0 and steps=[] for Vite, SQLite and MySQL jobs. This is a runner-assignment failure, not a PHP test result. PHPUnit has not executed.",
       "Wikidata apply-claim flow now surfaces duplicate candidates to the administrator and requires explicit acknowledgement plus a reason before applying the accepted field; candidate IDs are compared against the preview so new candidates reset the acknowledgement.",
-      "Further audit added shared-lock coverage for artist self-service primary-name changes, company self-service website changes, title edit suggestion approvals, artist/company correction suggestion approvals, and controlled catalog merges."
+      "Further audit added shared-lock coverage for artist self-service primary-name changes, company self-service website changes, title edit suggestion approvals, artist/company correction suggestion approvals, and controlled catalog merges.",
+      "Final write-path audit: API v1 catalog endpoints are GET-only; the only API POST route is a payment webhook. Pending user title/news submissions do not create catalog entities; their approval step is protected by the shared lock."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -9134,7 +9135,7 @@
     "validation": "composer validate --strict is required in both SQLite and MySQL jobs; composer audit --locked remains enabled."
   },
   "catalog_duplicate_detection_followup": {
-    "status": "partial_implementation_open_pr277_runner_unavailable_validation_pending",
+    "status": "implementation_pr277_open_runner_unavailable_validation_pending",
     "issue": 169,
     "issue_url": "https://github.com/armanaria111/amdb-laravel2/issues/169",
     "pull_request": 200,
@@ -9161,7 +9162,8 @@
       "Identify the exact failing step in the new independent PHP CI jobs; GitHub log downloads currently return BlobNotFound.",
       "Confirm all other non-API catalog write entry points use the shared lock; current documented API catalog routes are read-only.",
       "Re-run full CI when GitHub Actions assigns runners; PHPUnit and Vite have not started on the latest run.",
-      "Run concurrency tests and full SQLite/MySQL PHPUnit once GitHub Actions runners are available; no PHPUnit job has started yet."
+      "Run concurrency tests and full SQLite/MySQL PHPUnit once GitHub Actions runners are available; no PHPUnit job has started yet.",
+      "Run concurrency tests and full SQLite/MySQL PHPUnit when GitHub Actions runners are available; latest jobs failed before any step started."
     ],
     "latest_followup_pr": 277,
     "latest_followup_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/277"
@@ -9917,8 +9919,8 @@
     "title": "Serialize duplicate-sensitive catalog writes across databases",
     "status": "open_ci_runner_unavailable_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "5aee23ee7644340a04ad024829e7f22503f36be0",
-    "ci_run": 50194722957,
+    "head_commit": "c34a40550fc42222355d8bf168bb496ea769adc3",
+    "ci_run": 50194999306,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
@@ -9926,18 +9928,21 @@
       "Locked duplicate rechecks for admin create/update, title/news moderation, artist imports and Wikidata selective claim application",
       "Controlled title, artist, company and news merges acquire the shared entity lock before record locks",
       "Merge reasons require 10–2000 characters; artist contact-setting conflicts are retained in merge audit",
-      "Lock service and merge-lock regression tests; updated duplicate-detection documentation"
+      "Lock service and merge-lock regression tests; updated duplicate-detection documentation",
+      "Protect artist self-service primary-name edits and company self-service website edits",
+      "Protect title edit suggestion and artist/company correction suggestion approvals",
+      "Protect controlled title/artist/company/news merges with the shared lock",
+      "Audit confirms public catalog API endpoints are GET-only; payment webhook is not a catalog write"
     ],
-    "ci": "Run 50194722957 failed before runner assignment: all three jobs have runner_id=0 and steps=[]; neither Vite nor PHPUnit started. GitHub job logs return BlobNotFound.",
+    "ci": "Run 50194999306 failed before any job step: Vite, SQLite and MySQL jobs report runner_id=0 and steps=[]; GitHub runner was not assigned. PHPUnit did not execute.",
     "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for the Wikidata duplicate-confirmation flow, true parallel-connection concurrency tests and production migration verification remain pending. API catalog routes are read-only and title-credit imports do not create catalog entities.",
     "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
-      "run_id": 50194722957,
+      "run_id": 50194999306,
       "run_attempt": 1,
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
-      "conclusion": "failure_before_runner_assignment",
-      "logs": "BlobNotFound"
+      "conclusion": "failure_before_runner_assignment"
     }
   },
   "issue_169_followup_pr277": {
@@ -9945,17 +9950,19 @@
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "latest_commit": "5aee23ee7644340a04ad024829e7f22503f36be0",
+    "latest_commit": "c34a40550fc42222355d8bf168bb496ea769adc3",
     "changes": [
       "قفل تراکنشی مشترک برای CRUD مدیر، تأیید درخواست‌های فیلم و خبر، import هنرمندان و اعمال انتخابی claimهای Wikidata.",
       "ادغام کنترل‌شده فیلم، هنرمند، شرکت و خبر نیز پیش از قفل‌کردن candidate و رکوردهای مبدأ/مقصد، قفل نوع موجودیت را می‌گیرد.",
       "دلیل ادغام ۱۰ تا ۲۰۰۰ نویسه‌ای الزامی است؛ تعارض اطلاعات تماس پروفایل هنرمند در جزئیات audit نگهداری می‌شود.",
       "کاندیداهای تازه بین پیش‌نمایش و تراکنش باعث توقف ذخیره/تأیید و درخواست تأیید مجدد می‌شوند.",
-      "تست‌های سرویس قفل و merge-lock افزوده شده‌اند؛ تست end-to-end Wikidata و تست هم‌زمانی چند اتصال هنوز باقی است."
+      "تست‌های سرویس قفل و merge-lock افزوده شده‌اند؛ تست end-to-end Wikidata و تست هم‌زمانی چند اتصال هنوز باقی است.",
+      "Final route inventory: public catalog API endpoints are GET-only; the sole API POST is a payment webhook. User title/news submissions create pending request records, and approval is protected.",
+      "Documentation now lists artist/company self-service profile updates, title edit suggestions, artist/company correction approvals, and controlled merge paths."
     ],
     "tests_executed": false,
-    "ci_run": 50194722957,
-    "ci": "Run 50194722957: all jobs failed before runner assignment (runner_id=0, steps=[]); Vite and PHPUnit did not start; logs unavailable.",
+    "ci_run": 50194999306,
+    "ci": "Run 50194999306 failed before runner assignment; all jobs have runner_id=0 and steps=[]. PHPUnit did not execute.",
     "limitations": [
       "قفل درشت‌دانه بر اساس نوع موجودیت است و ممکن است نوشتن‌های مستقل را پشت سر هم اجرا کند.",
       "تست هم‌زمانی واقعی با چند اتصال و اجرای migration روی MySQL/SQLite هنوز لازم است.",
