@@ -9764,7 +9764,7 @@
       "date": "2026-12-18",
       "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
       "status": "catalog_duplicate_write_serialization_pr_open_runner_blocked",
-      "note": "قفل تراکنشی مشترک برای CRUD ادمین، تأیید درخواست‌های فیلم و خبر، import هنرمندان، اعمال انتخابی claimهای Wikidata و ادغام کنترل‌شده رکوردها افزوده شد. دلیل ادغام الزامی و تعارض اطلاعات تماس هنرمند در audit نگهداری می‌شود. آخرین CI با شناسه 50194722957 پیش از تخصیص runner شکست خورد: هر سه job دارای runner_id=0 و بدون step هستند؛ بنابراین نه Vite و نه PHPUnit اجرا نشده‌اند.",
+      "note": "قفل تراکنشی مشترک برای CRUD مدیر، تأیید درخواست‌ها، import هنرمندان، اعمال انتخابی Wikidata، ادغام کنترل‌شده و ساخت ارجاع‌های polymorphic افزوده شد. ترتیب قفل مسیرهای merge، Wikidata و suggestion moderation هماهنگ شد. آخرین CI با شناسه 50195597800 پیش از تخصیص runner شکست خورد: هر سه job دارای runner_id=0 و بدون step هستند؛ نه Vite و نه PHPUnit اجرا نشده‌اند.",
       "pull_requests": [
         {
           "number": 277,
@@ -9772,10 +9772,10 @@
           "branch": "feature/catalog-duplicate-transaction-locks",
           "title": "Serialize duplicate-sensitive catalog writes across databases",
           "status": "open_ci_failed_before_runner_assignment",
-          "head_commit": "5aee23ee7644340a04ad024829e7f22503f36be0",
+          "head_commit": "9e8f79903ddd25a0d334da141c1c1688240521f4",
           "tests_added": true,
           "tests_executed": false,
-          "ci_run": 50194722957,
+          "ci_run": 50195597800,
           "ci": "All jobs failed before runner assignment; runner_id=0 and steps=[]; neither Vite nor PHPUnit started."
         }
       ]
@@ -9919,30 +9919,30 @@
     "title": "Serialize duplicate-sensitive catalog writes across databases",
     "status": "open_ci_runner_unavailable_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "c34a40550fc42222355d8bf168bb496ea769adc3",
-    "ci_run": 50194999306,
+    "head_commit": "9e8f79903ddd25a0d334da141c1c1688240521f4",
+    "ci_run": 50195597800,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
       "Per-entity transaction locks for title, artist, company, news, season and episode",
-      "Locked duplicate rechecks for admin create/update, title/news moderation, artist imports and Wikidata selective claim application",
-      "Controlled title, artist, company and news merges acquire the shared entity lock before record locks",
-      "Merge reasons require 10–2000 characters; artist contact-setting conflicts are retained in merge audit",
-      "Lock service and merge-lock regression tests; updated duplicate-detection documentation",
-      "Protect artist self-service primary-name edits and company self-service website edits",
-      "Protect title edit suggestion and artist/company correction suggestion approvals",
-      "Protect controlled title/artist/company/news merges with the shared lock",
-      "Audit confirms public catalog API endpoints are GET-only; payment webhook is not a catalog write"
+      "Locked duplicate rechecks for admin CRUD, title/news moderation, artist imports, selective Wikidata claim application, controlled merges and identity-changing profile/suggestion approvals",
+      "Reference-only writes for catalog source claims, Wikidata staging, correction suggestions, title edit suggestions and abuse reports acquire the shared entity lock",
+      "Controlled merges move polymorphic source claims, correction suggestions and abuse reports to the canonical record; activity history remains attached to soft-deleted source",
+      "Require 10–2000 character merge reasons and preserve conflicting artist contact settings in merge audit",
+      "Align lock ordering across Wikidata, suggestion moderation, reference creation and merge operations to avoid lock inversion",
+      "Add lock-service and merge regression tests; update cross-database documentation",
+      "Decouple PHP SQLite/MySQL jobs from Vite build dependency"
     ],
-    "ci": "Run 50194999306 failed before any job step: Vite, SQLite and MySQL jobs report runner_id=0 and steps=[]; GitHub runner was not assigned. PHPUnit did not execute.",
-    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for the Wikidata duplicate-confirmation flow, true parallel-connection concurrency tests and production migration verification remain pending. API catalog routes are read-only and title-credit imports do not create catalog entities.",
+    "ci": "Run 50195597800 failed before runner assignment: all three jobs have runner_id=0 and steps=[]; neither Vite nor PHPUnit started. GitHub job logs return BlobNotFound.",
+    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for Wikidata duplicate confirmation, true parallel-connection concurrency tests and production migration verification remain pending. Public catalog API routes are GET-only; the API POST route is a payment webhook. User title/news submissions create pending request records and are rechecked at approval.",
     "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
-      "run_id": 50194999306,
+      "run_id": 50195597800,
       "run_attempt": 1,
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
-      "conclusion": "failure_before_runner_assignment"
+      "conclusion": "failure_before_runner_assignment",
+      "logs": "BlobNotFound"
     }
   },
   "issue_169_followup_pr277": {
@@ -9950,19 +9950,17 @@
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
-    "latest_commit": "c34a40550fc42222355d8bf168bb496ea769adc3",
+    "latest_commit": "9e8f79903ddd25a0d334da141c1c1688240521f4",
     "changes": [
-      "قفل تراکنشی مشترک برای CRUD مدیر، تأیید درخواست‌های فیلم و خبر، import هنرمندان و اعمال انتخابی claimهای Wikidata.",
-      "ادغام کنترل‌شده فیلم، هنرمند، شرکت و خبر نیز پیش از قفل‌کردن candidate و رکوردهای مبدأ/مقصد، قفل نوع موجودیت را می‌گیرد.",
+      "قفل تراکنشی مشترک برای CRUD مدیر، تأیید درخواست‌های فیلم و خبر، import هنرمندان، اعمال انتخابی claimهای Wikidata و ادغام کنترل‌شده.",
+      "ایجاد و جابه‌جایی ارجاع‌های polymorphic شامل منبع‌های کاتالوگ، پیشنهادهای اصلاح و گزارش‌های تخلف با همان قفل هماهنگ شد تا هنگام ادغام رکورد، ارجاع تازه روی رکورد بایگانی‌شده باقی نماند.",
+      "ترتیب قفل در Wikidata، moderation پیشنهادها و ساخت ارجاع‌ها با ترتیب ادغام هماهنگ شد تا lock inversion ایجاد نشود.",
       "دلیل ادغام ۱۰ تا ۲۰۰۰ نویسه‌ای الزامی است؛ تعارض اطلاعات تماس پروفایل هنرمند در جزئیات audit نگهداری می‌شود.",
-      "کاندیداهای تازه بین پیش‌نمایش و تراکنش باعث توقف ذخیره/تأیید و درخواست تأیید مجدد می‌شوند.",
-      "تست‌های سرویس قفل و merge-lock افزوده شده‌اند؛ تست end-to-end Wikidata و تست هم‌زمانی چند اتصال هنوز باقی است.",
-      "Final route inventory: public catalog API endpoints are GET-only; the sole API POST is a payment webhook. User title/news submissions create pending request records, and approval is protected.",
-      "Documentation now lists artist/company self-service profile updates, title edit suggestions, artist/company correction approvals, and controlled merge paths."
+      "تست‌های سرویس قفل و حفظ ارجاع‌های polymorphic در ادغام افزوده شده‌اند؛ تست هم‌زمانی چند اتصال و end-to-end Wikidata هنوز باقی است."
     ],
     "tests_executed": false,
-    "ci_run": 50194999306,
-    "ci": "Run 50194999306 failed before runner assignment; all jobs have runner_id=0 and steps=[]. PHPUnit did not execute.",
+    "ci_run": 50195597800,
+    "ci": "Run 50195597800: all jobs failed before runner assignment (runner_id=0, steps=[]); Vite and PHPUnit did not start; logs unavailable.",
     "limitations": [
       "قفل درشت‌دانه بر اساس نوع موجودیت است و ممکن است نوشتن‌های مستقل را پشت سر هم اجرا کند.",
       "تست هم‌زمانی واقعی با چند اتصال و اجرای migration روی MySQL/SQLite هنوز لازم است.",
