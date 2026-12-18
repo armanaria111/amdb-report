@@ -7948,10 +7948,10 @@
     ],
     "open_pull_requests": [
       {
-        "number": 278,
-        "title": "Dispatch company follower notifications after title saves",
-        "branch": "feature/dispatch-company-follow-notifications",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+        "number": 282,
+        "title": "Add festival-targeted advertising campaigns",
+        "branch": "feature/festival-promotion-campaigns",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/282",
         "status": "open"
       },
       {
@@ -7962,10 +7962,17 @@
         "status": "open"
       },
       {
-        "number": 274,
-        "title": "Normalize company registration identifiers in duplicate detection",
-        "branch": "feature/normalize-company-registration-identifiers",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+        "number": 281,
+        "title": "Bump livewire/livewire from 4.4.10 to 4.4.13",
+        "branch": "dependabot/composer/livewire/livewire-4.4.13",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/281",
+        "status": "open"
+      },
+      {
+        "number": 280,
+        "title": "Bump laravel/pint from 1.32.3 to 1.32.4",
+        "branch": "dependabot/composer/laravel/pint-1.32.4",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/280",
         "status": "open"
       },
       {
@@ -7976,10 +7983,17 @@
         "status": "open"
       },
       {
-        "number": 272,
-        "title": "Add safe offline support to the AMDB PWA",
-        "branch": "feature/pwa-offline-support",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+        "number": 278,
+        "title": "Dispatch company follower notifications after title saves",
+        "branch": "feature/dispatch-company-follow-notifications",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+        "status": "open"
+      },
+      {
+        "number": 270,
+        "title": "Add external source identifiers and safe Wikidata import center",
+        "branch": "feature/wikidata-external-identifiers",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
         "status": "open"
       },
       {
@@ -7990,10 +8004,17 @@
         "status": "open"
       },
       {
-        "number": 270,
-        "title": "Persist Wikidata identifiers on canonical AMDB records",
-        "branch": "feature/wikidata-external-identifiers",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
+        "number": 274,
+        "title": "Normalize company registration identifiers in duplicate detection",
+        "branch": "feature/normalize-company-registration-identifiers",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+        "status": "open"
+      },
+      {
+        "number": 237,
+        "title": "Centralize remaining view translations and guard extracted assets",
+        "branch": "refactor/extract-view-copy-and-dedupe-css",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
         "status": "open"
       },
       {
@@ -8001,6 +8022,13 @@
         "title": "Refresh AMDB admin dashboard with dark neomorphic design",
         "branch": "feature/admin-dashboard-refresh",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/269",
+        "status": "open"
+      },
+      {
+        "number": 272,
+        "title": "Add safe offline support to the AMDB PWA",
+        "branch": "feature/pwa-offline-support",
+        "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
         "status": "open"
       },
       {
@@ -8039,13 +8067,6 @@
         "status": "open"
       },
       {
-        "number": 262,
-        "title": "Bump livewire/livewire from 4.4.10 to 4.4.12",
-        "branch": "dependabot/composer/livewire/livewire-4.4.12",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/262",
-        "status": "open"
-      },
-      {
         "number": 260,
         "title": "Bump spatie/laravel-activitylog from 5.1.6 to 5.1.7",
         "branch": "dependabot/composer/spatie/laravel-activitylog-5.1.7",
@@ -8057,13 +8078,6 @@
         "title": "Bump concurrently from 10.0.7 to 10.1.0",
         "branch": "dependabot/npm_and_yarn/concurrently-10.1.0",
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/256",
-        "status": "open"
-      },
-      {
-        "number": 237,
-        "title": "Centralize remaining view translations and guard extracted assets",
-        "branch": "refactor/extract-view-copy-and-dedupe-css",
-        "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
         "status": "open"
       },
       {
@@ -8145,7 +8159,11 @@
       "PR #277 controlled catalog merge preview now counts polymorphic external identifiers. Title/company/news merges snapshot provider, external ID, canonical URL, verification state, timestamps and metadata, then move identifiers to the canonical record.",
       "PR #277 artist profile merges now perform the same external-identifier snapshot and move. Added regression coverage for external identifier preservation in both company and artist merges; tests not run.",
       "PR #277 documentation corrected to match the actual pre-save workflow: candidate preview, explicit acknowledgement, mandatory reason, transactional lock and fresh candidate recheck. Override reasons are audited; no silent merge occurs.",
-      "PR #277 merge documentation now includes news and external identifiers alongside title/company/artist relationships, with merge audit snapshots and rollback-on-conflict semantics."
+      "PR #277 merge documentation now includes news and external identifiers alongside title/company/artist relationships, with merge audit snapshots and rollback-on-conflict semantics.",
+      "PR #282 opened as a draft: direct advertising now supports festival-directory and festival-detail placements, with optional active-festival targeting. Detail campaigns are limited to the matching festival; generic campaigns can appear across festival pages.",
+      "PR #282 adds a festival target selector to admin campaign management, defaults an empty destination to the festival detail URL, locks target changes after campaign revenue, and prevents activation when the target festival is inactive.",
+      "PR #282 adds sponsored placements to public festival directory/detail pages and includes festival targets in admin/company reporting exports. Company assignment remains admin-managed; company owners can submit requests but cannot assign festival targets directly.",
+      "PR #282 adds regression coverage for matching festival delivery, directory delivery, generic festival campaigns, target validation, inactive festival activation and revenue-locked target changes. Tests were added but not executed."
     ],
     "safeguards": [
       "PR140، PR141 و PR142 در main ادغام شدند.",
@@ -8185,7 +8203,9 @@
       "Release and company-follow notifications require opt-in timestamps no later than the event time; migration backfills existing enabled preferences to deployment time to avoid retroactive delivery.",
       "Stale viewer and company activity events older than two days are suppressed, including when a later edit causes a dispatcher to revisit legacy records.",
       "Controlled merges now move polymorphic external identifiers to the canonical record while preserving provider IDs, verification state, canonical URLs and metadata in the merge audit; unique provider/external-ID constraints remain intact.",
-      "Matching-rule version is recorded per duplicate candidate; reviewed moderator decisions are not rewritten when a later algorithm version rescans the catalog."
+      "Matching-rule version is recorded per duplicate candidate; reviewed moderator decisions are not rewritten when a later algorithm version rescans the catalog.",
+      "Festival-targeted campaigns are served only for active festivals; a targeted detail campaign is never shown on a different festival page. Hard deletion of a targeted festival is restricted, and soft-deleted/inactive targets are not served.",
+      "Campaign festival targets cannot be changed after revenue is recorded. Company assignment remains administrator-managed and is not exposed as self-service festival ownership."
     ],
     "next_steps": [
       "Review the enlarged PR #270 external-source workflow and PR #277 duplicate-lock integration; both remain draft and unvalidated by user instruction.",
@@ -8882,10 +8902,10 @@
   },
   "open_pull_requests": [
     {
-      "number": 278,
-      "title": "Dispatch company follower notifications after title saves",
-      "branch": "feature/dispatch-company-follow-notifications",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+      "number": 282,
+      "title": "Add festival-targeted advertising campaigns",
+      "branch": "feature/festival-promotion-campaigns",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/282",
       "status": "open"
     },
     {
@@ -8896,10 +8916,17 @@
       "status": "open"
     },
     {
-      "number": 274,
-      "title": "Normalize company registration identifiers in duplicate detection",
-      "branch": "feature/normalize-company-registration-identifiers",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+      "number": 281,
+      "title": "Bump livewire/livewire from 4.4.10 to 4.4.13",
+      "branch": "dependabot/composer/livewire/livewire-4.4.13",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/281",
+      "status": "open"
+    },
+    {
+      "number": 280,
+      "title": "Bump laravel/pint from 1.32.3 to 1.32.4",
+      "branch": "dependabot/composer/laravel/pint-1.32.4",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/280",
       "status": "open"
     },
     {
@@ -8910,10 +8937,17 @@
       "status": "open"
     },
     {
-      "number": 272,
-      "title": "Add safe offline support to the AMDB PWA",
-      "branch": "feature/pwa-offline-support",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
+      "number": 278,
+      "title": "Dispatch company follower notifications after title saves",
+      "branch": "feature/dispatch-company-follow-notifications",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/278",
+      "status": "open"
+    },
+    {
+      "number": 270,
+      "title": "Add external source identifiers and safe Wikidata import center",
+      "branch": "feature/wikidata-external-identifiers",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
       "status": "open"
     },
     {
@@ -8924,10 +8958,17 @@
       "status": "open"
     },
     {
-      "number": 270,
-      "title": "Persist Wikidata identifiers on canonical AMDB records",
-      "branch": "feature/wikidata-external-identifiers",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/270",
+      "number": 274,
+      "title": "Normalize company registration identifiers in duplicate detection",
+      "branch": "feature/normalize-company-registration-identifiers",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/274",
+      "status": "open"
+    },
+    {
+      "number": 237,
+      "title": "Centralize remaining view translations and guard extracted assets",
+      "branch": "refactor/extract-view-copy-and-dedupe-css",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
       "status": "open"
     },
     {
@@ -8935,6 +8976,13 @@
       "title": "Refresh AMDB admin dashboard with dark neomorphic design",
       "branch": "feature/admin-dashboard-refresh",
       "url": "https://github.com/armanaria111/amdb-laravel2/pull/269",
+      "status": "open"
+    },
+    {
+      "number": 272,
+      "title": "Add safe offline support to the AMDB PWA",
+      "branch": "feature/pwa-offline-support",
+      "url": "https://github.com/armanaria111/amdb-laravel2/pull/272",
       "status": "open"
     },
     {
@@ -8973,13 +9021,6 @@
       "status": "open"
     },
     {
-      "number": 262,
-      "title": "Bump livewire/livewire from 4.4.10 to 4.4.12",
-      "branch": "dependabot/composer/livewire/livewire-4.4.12",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/262",
-      "status": "open"
-    },
-    {
       "number": 260,
       "title": "Bump spatie/laravel-activitylog from 5.1.6 to 5.1.7",
       "branch": "dependabot/composer/spatie/laravel-activitylog-5.1.7",
@@ -8991,13 +9032,6 @@
       "title": "Bump concurrently from 10.0.7 to 10.1.0",
       "branch": "dependabot/npm_and_yarn/concurrently-10.1.0",
       "url": "https://github.com/armanaria111/amdb-laravel2/pull/256",
-      "status": "open"
-    },
-    {
-      "number": 237,
-      "title": "Centralize remaining view translations and guard extracted assets",
-      "branch": "refactor/extract-view-copy-and-dedupe-css",
-      "url": "https://github.com/armanaria111/amdb-laravel2/pull/237",
       "status": "open"
     },
     {
@@ -10203,5 +10237,23 @@
     "branch": "fix/wikidata-dari-claim-language",
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/279",
     "note": "The fa to fa-AF provenance fix was incorporated into PR #270."
+  },
+  "feature_pr_282": {
+    "status": "open_draft_tests_not_run",
+    "pull_request": 282,
+    "branch": "feature/festival-promotion-campaigns",
+    "head_commit": "31d70160ec99f82ad0d64380d4a23a6da45d9bcf",
+    "url": "https://github.com/armanaria111/amdb-laravel2/pull/282",
+    "scope": [
+      "festival_directory and festival_detail direct advertising placements",
+      "Optional active festival targeting and festival detail destination default",
+      "Exact festival matching on detail pages and generic campaigns across active festival pages",
+      "Admin targeting, revenue-locked target changes and inactive festival activation guard",
+      "Festival target visibility in admin and company reporting/CSV exports",
+      "Signed impression/click tracking and existing privacy safeguards preserved"
+    ],
+    "tests_added": true,
+    "tests_executed": false,
+    "browser_qa": "pending"
   }
 }
