@@ -5738,8 +5738,8 @@
       "related_records_extension_pr": 147,
       "related_records_extension_pr_url": "https://github.com/armanaria111/amdb-laravel2/pull/147"
     },
-    "open_pull_requests": 4,
-    "open_pull_requests_checked_at": "2026-12-06",
+    "open_pull_requests": 17,
+    "open_pull_requests_checked_at": "2026-12-18",
     "latest_merged_pr": 268,
     "latest_merged_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "pending_feature_prs": [
@@ -5776,8 +5776,8 @@
         "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
         "state": "open",
         "branch": "feature/catalog-duplicate-transaction-locks",
-        "scope": "Per-entity transaction locks; in-transaction duplicate rechecks for admin CRUD, title/news moderation and artist import; fail-closed lock service and tests.",
-        "ci_status": "failed_vite_build_php_tests_skipped"
+        "scope": "Per-entity transaction locks; in-transaction duplicate rechecks for admin CRUD, title/news moderation, artist import and selective Wikidata claims.",
+        "ci_status": "failed_before_runner_assignment_php_tests_not_executed"
       }
     ]
   },
@@ -9720,7 +9720,7 @@
     {
       "date": "2026-12-17",
       "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-      "status": "moderation_duplicate_recheck_pr_open_ci_blocked",
+      "status": "superseded_by_pr277",
       "note": "مسیر تأیید مدیر برای درخواست‌های عنوان و خبر تکمیل شد: پیش از تأیید موارد مشابه بررسی می‌شوند، تأیید بدون اعلام صریح مدیر و ثبت دلیل متوقف می‌شود و تصمیم override ثبت می‌گردد. PR #275 باز است؛ CI در مرحله Vite شکست خورد و تست‌های PHP اجرا نشدند. دریافت log مرحله Vite با خطای BlobNotFound ناموفق بود.",
       "pull_requests": [
         {
@@ -9728,7 +9728,7 @@
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
           "branch": "feature/recheck-duplicates-before-moderation-approval",
           "title": "Recheck catalog duplicates before submission approval",
-          "status": "open_ci_failed_vite_build_php_tests_skipped",
+          "status": "closed_superseded_by_pr277",
           "tests_added": true,
           "tests_executed": false,
           "ci_run": 50106134934,
@@ -9739,7 +9739,7 @@
     {
       "date": "2026-12-17",
       "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-      "status": "artist_import_duplicate_recheck_pr_open_ci_blocked",
+      "status": "superseded_by_pr277",
       "note": "در ممیزی مسیر import هنرمندان مشخص شد تشخیص نام تکراری پیش از تراکنش ذخیره‌سازی انجام می‌شود. PR #276 این بررسی را به داخل تراکنش منتقل می‌کند تا پیش‌نمایش قدیمی تنها معیار جلوگیری از تکرار نباشد. این تغییر تضمین قفل هم‌زمان چند پردازش نیست. CI در مرحله Vite شکست خورد و jobهای PHP اجرا نشدند؛ تست‌ها هنوز اجرا نشده‌اند.",
       "pull_requests": [
         {
@@ -9747,11 +9747,31 @@
           "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
           "branch": "fix/artist-import-duplicate-recheck",
           "title": "Recheck artist duplicates inside import transaction",
-          "status": "open_ci_failed_vite_build_php_tests_skipped",
+          "status": "closed_superseded_by_pr277",
           "tests_added": false,
           "tests_executed": false,
           "ci_run": 50108848836,
           "ci": "Vite build failed; PHP test jobs skipped; log unavailable"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "source_base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
+      "status": "catalog_duplicate_write_serialization_pr_open_runner_blocked",
+      "note": "کارهای هم‌پوشان تشخیص تکراری #275 و #276 در PR یکپارچه #277 تجمیع شدند. قفل تراکنشی مشترک بر اساس نوع موجودیت برای مسیرهای CRUD ادمین، تأیید درخواست‌های فیلم و خبر، import هنرمندان و اعمال انتخابی claimهای Wikidata افزوده شد. در صورت تغییر فهرست کاندیداها بین پیش‌بررسی و تراکنش، تأیید/ذخیره متوقف و تأیید تازه درخواست می‌شود. CI آخرین commit در مرحله تخصیص runner شکست خورد: هر سه job دارای runner_id=0 و بدون step هستند؛ بنابراین PHPUnit اجرا نشده است.",
+      "pull_requests": [
+        {
+          "number": 277,
+          "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
+          "branch": "feature/catalog-duplicate-transaction-locks",
+          "title": "Serialize duplicate-sensitive catalog writes across databases",
+          "status": "open_ci_failed_before_runner_assignment",
+          "head_commit": "71de45df9877b9d38a9376a2f8b2decdc5507f7b",
+          "tests_added": true,
+          "tests_executed": false,
+          "ci_run": 50193810841,
+          "ci": "All jobs failed before runner assignment; runner_id=0 and steps=[]; logs unavailable"
         }
       ]
     }
@@ -9834,7 +9854,7 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/275",
     "branch": "feature/recheck-duplicates-before-moderation-approval",
     "title": "Recheck catalog duplicates before submission approval",
-    "status": "open_ci_failed_vite_build_php_tests_skipped",
+    "status": "closed_superseded_by_pr277",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "bdac624708c3ad21614595b76766c07c494bdd1a",
     "scope": [
@@ -9846,14 +9866,15 @@
     "tests_added": true,
     "tests_executed": false,
     "ci_run": 50106134934,
-    "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log artifact unavailable"
+    "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; job log artifact unavailable",
+    "superseded_by": 277
   },
   "feature_pr_276": {
     "number": 276,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/276",
     "branch": "fix/artist-import-duplicate-recheck",
     "title": "Recheck artist duplicates inside import transaction",
-    "status": "open_ci_failed_vite_build_php_tests_skipped",
+    "status": "closed_superseded_by_pr277",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "0f88cd1d7a3ce55f19e4a0cf1cddf1ca331c1287",
     "scope": [
@@ -9865,7 +9886,8 @@
     "tests_executed": false,
     "ci_run": 50108848836,
     "ci": "Vite production build failed; PHP SQLite/MySQL test jobs skipped; Vite log unavailable (BlobNotFound)",
-    "limitation": "This narrows the stale preflight window for sequential imports; it does not serialize simultaneous imports across processes."
+    "limitation": "This narrows the stale preflight window for sequential imports; it does not serialize simultaneous imports across processes.",
+    "superseded_by": 277
   },
   "issue_169_followup_pr276": {
     "status": "closed_superseded_by_pr277",
@@ -9890,27 +9912,28 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_runner_unavailable_validation_pending",
+    "status": "open_ci_failed_before_runner_assignment_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "head_commit": "fbc21ce963723d00d33609eeb1f5fb232635e5ed",
-    "ci_run": 50193431141,
+    "head_commit": "71de45df9877b9d38a9376a2f8b2decdc5507f7b",
+    "ci_run": 50193810841,
     "tests_added": true,
     "tests_executed": false,
     "scope": [
-      "Create per-entity catalog_duplicate_locks rows and transaction-only atomic-update lock service",
+      "Create per-entity catalog_duplicate_locks rows and a transaction-only atomic-update lock service",
       "Repeat duplicate detection while holding locks for admin title, artist, company and news create/update",
       "Serialize title/news submission approvals and surface newly discovered candidates for fresh moderator acknowledgement",
       "Move artist import duplicate matching into the locked write transaction",
-      "Add lock service tests and document cross-database behavior and limitations",
-      "Lock and duplicate scan after selectively applying approved Wikidata claims to existing title, artist and company records",
-      "Include published_at in admin news duplicate checks"
+      "Lock and duplicate-scan selective approved Wikidata claims applied to existing title, artist and company records",
+      "Include published_at in admin news duplicate checks",
+      "Add lock service feature tests and document cross-database behavior and limitations",
+      "Decouple PHP SQLite/MySQL jobs from Vite build failure with an isolated fallback manifest"
     ],
-    "ci": "Run 50193431141 and retry attempt 2 failed before any job step: all three jobs have runner_id=0 and steps=[]; this is a runner-assignment/infrastructure failure. PHPUnit did not execute.",
-    "limitation": "Coarse lock serializes unrelated writes of the same entity type. Wikidata selective application to existing records is not included. Concurrency tests and migration runtime validation remain pending.",
-    "workflow_change": "Removed the frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
+    "ci": "Latest run 50193810841 failed before any job step: all three jobs have runner_id=0 and steps=[]; PHP tests did not execute. Job log downloads return BlobNotFound.",
+    "limitation": "The lock is coarse per entity type and may serialize unrelated writes. True parallel-connection concurrency tests and production migration verification remain pending. Only integrated write paths participate; API catalog routes are read-only and title-credit imports do not create catalog entities.",
+    "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
-      "run_id": 50193431141,
-      "run_attempt": 2,
+      "run_id": 50193810841,
+      "run_attempt": 1,
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
       "conclusion": "failure_before_runner_assignment"
