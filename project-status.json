@@ -7687,7 +7687,7 @@
     "repository": "https://github.com/armanaria111/amdb-laravel2",
     "branch": "main",
     "head_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
-    "status": "PR #277 duplicate-write serialization is under review. Its failed jobs were re-queued successfully; Vite, SQLite and MySQL jobs are queued and have not started. Do not treat tests as executed.",
+    "status": "PR #277 duplicate-write serialization is under review. CI run 50195597800 attempt 2 again failed before runner assignment: all three jobs have runner_id=0 and steps=[]; Vite and PHPUnit did not start. No test result is available.",
     "merged_pull_requests": [
       {
         "number": 137,
@@ -8945,7 +8945,7 @@
       "status": "open"
     }
   ],
-  "open_pull_requests_checked_at": "2026-12-18T04:12:00Z",
+  "open_pull_requests_checked_at": "2026-12-18T04:12:19Z",
   "google_reporting_adapters": {
     "status": "merged_main_ci_passed_live_credentials_pending",
     "source_repository": "https://github.com/armanaria111/amdb-laravel2",
@@ -10037,7 +10037,7 @@
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
     "title": "Serialize duplicate-sensitive catalog writes across databases",
-    "status": "open_ci_retry_queued_validation_pending",
+    "status": "open_ci_runner_unavailable_validation_pending",
     "base_commit": "97876edc6776c8c6e3393176a1b4302c1aa940b0",
     "head_commit": "9e8f79903ddd25a0d334da141c1c1688240521f4",
     "ci_run": 50195597800,
@@ -10053,27 +10053,28 @@
       "Add lock-service and merge regression tests; update cross-database documentation",
       "Decouple PHP SQLite/MySQL jobs from Vite build dependency"
     ],
-    "ci": "A retry of failed jobs was accepted at 2026-12-18 04:12 UTC. Vite, SQLite and MySQL jobs are queued; no steps have started and tests are not yet executed.",
+    "ci": "Retry attempt 2 of run 50195597800 failed before runner assignment. All three jobs report runner_id=0 and steps=[]; neither Vite nor PHPUnit started. This is infrastructure/runner allocation failure, not a test result.",
     "limitation": "The lock is coarse per entity type and may serialize unrelated writes. Dedicated end-to-end tests for Wikidata duplicate confirmation, true parallel-connection concurrency tests and production migration verification remain pending. Public catalog API routes are GET-only; the API POST route is a payment webhook. User title/news submissions create pending request records and are rechecked at approval.",
     "workflow_change": "Removed frontend-build dependency from backend jobs and added a minimal fallback Vite manifest so PHP validation can run independently.",
     "runner_diagnosis": {
       "run_id": 50195597800,
-      "run_attempt": 1,
+      "run_attempt": 2,
       "all_jobs_runner_id": 0,
       "all_jobs_steps": 0,
       "conclusion": "failure_before_runner_assignment",
       "logs": "BlobNotFound",
       "retry_requested_at": "2026-12-18T04:12:06Z",
-      "retry_status": "queued",
+      "retry_status": "failed_before_runner_assignment",
       "jobs": [
         "Vite production build (Node 22)",
         "Laravel tests (PHP 8.5 / SQLite)",
         "Laravel tests (PHP 8.5 / MySQL 8.4)"
-      ]
+      ],
+      "completed_at": "2026-12-18T04:12:19Z"
     }
   },
   "issue_169_followup_pr277": {
-    "status": "open_ci_retry_queued_validation_pending",
+    "status": "open_ci_runner_unavailable_validation_pending",
     "pull_request": 277,
     "url": "https://github.com/armanaria111/amdb-laravel2/pull/277",
     "branch": "feature/catalog-duplicate-transaction-locks",
@@ -10087,7 +10088,7 @@
     ],
     "tests_executed": false,
     "ci_run": 50195597800,
-    "ci": "A retry of failed jobs was accepted at 2026-12-18 04:12 UTC. Vite, SQLite and MySQL jobs are queued; no steps have started and tests are not yet executed.",
+    "ci": "Retry attempt 2 of run 50195597800 failed before runner assignment. All three jobs report runner_id=0 and steps=[]; neither Vite nor PHPUnit started. This is infrastructure/runner allocation failure, not a test result.",
     "limitations": [
       "قفل درشت‌دانه بر اساس نوع موجودیت است و ممکن است نوشتن‌های مستقل را پشت سر هم اجرا کند.",
       "تست هم‌زمانی واقعی با چند اتصال و اجرای migration روی MySQL/SQLite هنوز لازم است.",
@@ -10095,12 +10096,16 @@
     ],
     "runner_diagnosis": {
       "retry_requested_at": "2026-12-18T04:12:06Z",
-      "retry_status": "queued",
+      "retry_status": "failed_before_runner_assignment",
       "jobs": [
         "Vite production build (Node 22)",
         "Laravel tests (PHP 8.5 / SQLite)",
         "Laravel tests (PHP 8.5 / MySQL 8.4)"
-      ]
+      ],
+      "run_attempt": 2,
+      "all_jobs_runner_id": 0,
+      "all_jobs_steps": 0,
+      "completed_at": "2026-12-18T04:12:19Z"
     }
   }
 }
